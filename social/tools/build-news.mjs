@@ -10,6 +10,10 @@
 // It reads:
 //   social/latest.json    the newest round-up
 //   social/stories.json   every story from every round-up
+//   Paramind's own news articles, from the website's database
+//   (the "paramindNews" list Mark fills in from the admin page).
+//   If the database cannot be reached, the Paramind articles already
+//   in the pages are left exactly as they are.
 //
 // It writes:
 //   news.html             this month's round-ups (only the parts
@@ -20,8 +24,12 @@
 //
 // It needs nothing installed and is safe to run again and again:
 // with the same data it writes exactly the same files.
+//
+// It runs by itself: the GitHub Action in
+// .github/workflows/build-news.yml runs it whenever the news data
+// changes, and once a day to pick up new Paramind articles.
 // ============================================================
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -69,6 +77,28 @@ function tidyDate(text) {
 }
 
 function monthFile(month) { return 'news-' + month + '.html'; }
+
+// A Paramind page such as upgrade.html (used by Paramind's own articles)
+function safePageLink(link) {
+    if (typeof link !== 'string') return '';
+    const trimmed = link.trim();
+    return /^[a-z0-9-]+\.html([?#].*)?$/i.test(trimmed) ? trimmed : '';
+}
+
+// A date as its UK month, e.g. "2026-11"
+function ukMonth(when) {
+    return when.toLocaleDateString('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).slice(0, 7);
+}
+
+// Everything between the two markers of a block, or null if the page has no such block
+function readBlock(html, name) {
+    const open = '<!-- NEWS-BUILD:' + name + ' -->';
+    const close = '<!-- /NEWS-BUILD:' + name + ' -->';
+    const start = html.indexOf(open);
+    const end = html.indexOf(close);
+    if (start === -1 || end === -1 || end < start) return null;
+    return html.slice(start + open.length, html.lastIndexOf('\n', end)).replace(/^\n/, '');
+}
 
 // Text that is safe inside a <script type="application/ld+json"> block
 function jsonForHtml(value) {
@@ -118,6 +148,40 @@ function storyCard(story, id) {
     html += '</div>';
     html += '</article>';
     return html;
+}
+
+// Paramind's own article (same markup as paramindCard() in news.html)
+function paramindCard(item, number) {
+    const external = safeLink(item.link);
+    const page = safePageLink(item.link);
+    let html = '<article class="news-card news-card--paramind" id="paramind-' + number + '">';
+    html += '<div class="news-card-region">Paramind news</div>';
+    html += '<h2 class="news-card-headline">' + escapeHtml(item.headline) + '</h2>';
+    if (item.body) {
+        html += '<p class="news-card-body">' + escapeHtml(item.body) + '</p>';
+    }
+    if (external) {
+        html += '<div class="news-card-footer"><span></span>' +
+                '<a class="news-card-link" href="' + escapeHtml(external) + '" target="_blank" rel="noopener noreferrer">' +
+                'Find out more <i class="bi bi-box-arrow-up-right"></i></a></div>';
+    } else if (page) {
+        html += '<div class="news-card-footer"><span></span>' +
+                '<a class="news-card-link" href="' + escapeHtml(page) + '">' +
+                'Find out more <i class="bi bi-arrow-right"></i></a></div>';
+    }
+    html += '</article>';
+    return html;
+}
+
+// The box of Paramind articles at the top of a page
+function paramindBlock(articles) {
+    let html = '        <div id="paramindNews" class="news-list">';
+    if (articles.length > 0) {
+        html += '\n';
+        articles.forEach((item, index) => { html += '            ' + paramindCard(item, index + 1) + '\n'; });
+        html += '        ';
+    }
+    return html + '</div>';
 }
 
 // One round-up: a date line, then its story cards.
@@ -181,6 +245,70 @@ roundups.sort((a, b) => (a.folder < b.folder ? 1 : a.folder > b.folder ? -1 : 0)
 const newest = { folder: latest.folder, date: latest.date, stories: latestStories };
 const restOfThisMonth = roundups.filter(r => monthOf(r.folder) === thisMonth && r.folder !== latest.folder);
 const earlierMonths = [...new Set(roundups.map(r => monthOf(r.folder)).filter(m => m < thisMonth))].sort().reverse();
+
+// ---------- Paramind's own news articles (from the website's database) ----------
+// Returns the articles newest first, or null if the database could not be read.
+// The list is public (the news page itself reads it without a login).
+
+const PARAMIND_NEWS_URL = 'https://firestore.googleapis.com/v1/projects/paramind-64b8e/databases/(default)/documents/paramindNews';
+
+async function loadParamindArticles() {
+    try {
+        const docs = [];
+        let pageToken = '';
+        for (let page = 0; page < 20; page++) {
+            let data;
+            if (process.env.PARAMIND_NEWS_TEST_FILE) {
+                // For testing only: read a saved copy of the database's answer instead
+                data = JSON.parse(readFileSync(process.env.PARAMIND_NEWS_TEST_FILE, 'utf8'));
+            } else {
+                const response = await fetch(PARAMIND_NEWS_URL + '?pageSize=300' + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''),
+                                             { signal: AbortSignal.timeout(20000) });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                data = await response.json();
+            }
+            (data.documents || []).forEach(doc => docs.push(doc));
+            pageToken = data.nextPageToken || '';
+            if (!pageToken) break;
+        }
+        const text = (fields, key) => (fields[key] && typeof fields[key].stringValue === 'string') ? fields[key].stringValue : '';
+        const articles = docs.map(doc => {
+            const fields = doc.fields || {};
+            const stamp = fields.publishedAt && fields.publishedAt.timestampValue;
+            const when = stamp ? new Date(stamp) : null;
+            return {
+                headline: text(fields, 'headline'),
+                body: text(fields, 'body'),
+                link: text(fields, 'link'),
+                when: (when && !isNaN(when.getTime())) ? when : null
+            };
+        }).filter(item => item.headline);
+        // Newest first, the same order the page's own script uses
+        articles.sort((a, b) => (b.when ? b.when.getTime() : 0) - (a.when ? a.when.getTime() : 0));
+        return articles;
+    } catch (error) {
+        console.warn('Could not read the Paramind news articles (' + error.message + '). The ones already in the pages were left as they are.');
+        return null;
+    }
+}
+
+const paramindArticles = await loadParamindArticles();
+
+// The Paramind block for one page. Same rule as the page's own script:
+// news.html shows this month's articles (and anything newer); a month page shows only that month's.
+function paramindFor(page, existingFile) {
+    if (paramindArticles === null) {
+        // Database not reachable: keep whatever that page already has
+        const existing = existsSync(join(ROOT, existingFile)) ? readBlock(readFileSync(join(ROOT, existingFile), 'utf8'), 'PARAMIND') : null;
+        return existing !== null ? existing : paramindBlock([]);
+    }
+    const month = monthOf(page.builtFolder);
+    const chosen = paramindArticles.filter(item => {
+        if (page.kind === 'month') return item.when && ukMonth(item.when) === month;
+        return !(item.when && ukMonth(item.when) < month);
+    });
+    return paramindBlock(chosen);
+}
 
 // ---------- the parts of a page ----------
 
@@ -269,8 +397,9 @@ function contentBlock(page) {
            '        </div>';
 }
 
-function buildPage(template, page) {
-    let html = fillBlock(template, 'HEAD', headBlock(page));
+function buildPage(template, page, file) {
+    let html = fillBlock(template, 'PARAMIND', paramindFor(page, file));
+    html = fillBlock(html, 'HEAD', headBlock(page));
     html = fillBlock(html, 'HEADER', headerBlock(page));
     html = fillBlock(html, 'CONTENT', contentBlock(page));
     return html;
@@ -350,11 +479,11 @@ function monthPage(month) {
 const template = readFileSync(join(ROOT, 'news.html'), 'utf8');
 const written = [];
 
-writeFileSync(join(ROOT, 'news.html'), buildPage(template, latestPage()));
+writeFileSync(join(ROOT, 'news.html'), buildPage(template, latestPage(), 'news.html'));
 written.push('news.html (' + (restOfThisMonth.length + 1) + ' round-ups for ' + monthName(thisMonth) + ')');
 
 earlierMonths.forEach(month => {
-    let html = buildPage(template, monthPage(month));
+    let html = buildPage(template, monthPage(month), monthFile(month));
     html = html.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Made from news.html by social/tools/build-news.mjs. Do not edit this file by hand: change news.html and run the script again. -->');
     writeFileSync(join(ROOT, monthFile(month)), html);
     written.push(monthFile(month));
@@ -390,5 +519,6 @@ if (firstAt === -1) {
     written.push('sitemap.xml');
 }
 
+if (paramindArticles !== null) written.push(paramindArticles.length + ' Paramind article(s) read from the database');
 console.log('Paramedic news pages built:');
 written.forEach(line => console.log('  ' + line));
