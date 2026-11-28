@@ -920,7 +920,8 @@
         //    Previous months have their own pages, linked under "Earlier news".
         // 2. Reads Paramind's own news articles from Firestore
         //    ("paramindNews") and shows any that were saved during
-        //    the month on the page, above the stories.
+        //    the month on the page, above the stories (on news.html and on
+        //    each earlier month's page).
         // ============================================================
         (function () {
             'use strict';
@@ -976,10 +977,12 @@
                 if (story.body) {
                     html += '<p class="news-card-body">' + escapeHtml(story.body) + '</p>';
                 }
-                if (story.why) {
+                // "whyLong" is the fuller web version; "why" is the short one used on the TikTok slides
+                var why = story.whyLong || story.why;
+                if (why) {
                     html += '<div class="news-card-why">' +
                                 '<div class="news-card-why-label">Why it matters</div>' +
-                                '<p class="news-card-why-text">' + escapeHtml(story.why) + '</p>' +
+                                '<p class="news-card-why-text">' + escapeHtml(why) + '</p>' +
                             '</div>';
                 }
 
@@ -1205,9 +1208,10 @@
             }
 
             // ---- Paramind's own news articles (Firestore) ----
-            // Shown if saved during the month on the page (the month of the latest round-up),
-            // to match the stories, which now cover the whole month. "thisMonth" is e.g. "2026-11".
-            function loadParamindNews(thisMonth) {
+            // Shown if saved during the month on the page, to match the stories.
+            // "month" is e.g. "2026-11". On news.html anything from that month onwards shows;
+            // on an earlier month's page ("exactMonth") only that month's articles show.
+            function loadParamindNews(month, exactMonth) {
                 if (typeof firebase === 'undefined' || !firebase.firestore) return;
                 try {
                     if (!firebase.apps || !firebase.apps.length) {
@@ -1225,7 +1229,7 @@
 
                 firebase.firestore().collection('paramindNews')
                     .orderBy('publishedAt', 'desc')
-                    .limit(20)
+                    .limit(100)
                     .get()
                     .then(function (snap) {
                         var html = '';
@@ -1234,7 +1238,11 @@
                             var item = docSnap.data() || {};
                             if (!item.headline) return;
                             var when = (item.publishedAt && item.publishedAt.toDate) ? item.publishedAt.toDate() : null;
-                            if (when && thisMonth && ukMonth(when) < thisMonth) return;   // from an earlier month
+                            if (exactMonth) {
+                                if (!when || !month || ukMonth(when) !== month) return;   // not from this page's month
+                            } else if (when && month && ukMonth(when) < month) {
+                                return;   // from an earlier month
+                            }
                             number++;
                             html += paramindCard(item, number);
                         });
@@ -1371,7 +1379,7 @@
                             head: stems(story.headline),
                             kw: stems((Array.isArray(story.keywords) ? story.keywords : []).join(' zzsep ')),
                             meta: stems([story.region, story.source, story.date].join(' zzsep ')),
-                            text: stems([story.body, story.why].join(' zzsep '))
+                            text: stems([story.body, story.why, story.whyLong].join(' zzsep '))
                         }
                     };
                 });
@@ -1548,6 +1556,9 @@
                         }
                         loadParamindNews(monthOf(builtFolder) || null);
                     });
+            } else if (monthOf(builtFolder)) {
+                // An earlier month's page: show Paramind's own articles from that month
+                loadParamindNews(monthOf(builtFolder), true);
             }
         })();
     </script>

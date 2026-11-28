@@ -100,10 +100,12 @@ function storyCard(story, id) {
     if (story.body) {
         html += '<p class="news-card-body">' + escapeHtml(story.body) + '</p>';
     }
-    if (story.why) {
+    // "whyLong" is the fuller web version; "why" is the short one used on the TikTok slides
+    const why = story.whyLong || story.why;
+    if (why) {
         html += '<div class="news-card-why">' +
                     '<div class="news-card-why-label">Why it matters</div>' +
-                    '<p class="news-card-why-text">' + escapeHtml(story.why) + '</p>' +
+                    '<p class="news-card-why-text">' + escapeHtml(why) + '</p>' +
                 '</div>';
     }
     html += '<div class="news-card-footer">';

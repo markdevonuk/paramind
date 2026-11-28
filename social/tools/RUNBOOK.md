@@ -41,7 +41,8 @@ For each story, write in your own words. Do not copy the email text verbatim.
 | `region`   | Short label: "England", "Wales", "Scotland", "Northern Ireland", "London", "North East", "UK-wide", etc. |
 | `headline` | Up to about 60 characters. Factual, no clickbait. |
 | `body`     | 2 to 3 sentences, up to about 260 characters. Keep figures exactly as the email gives them. Never round up a figure or turn "second highest" into "record". |
-| `why`      | 1 to 2 sentences, up to about 130 characters. Why it matters to a working paramedic. Mention students only where it is natural. |
+| `why`      | 1 to 2 sentences, up to about 130 characters. Why it matters to a working paramedic. Mention students only where it is natural. This short version goes on the slide. |
+| `whyLong`  | The fuller "Why it matters" for the **website only** (it never goes on a slide, so it cannot overflow). 2 to 3 sentences, about 220 to 340 characters. Start from the same point as `why`, then add what it means in practice for crews, control staff or students. Use only facts from the email: no new figures, names or claims, and no guesses about what will happen next. Same content policy as everything else (no drug names, doses or treatment guidance). Plain UK English, no hype. |
 | `source`   | The outlet named in the email (e.g. "BBC News", "HSJ", "NHS England"). |
 | `link`     | The web address of the original article, copied **exactly** from the email (it appears in angle brackets `<https://...>` beside that story's headline). Never guess, shorten or build a link. If the email gives no link for a story, use `""`. |
 
@@ -73,7 +74,7 @@ If `/opt/pw-browsers/chromium-1194` doesn't exist, use whichever `chrome` binary
 {
   "date": "20–22 October 2026",
   "stories": [
-    { "region": "England", "headline": "…", "body": "…", "why": "…", "source": "BBC News", "link": "https://www.bbc.co.uk/news/articles/…", "keywords": ["handover delays", "winter pressure", "W45"] }
+    { "region": "England", "headline": "…", "body": "…", "why": "…", "whyLong": "…", "source": "BBC News", "link": "https://www.bbc.co.uk/news/articles/…", "keywords": ["handover delays", "winter pressure", "W45"] }
   ]
 }
 ```
@@ -108,6 +109,7 @@ Commit only the new `social/<DATE>/` folder (PNGs plus `content.json`) to `main`
 Re-read each story against its source email and confirm all of the following. If any check fails, fix it and rebuild. If you can't fix it, **leave the post as a draft**, skip the publish step and tell Mark.
 
 - Every figure, date and name on the slides matches the email exactly.
+- Every `whyLong` (the website's fuller "Why it matters") contains only facts from the email, with no added figures, names, claims or predictions.
 - No drug names, doses or treatment guidance appear.
 - No patient, child or individual fitness-to-practise case is named.
 - Hollie is not called "AI".
@@ -140,7 +142,7 @@ Write `social/latest.json` in the repo. It is this run's `content.json` with two
   "folder": "2026-10-23",
   "published": "2026-10-23T17:25:00Z",
   "stories": [
-    { "region": "England", "headline": "…", "body": "…", "why": "…", "source": "BBC News", "link": "https://…" }
+    { "region": "England", "headline": "…", "body": "…", "why": "…", "whyLong": "…", "source": "BBC News", "link": "https://…" }
   ],
   "earlier": [
     { "folder": "2026-10-21", "date": "20–21 October 2026" },
@@ -154,10 +156,10 @@ Write `social/latest.json` in the repo. It is this run's `content.json` with two
 - `stories` are the same stories, in the same order, with the same wording as the slides.
 - `earlier` is the list behind the "Earlier news" section of the page. **Read the existing `social/latest.json` before you overwrite it.** The new `earlier` list is one new entry for the round-up being replaced, `{ "folder": <old folder>, "date": <old date> }`, followed by the old file's `earlier` list unchanged. Newest first. Do not add the entry if the old `folder` is the same as this run's folder (a re-run on the same day), and never drop or reorder existing entries.
 
-Also update `social/stories.json`, the file the news page's **search** reads. It holds every story from every round-up, newest first, in one list called `stories`. Add this run's stories to the **top** of that list, in slide order. Each entry is the story from `content.json` (region, headline, body, why, source, link, keywords) plus two extra fields, `"folder"` (this run's `<DATE>`) and `"date"` (the same `date` text as the round-up), like this:
+Also update `social/stories.json`, the file the news page's **search** reads. It holds every story from every round-up, newest first, in one list called `stories`. Add this run's stories to the **top** of that list, in slide order. Each entry is the story from `content.json` (region, headline, body, why, whyLong, source, link, keywords) plus two extra fields, `"folder"` (this run's `<DATE>`) and `"date"` (the same `date` text as the round-up), like this:
 
 ```json
-{ "folder": "2026-10-23", "date": "20–22 October 2026", "region": "England", "headline": "…", "body": "…", "why": "…", "source": "BBC News", "link": "https://…", "keywords": ["…", "…"] }
+{ "folder": "2026-10-23", "date": "20–22 October 2026", "region": "England", "headline": "…", "body": "…", "why": "…", "whyLong": "…", "source": "BBC News", "link": "https://…", "keywords": ["…", "…"] }
 ```
 
 Never change, reorder or remove the entries already in `social/stories.json`. The one exception is a re-run on the same day: if entries with this run's `folder` are already there, replace them rather than adding duplicates. Check the file is still valid JSON before committing (`python3 -c "import json;json.load(open('social/stories.json'))"`). Do not touch `social/jargon.json`; Mark maintains that.
