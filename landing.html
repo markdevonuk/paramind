@@ -187,18 +187,16 @@
 
         /* ============================================================
            HEARTBEAT TRACE — the header animation above the greeting.
-           A wide, short heartbeat line with a bright sweep travelling
-           left to right, in the Paramind teal-to-green colours.
+           One continuous line: a heartbeat, then the trace writes out
+           "Paramind", then another heartbeat. It draws itself left to
+           right, holds, fades and starts again.
            To change the speed, change 7s below (bigger = slower).
            ============================================================ */
         .pulse-stage {
             width: 100%;
             max-width: 560px;
-            height: 64px;
+            aspect-ratio: 425 / 64;
             margin: 0.25rem auto 0.6rem;
-            /* soft fade at both ends */
-            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
-                    mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
         }
         .pulse-svg { display: block; width: 100%; height: 100%; overflow: visible; }
         .pulse-svg path {
@@ -208,28 +206,37 @@
             stroke-linecap: round;
             stroke-linejoin: round;
         }
-        .pulse-base { opacity: 0.16; }
-        .pulse-trail, .pulse-dot { animation: pulseSweep 7s linear infinite; }
-        .pulse-trail-long  { --pulse-len: 260px; stroke-dasharray: 260 740; opacity: 0.22; }
-        .pulse-trail-mid   { --pulse-len: 140px; stroke-dasharray: 140 860; opacity: 0.45; }
-        .pulse-trail-short { --pulse-len: 55px;  stroke-dasharray: 55 945;  opacity: 1; }
+        .pulse-base { opacity: 0.14; }
+        .pulse-draw { stroke-dasharray: 1207; animation: pulseDraw 7s linear infinite; }
+        .pulse-svg .pulse-tittle { stroke: #35B0C8; stroke-width: 3.4; animation: pulseTittle 7s linear infinite; }
         .pulse-svg .pulse-dot {
-            --pulse-len: 0.1px;
-            stroke-dasharray: 0.1 999.9;
+            stroke: #35B0C8;
             stroke-width: 7;
+            stroke-dasharray: 0.1 1207;
             filter: drop-shadow(0 0 5px rgba(53, 176, 200, 0.9));
+            animation: pulseDot 7s linear infinite;
         }
-        @keyframes pulseSweep {
-            from { stroke-dashoffset: var(--pulse-len); }
-            to   { stroke-dashoffset: calc(var(--pulse-len) - 1000px); }
+        @keyframes pulseDraw {
+            0%   { stroke-dashoffset: 1207; opacity: 1; }
+            55%  { stroke-dashoffset: 0; opacity: 1; }
+            90%  { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0; }
         }
-        /* Phones set to "reduce motion": show a still trace instead */
+        @keyframes pulseDot {
+            0%        { stroke-dashoffset: 0; opacity: 1; }
+            55%       { stroke-dashoffset: -1207; opacity: 1; }
+            56%, 100% { stroke-dashoffset: -1207; opacity: 0; }
+        }
+        /* the dot on the "i" pops in as the trace passes it */
+        @keyframes pulseTittle {
+            0%, 31%  { opacity: 0; }
+            34%, 90% { opacity: 1; }
+            100%     { opacity: 0; }
+        }
+        /* Phones set to "reduce motion": show the finished trace, still */
         @media (prefers-reduced-motion: reduce) {
-            .pulse-trail, .pulse-dot { animation: none; display: none; }
-            .pulse-base { opacity: 0.55; }
-        }
-        @media (max-width: 540px) {
-            .pulse-stage { height: 54px; }
+            .pulse-draw, .pulse-svg .pulse-tittle { animation: none; }
+            .pulse-svg .pulse-dot { animation: none; display: none; }
         }
 
         /* ============================================================
@@ -463,10 +470,10 @@
 
         <!-- Hero -->
         <div class="hero-section">
-            <!-- Header animation: a heartbeat trace sweeping across, like a monitor.
-                 Wide and short. Pure SVG + CSS (styles are in the HEARTBEAT TRACE block above). -->
+            <!-- Header animation: a heartbeat trace that writes out "Paramind".
+                 Pure SVG + CSS (styles are in the HEARTBEAT TRACE block above). -->
             <div class="pulse-stage page-load-2" aria-hidden="true">
-                <svg class="pulse-svg" viewBox="0 0 520 64" preserveAspectRatio="xMidYMid meet" focusable="false">
+                <svg class="pulse-svg" viewBox="0 0 425 64" preserveAspectRatio="xMidYMid meet" focusable="false">
                     <defs>
                         <linearGradient id="pulseGradient" x1="0" y1="0" x2="1" y2="0">
                             <stop offset="0%"   stop-color="#2B8A9C"/>
@@ -475,13 +482,13 @@
                         </linearGradient>
                     </defs>
                     <!-- faint trace that is always there -->
-                    <path class="pulse-base" pathLength="1000" d="M0,40 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38"/>
-                    <!-- bright trace: three overlapping pieces make a tail that fades out -->
-                    <path class="pulse-trail pulse-trail-long"  pathLength="1000" d="M0,40 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38"/>
-                    <path class="pulse-trail pulse-trail-mid"   pathLength="1000" d="M0,40 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38"/>
-                    <path class="pulse-trail pulse-trail-short" pathLength="1000" d="M0,40 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38"/>
+                    <path class="pulse-base" d="M0,44 h22 q7,-8 14,0 h7 l4,4 l5,-36 l6,44 l4,-12 h10 q9,-13 18,0 h30 l0,-34 c18,0 18,18 0,18 l0,16 h23 h14 l0,-20 l0,7 c0,-9 -15,-10 -15,3 c0,11 12,11 15,4 l0,6 h8 l0,-20 l0,9 q2,-9 11,-8 q-9,-1 -11,8 l0,11 h19 h14 l0,-20 l0,7 c0,-9 -15,-10 -15,3 c0,11 12,11 15,4 l0,6 h8 l0,-20 l0,8 q0,-8 6,-8 q6,0 6,8 l0,12 l0,-12 q0,-8 6,-8 q6,0 6,8 l0,12 h8 h2 l0,-20 l0,20 h12 l0,-20 l0,8 q0,-8 6.5,-8 q6.5,0 6.5,8 l0,12 h8 h14 l0,-35 l0,22 c0,-9 -15,-10 -15,3 c0,11 12,11 15,4 l0,6 h8 h22 q7,-8 14,0 h7 l4,4 l5,-36 l6,44 l4,-12 h10 q9,-13 18,0 h40"/>
+                    <!-- bright trace that draws itself -->
+                    <path class="pulse-draw" d="M0,44 h22 q7,-8 14,0 h7 l4,4 l5,-36 l6,44 l4,-12 h10 q9,-13 18,0 h30 l0,-34 c18,0 18,18 0,18 l0,16 h23 h14 l0,-20 l0,7 c0,-9 -15,-10 -15,3 c0,11 12,11 15,4 l0,6 h8 l0,-20 l0,9 q2,-9 11,-8 q-9,-1 -11,8 l0,11 h19 h14 l0,-20 l0,7 c0,-9 -15,-10 -15,3 c0,11 12,11 15,4 l0,6 h8 l0,-20 l0,8 q0,-8 6,-8 q6,0 6,8 l0,12 l0,-12 q0,-8 6,-8 q6,0 6,8 l0,12 h8 h2 l0,-20 l0,20 h12 l0,-20 l0,8 q0,-8 6.5,-8 q6.5,0 6.5,8 l0,12 h8 h14 l0,-35 l0,22 c0,-9 -15,-10 -15,3 c0,11 12,11 15,4 l0,6 h8 h22 q7,-8 14,0 h7 l4,4 l5,-36 l6,44 l4,-12 h10 q9,-13 18,0 h40"/>
+                    <!-- the dot on the "i" -->
+                    <path class="pulse-tittle" d="M240,16 l0.01,0"/>
                     <!-- glowing dot at the front -->
-                    <path class="pulse-dot" pathLength="1000" d="M0,40 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38 h18 q7,-9 14,0 h8 l4,4 l6,-34 l6,42 l4,-12 h12 q10,-14 20,0 h38"/>
+                    <path class="pulse-dot" d="M0,44 h22 q7,-8 14,0 h7 l4,4 l5,-36 l6,44 l4,-12 h10 q9,-13 18,0 h30 l0,-34 c18,0 18,18 0,18 l0,16 h23 h14 l0,-20 l0,7 c0,-9 -15,-10 -15,3 c0,11 12,11 15,4 l0,6 h8 l0,-20 l0,9 q2,-9 11,-8 q-9,-1 -11,8 l0,11 h19 h14 l0,-20 l0,7 c0,-9 -15,-10 -15,3 c0,11 12,11 15,4 l0,6 h8 l0,-20 l0,8 q0,-8 6,-8 q6,0 6,8 l0,12 l0,-12 q0,-8 6,-8 q6,0 6,8 l0,12 h8 h2 l0,-20 l0,20 h12 l0,-20 l0,8 q0,-8 6.5,-8 q6.5,0 6.5,8 l0,12 h8 h14 l0,-35 l0,22 c0,-9 -15,-10 -15,3 c0,11 12,11 15,4 l0,6 h8 h22 q7,-8 14,0 h7 l4,4 l5,-36 l6,44 l4,-12 h10 q9,-13 18,0 h40"/>
                 </svg>
             </div>
 
