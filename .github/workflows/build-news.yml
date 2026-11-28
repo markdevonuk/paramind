@@ -1,0 +1,61 @@
+# ============================================================
+# Rebuilds the Paramedic news pages (news.html, the news-YYYY-MM.html
+# month pages and the news entries in sitemap.xml) by running
+# social/tools/build-news.mjs, then saves the result to the site.
+#
+# It runs:
+#   - whenever the news data or the news page itself changes
+#     (the Mon/Wed/Fri news run only has to update the two data files)
+#   - once a day, to pick up Paramind news articles added in admin
+#   - by hand: GitHub > Actions > "Build Paramedic news pages" > Run workflow
+#
+# If nothing has changed it saves nothing.
+# ============================================================
+name: Build Paramedic news pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'social/latest.json'
+      - 'social/stories.json'
+      - 'social/tools/build-news.mjs'
+      - 'news.html'
+      - '.github/workflows/build-news.yml'
+  schedule:
+    - cron: '23 5 * * *'   # every day at 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-news
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the site files
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the news pages
+        run: node social/tools/build-news.mjs
+
+      - name: Save the pages if anything changed
+        run: |
+          git config user.name "Paramind news builder"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.html sitemap.xml 'news-20*.html'
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Rebuild Paramedic news pages"
+            git push || (git pull --rebase origin main && git push)
+          fi
