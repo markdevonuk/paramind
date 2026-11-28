@@ -2,7 +2,7 @@
 
 This is the procedure each scheduled run follows. The run **publishes the carousel to TikTok and to the Paramind Facebook Page automatically** through Native (Mark approved auto-posting to TikTok on 20 Oct 2026, and added Facebook on 23 Nov 2026). It is one Native post with two destinations. Nobody reviews it first, so the self-check in step 5 is mandatory. If any doubt remains, leave the post as a draft and tell Mark rather than publishing.
 
-Since 21 Nov 2026 the same stories also feed the website: the **Paramedic news page** (`news.html`) and the headline strip on the home page both read `social/latest.json`. Step 5b updates that file. Nobody reviews that either, so it is only updated when the self-check has passed.
+Since 21 Nov 2026 the same stories also feed the website: the **Paramedic news page** (`news.html`) and the headline strip on the home page both read `social/latest.json`. Step 5b updates that file. Since 28 Nov 2026 the stories are also written into `news.html` itself, and into one page per earlier month (`news-2026-10.html` and so on), by `social/tools/build-news.mjs`; step 5b runs that too. Nobody reviews that either, so it is only updated when the self-check has passed.
 
 ## 0. Which news to use
 
@@ -162,7 +162,23 @@ Also update `social/stories.json`, the file the news page's **search** reads. It
 
 Never change, reorder or remove the entries already in `social/stories.json`. The one exception is a re-run on the same day: if entries with this run's `folder` are already there, replace them rather than adding duplicates. Check the file is still valid JSON before committing (`python3 -c "import json;json.load(open('social/stories.json'))"`). Do not touch `social/jargon.json`; Mark maintains that.
 
-Then commit **only** `social/latest.json` and `social/stories.json` with the message `Update Paramedic news page (<DATE>)`, pull with `--rebase`, and push. Wait about 90 seconds and check that `https://paramind.co.uk/social/latest.json` shows the new date. Do not change `news.html` or any other file.
+Then rebuild the web pages. The stories are written straight into the pages (so search engines can read them), and a script does it. From the repo root run:
+
+```bash
+node social/tools/build-news.mjs
+```
+
+It needs nothing installed. It reads the two files you just wrote and rewrites:
+
+- `news.html`: this month's round-ups (only the parts between its `NEWS-BUILD` markers change)
+- `news-YYYY-MM.html`: one page for each earlier month (a new one appears on the first run of a new month)
+- `sitemap.xml`: the news entries only
+
+Never edit those pages by hand, and never change anything in `news.html` outside what the script writes. If the script stops with an error, do not try to fix the pages yourself: commit the two JSON files anyway (the page then redraws itself from them in the visitor's browser) and report the error to Mark.
+
+Check the result before committing: `git status --short` should show only `social/latest.json`, `social/stories.json`, `news.html`, `sitemap.xml` and any `news-YYYY-MM.html` pages, and `grep -c '<article class="news-card"' news.html` should be at least the number of stories in this run.
+
+Then commit **only** those files (`git add social/latest.json social/stories.json news.html sitemap.xml news-20*.html`) with the message `Update Paramedic news page (<DATE>)`, pull with `--rebase`, and push. Wait about 90 seconds and check that `https://paramind.co.uk/social/latest.json` shows the new date and that `https://paramind.co.uk/news.html` contains this run's first headline. Do not change any other file.
 
 ## 6. Tidy up
 
