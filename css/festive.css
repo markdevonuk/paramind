@@ -1,0 +1,124 @@
+/* ============================================================
+   PARAMIND — FESTIVE LAYER (December only)
+   Everything here is an overlay. Nothing on the page is moved
+   or removed. Loaded and switched on by js/festive.js, which
+   sets data-festive="on" on the <html> tag (1-26 December 2026).
+   Used by index.html and landing.html only.
+   ============================================================ */
+
+/* ---------- Snow ---------- */
+#festiveSnow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;      /* clicks pass straight through */
+    z-index: 90;               /* above the page, below the top bar and menus */
+}
+
+/* ---------- Festive greeting line (public homepage) ---------- */
+.festive-greeting {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.6rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #2B8A9C;
+}
+.festive-greeting-wrap { display: block; }
+
+/* ---------- Christmas card button (members' home) ---------- */
+.whatsnew-pill.festive-card-pill {
+    margin-left: 0.5rem;
+    border-color: #C8323C;
+    color: #B02A33;
+    box-shadow: 0 2px 6px rgba(200, 50, 60, 0.10);
+}
+.whatsnew-pill.festive-card-pill:hover {
+    background: linear-gradient(135deg, #C8323C, #E5484D);
+    color: #FFFFFF;
+    box-shadow: 0 6px 14px rgba(200, 50, 60, 0.28);
+}
+@media (max-width: 480px) {
+    .whatsnew-pill.festive-card-pill { margin-left: 0; }
+}
+
+/* ---------- Fairy lights under the top bar ---------- */
+.festive-lights {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 30px;
+    overflow: hidden;
+    pointer-events: none;
+    background-repeat: repeat-x;
+    background-size: 64px 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='30' viewBox='0 0 64 30'%3E%3Cpath d='M0,1 Q32,17 64,1' fill='none' stroke='%2394A3B8' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+.festive-bulb {
+    position: absolute;
+    top: 8px;
+    width: 9px;
+    height: 13px;
+    margin-left: -4.5px;
+    border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+    background: var(--bulb);
+    box-shadow: 0 0 8px 1px var(--bulb);
+    animation: festiveTwinkle 2.8s ease-in-out infinite;
+}
+.festive-bulb::before {          /* the little cap that joins bulb to wire */
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -3px;
+    width: 5px;
+    height: 4px;
+    margin-left: -2.5px;
+    border-radius: 1px;
+    background: #64748B;
+}
+@keyframes festiveTwinkle {
+    0%, 100% { opacity: 1;    filter: brightness(1.1); }
+    50%      { opacity: 0.45; filter: brightness(0.85); }
+}
+
+/* ---------- Santa hat on the logo ---------- */
+html[data-festive] .member-navbar .navbar-brand { position: relative; }
+.festive-hat {
+    position: absolute;
+    left: -0.5em;
+    top: -0.26em;
+    width: 1.02em;
+    height: 1.02em;
+    transform: rotate(-14deg);
+    pointer-events: none;
+}
+
+/* ---------- Red and gold accents ----------
+   Left alone on purpose: the heartbeat trace colours on the members' home
+   and the "Learning for UK Paramedics" heading on the homepage. */
+html[data-festive] .btn-primary {
+    background: linear-gradient(135deg, #B02A33 0%, #E5484D 100%) !important;
+    border-color: #B02A33 !important;
+    box-shadow: 0 6px 16px rgba(200, 50, 60, 0.25);
+}
+html[data-festive] .hero-badge {
+    background: linear-gradient(135deg, rgba(200, 50, 60, 0.10) 0%, rgba(245, 184, 61, 0.16) 100%);
+    color: #B02A33;
+}
+html[data-festive] .gradient-name {
+    background: linear-gradient(135deg, #C8323C 0%, #D9A021 55%, #3E9F4A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+html[data-festive] .festive-greeting { color: #B02A33; }
+
+/* ---------- People who have asked their device for less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    #festiveSnow { display: none; }
+    .festive-bulb { animation: none; }
+}
