@@ -209,6 +209,7 @@
                 <div class="menu-legal">
                     <div class="menu-legal-links">
                         <a href="sources.html">Sources &amp; Citations</a>
+                        <a href="standards.html">Standards</a>
                         <a href="purpose.html">Intended Purpose</a>
                         <a href="terms.html">Terms</a>
                         <a href="privacy.html">Privacy</a>
