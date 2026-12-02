@@ -56,6 +56,7 @@ window.INQUEST_CASES = [
                     { t: 'lead', text: 'This is a real case, taken from a coroner\'s Prevention of Future Deaths report. You will see what the crew saw, in the order they saw it, and decide what you would be thinking at each point.' },
                     { t: 'card', title: 'How it works', paras: [
                         'There are four pause points. Commit to an answer before you move on. There are no scores, and nobody else sees what you choose.',
+                        'Choose what you would honestly think on the day, not the answer you think we are looking for. That is where the value of this lies.',
                         'At the end you can write a short reflection and save it to your CPD Portfolio.'
                     ] },
                     { t: 'respect', strong: 'A real person died, and her family took part in the inquest.', text: 'Her name, the place and the ambulance service have been left out of this case. Please read it with that in mind.' }
@@ -240,6 +241,7 @@ window.INQUEST_CASES = [
                 { t: "lead", text: "This is a real case, taken from a coroner's Prevention of Future Deaths report. You will see what the clinician saw, in the order they saw it, and decide what you would be thinking at each point." },
                 { t: "card", title: "How it works", paras: [
                     "There are four pause points. Commit to an answer before you move on. There are no scores, and nobody else sees what you choose.",
+                    "Choose what you would honestly think on the day, not the answer you think we are looking for. That is where the value of this lies.",
                     "At the end you can write a short reflection and save it to your CPD Portfolio."
                 ] },
                 { t: "respect", strong: "A real person died, and her family took part in the inquest.", text: "Her name, the place and the ambulance service have been left out of this case. Please read it with that in mind." }
@@ -357,6 +359,7 @@ window.INQUEST_CASES = [
                 { t: "lead", text: "This is a real case, taken from a coroner's Prevention of Future Deaths report. You will see what the clinician saw, in the order they saw it, and decide what you would be thinking at each point." },
                 { t: "card", title: "How it works", paras: [
                     "There are three pause points. Commit to an answer before you move on. There are no scores, and nobody else sees what you choose.",
+                    "Choose what you would honestly think on the day, not the answer you think we are looking for. That is where the value of this lies.",
                     "At the end you can write a short reflection and save it to your CPD Portfolio."
                 ] },
                 { t: "respect", strong: "A real person died, and her family took part in the inquest.", text: "Her name, the place and the ambulance service have been left out of this case. Please read it with that in mind." }
@@ -468,6 +471,7 @@ window.INQUEST_CASES = [
                 { t: "lead", text: "This is a real case, taken from a coroner's Prevention of Future Deaths report and the ambulance service's reply to it. You will see what the crew saw, in the order they saw it, and decide what you would be thinking at each point." },
                 { t: "card", title: "How it works", paras: [
                     "There are three pause points. Commit to an answer before you move on. There are no scores, and nobody else sees what you choose.",
+                    "Choose what you would honestly think on the day, not the answer you think we are looking for. That is where the value of this lies.",
                     "At the end you can write a short reflection and save it to your CPD Portfolio."
                 ] },
                 { t: "respect", strong: "A real person died, and his family took part in the inquest.", text: "His name, the place and the ambulance service have been left out of the case itself. Please read it with that in mind." }
@@ -579,6 +583,7 @@ window.INQUEST_CASES = [
                 { t: "lead", text: "This is a real case, taken from a coroner's Prevention of Future Deaths report. You will see what the crew saw, in the order they saw it, and decide what you would be thinking at each point." },
                 { t: "card", title: "How it works", paras: [
                     "There are four pause points. Commit to an answer before you move on. There are no scores, and nobody else sees what you choose.",
+                    "Choose what you would honestly think on the day, not the answer you think we are looking for. That is where the value of this lies.",
                     "At the end you can write a short reflection and save it to your CPD Portfolio."
                 ] },
                 { t: "respect", strong: "This case is about a young person who died, and her parents took part in the inquest.", text: "Her name, the place and the ambulance service have been left out of this case. Please read it with that in mind." }
@@ -695,7 +700,9 @@ window.INQUEST_CASES = [
                 { t: "lead", text: "This is a real case, taken from a coroner's Prevention of Future Deaths report. You will see what the crew saw, in the order they saw it, and decide what you would be thinking at each point." },
                 { t: "card", title: "Before you start", paras: [
                     "This case involves an overdose and a death. If today is not the day for it, leave it and come back another time.",
-                    "There are three pause points, no scores, and nobody else sees what you choose. At the end you can save a short reflection to your CPD Portfolio."
+                    "There are three pause points, no scores, and nobody else sees what you choose.",
+                    "Choose what you would honestly think on the day, not the answer you think we are looking for. That is where the value of this lies.",
+                    "At the end you can save a short reflection to your CPD Portfolio."
                 ] },
                 { t: "respect", strong: "A real person died, and her family took part in the inquest.", text: "Her name, the place and the organisations involved have been left out of this case. Please read it with that in mind." }
             ] },
@@ -803,6 +810,7 @@ window.INQUEST_CASES = [
                 { t: "lead", text: "This is a real case, taken from a coroner's Prevention of Future Deaths report. You will see what the crew knew, in the order they knew it, and decide what you would be thinking at each point." },
                 { t: "card", title: "How it works", paras: [
                     "There are three pause points. Commit to an answer before you move on. There are no scores, and nobody else sees what you choose.",
+                    "Choose what you would honestly think on the day, not the answer you think we are looking for. That is where the value of this lies.",
                     "At the end you can write a short reflection and save it to your CPD Portfolio."
                 ] },
                 { t: "respect", strong: "A real person died, and his family took part in the inquest.", text: "His name, the place and the ambulance service have been left out of this case. Please read it with that in mind." }

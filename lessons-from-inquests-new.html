@@ -166,7 +166,7 @@
 </div>
 
 <!-- Lessons from Inquests content -->
-<script src="js/inquest-cases-data.js?v=2"></script>
+<script src="js/inquest-cases-data.js?v=3"></script>
 
 <script>
 /* ==================== LESSONS FROM INQUESTS — PAGE ENGINE ====================
@@ -231,6 +231,11 @@
         head.appendChild(h1);
         head.appendChild(el('p', 'li-lead', 'Real cases from coroners\' reports. You see what the crew saw, in the order they saw it, and decide what you would be thinking at each point.'));
         wrap.appendChild(head);
+
+        var honest = el('div', 'li-card');
+        honest.appendChild(el('h3', null, 'Answer honestly'));
+        honest.appendChild(el('p', null, 'At each pause point, choose what you would honestly think on the day, not the answer you think we are looking for. That is where the value of this lies. There are no scores, and nobody else sees what you choose.'));
+        wrap.appendChild(honest);
 
         var cases = visibleCases();
         if (!cases.length) {
