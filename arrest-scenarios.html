@@ -744,6 +744,7 @@
                 <i class="bi bi-shield-check me-2"></i>
                 <strong>Educational tool only.</strong> These are simulations for learning purposes.
                 Always refer to your trust protocols and JRCalc for clinical guidance.
+                Scenario logic and debriefs are aligned to the Resuscitation Council UK Guidelines 2025.
             </div>
 
         </div>
@@ -1142,6 +1143,7 @@ const S = {
   adrenalineGiven: false,
   adrenalineTime: null,          // elapsed seconds when first given
   adrenalineAfterShocks: null,   // how many shocks had been delivered when given
+  adrenalineRhythm: null,        // rhythm at the last rhythm check when first given (null = no check yet)
   shocksDelivered: 0,
   shockDecisions: [],            // [{cycle, rhythm, shocked, correct}]
   amiodaroneGiven: false,
@@ -1213,7 +1215,7 @@ const TRAUMA_VARIANTS = {
 };
 
 const NB_ALGO_PHASES = [
-  'Start clock · Dry, wrap and stimulate · Keep warm · Assess colour, tone, breathing and heart rate',
+  'Start clock · Dry, wrap and stimulate · Keep warm · Assess breathing, heart rate and tone',
   'Infant gasping / not breathing — Give 5 inflation breaths, start in AIR · Apply SpO₂ ± ECG',
   'Reassess — If no increase in heart rate, look for chest movement · If chest not moving: reposition, 2-person technique, consider suction / LMA / iGel',
   'Chest moving — Continue ventilation breaths for 30 seconds · Reassess heart rate every 30 seconds',
@@ -1272,7 +1274,7 @@ function setupTrack() {
     S.nextCheckIn = 9999;
     startGoldenMinute();
     addLog('00:00', 'NLS commenced — infant delivered, clock started', 'info');
-    addLog('00:00', 'Cord clamping delayed where possible', 'info');
+    addLog('00:00', 'Infant needs resuscitation — cord clamped without delay (within 30 seconds)', 'info');
   } else if (S.track === 'paeds') {
     document.getElementById('trackBadge').textContent = 'Paeds ALS';
     document.getElementById('patientName').textContent = 'Child — Approx. 5 years old';
@@ -1311,7 +1313,7 @@ function setupTrack() {
     document.getElementById('cprIndicator').style.display = 'flex';
     document.getElementById('cprText').textContent = 'CPR IN PROGRESS';
     addLog('00:00', 'Traumatic cardiac arrest — high-energy RTC, patient ejected. CPR in progress.', 'bad');
-    addLog('00:00', 'HOTT protocol: address Hypovolaemia, Oxygenation, Tension pneumothorax, Tamponade simultaneously.', 'warn');
+    addLog('00:00', 'HOTT protocol: treating reversible causes takes priority over chest compressions — Hypovolaemia, Oxygenation, Tension pneumothorax, Tamponade.', 'warn');
     addLog('00:00', 'Scene assessment: ' + tv.hint, 'info');
   } else {
     document.getElementById('trackBadge').textContent = 'Adult ALS';
@@ -1489,7 +1491,7 @@ function buildNewbornActions() {
       <button class="arrest-action-option" data-action="nb_dry" onclick="doAction(this)"><i class="bi bi-thermometer-sun"></i><span>Dry &amp; Stimulate</span></button>
       <button class="arrest-action-option" data-action="nb_warm" onclick="doAction(this)"><i class="bi bi-box"></i><span>Wrap &amp; Keep Warm</span></button>
       <button class="arrest-action-option" data-action="nb_airway" onclick="doAction(this)"><i class="bi bi-wind"></i><span>Neutral Airway Position</span></button>
-      <button class="arrest-action-option" data-action="nb_suction" onclick="doAction(this)"><i class="bi bi-droplet-half"></i><span>Suction (meconium / secretions)</span></button>
+      <button class="arrest-action-option" data-action="nb_suction" onclick="doAction(this)"><i class="bi bi-droplet-half"></i><span>Consider Suction</span></button>
     </div>
   </div>
   <div class="arrest-action-group">
@@ -1507,7 +1509,7 @@ function buildNewbornActions() {
     <div class="arrest-action-group-title">Monitoring</div>
     <div class="arrest-action-grid">
       <button class="arrest-action-option" data-action="nb_spo2" onclick="doAction(this)"><i class="bi bi-activity"></i><span>Attach SpO₂ Probe</span></button>
-      <button class="arrest-action-option" data-action="nb_ecg" onclick="doAction(this)"><i class="bi bi-heart-pulse"></i><span>Attach ECG (term only)</span></button>
+      <button class="arrest-action-option" data-action="nb_ecg" onclick="doAction(this)"><i class="bi bi-heart-pulse"></i><span>Attach ECG</span></button>
     </div>
   </div>
   <div class="arrest-action-group">
@@ -1695,6 +1697,7 @@ function buildAdultActions() {
       <button class="arrest-action-option" data-action="iv" onclick="doAction(this)"><i class="bi bi-droplet-half"></i><span>Attempt IV Access</span></button>
       <button class="arrest-action-option" data-action="io" onclick="doAction(this)"><i class="bi bi-bullseye"></i><span>Intraosseous (IO) Access</span></button>
       <button class="arrest-action-option" data-action="cpr_quality" onclick="doAction(this)"><i class="bi bi-heart-pulse"></i><span>Check CPR Quality</span></button>
+      <button class="arrest-action-option" data-action="pad_position" onclick="doAction(this)"><i class="bi bi-arrow-left-right"></i><span>Consider Pad Position Change</span></button>
     </div>
   </div>
   <div class="arrest-action-group">
@@ -1810,7 +1813,7 @@ const traumaResponses = {
     body:()=>{
       const tv=TRAUMA_VARIANTS[S.traumaVariant]||TRAUMA_VARIANTS.hypovolaemia;
       if(tv.label==='Hypovolaemia')
-        return '<span class="good">Bilateral air entry present. Trachea midline. No tension pneumothorax.</span> Haemorrhage is the dominant cause. Still perform bilateral needle decompression — standard in traumatic arrest.';
+        return '<span class="good">Bilateral air entry present. Trachea midline. No tension pneumothorax.</span> Haemorrhage is the dominant cause. Still decompress both sides — the RCUK 2025 algorithm calls for bilateral chest decompression in traumatic arrest.';
       return '<strong class="bad">Absent air entry on left. Tracheal deviation to the right.</strong> <span class="bad">Tension pneumothorax — bilateral needle chest decompressions required immediately.</span>';
     },
     log:()=>{const tv=TRAUMA_VARIANTS[S.traumaVariant]||TRAUMA_VARIANTS.hypovolaemia;return tv.label==='Hypovolaemia'?'Chest assessed — bilateral air entry, no tension':'Chest assessed — absent left air entry, tracheal deviation, tension PTX';},
@@ -1834,8 +1837,8 @@ const traumaResponses = {
     body:()=>{
       const tv=TRAUMA_VARIANTS[S.traumaVariant]||TRAUMA_VARIANTS.hypovolaemia;
       if(tv.label==='Hypovolaemia')
-        return '<span class="warn">Right needle decompression — no tension. Bilateral decompression complete. Standard practice in all traumatic arrests.</span>';
-      return '<span class="good">Right needle decompression — clear. Bilateral decompression complete. Always decompress both sides in traumatic arrest.</span>';
+        return '<span class="warn">Right needle decompression — no tension. Bilateral decompression complete.</span> <span class="info">The RCUK 2025 algorithm specifies thoracostomies for chest decompression. Where thoracostomy is outside your scope of practice, needle decompression is used — follow JRCalc and your trust protocol.</span>';
+      return '<span class="good">Right needle decompression — clear. Bilateral decompression complete. Always decompress both sides in traumatic arrest.</span> <span class="info">The RCUK 2025 algorithm specifies thoracostomies for chest decompression. Where thoracostomy is outside your scope of practice, needle decompression is used — follow JRCalc and your trust protocol.</span>';
     },
     log:()=>{const tv=TRAUMA_VARIANTS[S.traumaVariant]||TRAUMA_VARIANTS.hypovolaemia;return tv.label==='Hypovolaemia'?'Right needle decompression — no tension, bilateral complete':'Right needle decompression — clear, bilateral decompression done';},
     type:()=>{const tv=TRAUMA_VARIANTS[S.traumaVariant]||TRAUMA_VARIANTS.hypovolaemia;return tv.label==='Hypovolaemia'?'info':'good';},
@@ -1860,7 +1863,7 @@ const traumaResponses = {
   },
   trauma_pause_cpr:{
     title:'CPR Paused for HOTT Assessment',
-    body:`<span class="warn">CPR paused to assess and treat HOTT causes.</span><br><br>In traumatic cardiac arrest, continuing CPR while significant haemorrhage is uncontrolled or tension pneumothorax is present may be counterproductive — you are circulating blood through a compromised system.<br><br><strong>Work through all HOTT causes now:</strong><br>• H — Control external bleeding, splint pelvis, gain access<br>• O — Airway, 100% oxygen<br>• T — Bilateral needle chest decompressions<br>• T — Assess for tamponade, call CC if suspected<br><br><span class="warn">Resume CPR once HOTT causes have been addressed.</span>`,
+    body:`<span class="warn">CPR paused to assess and treat HOTT causes.</span><br><br>The RCUK 2025 traumatic cardiac arrest algorithm prioritises treatment of reversible causes over chest compressions.<br><br>In traumatic cardiac arrest, continuing CPR while significant haemorrhage is uncontrolled or tension pneumothorax is present may be counterproductive — you are circulating blood through a compromised system.<br><br><strong>Work through all HOTT causes now:</strong><br>• H — Control external bleeding, splint pelvis, gain access<br>• O — Airway, 100% oxygen<br>• T — Bilateral needle chest decompressions<br>• T — Assess for tamponade, call CC if suspected<br><br><span class="warn">Resume CPR once HOTT causes have been addressed.</span>`,
     log:'CPR paused — HOTT assessment and treatment in progress',type:'warn',once:false,
     onComplete:()=>{
       document.getElementById('cprIndicator').style.display='none';
@@ -1913,21 +1916,16 @@ const nbResponses = {
     },
     once:false},
   nb_colour:{title:'Colour Assessment',
-    body:()=>{
-      if (S.nbAlgoPhase >= 3) {
-        return `Infant's colour is <strong class="warn">improving</strong> — less central cyanosis. Continue monitoring SpO₂ against pre-ductal targets and titrate oxygen accordingly.`;
-      }
-      return `Infant is <strong class="warn">centrally pale/blue (cyanosed)</strong>. Peripheral cyanosis alone is normal at birth — central cyanosis indicates hypoxia. <span class="warn">SpO₂ probe should be applied to the right hand or wrist (pre-ductal) to monitor oxygen saturation against target values.</span>`;
-    },
-    log:()=> S.nbAlgoPhase >= 3 ? 'Colour reassessed — improving, less central cyanosis' : 'Colour assessed — centrally cyanosed',
-    type:()=> S.nbAlgoPhase >= 3 ? 'warn' : 'warn',
+    body:`<span class="warn">Skin colour is no longer used to judge how well a newborn is oxygenated.</span> The RCUK 2025 guidelines have reduced the emphasis on colour because it is subjective and unreliable across different skin tones.<br><br>Base your decisions on <strong>breathing, heart rate and tone</strong>. To measure oxygenation, apply an SpO₂ probe to the right hand or wrist.`,
+    log:'Colour noted — not a reliable guide to oxygenation; assess breathing, heart rate and tone',
+    type:'info',
     once:false},
-  nb_gestation:{title:'Gestational Age',body:`Mother and notes confirm: <span class="good"><strong>40 weeks gestation — term infant.</strong></span><br><br>Management follows standard NLS pathway. <span class="info">If this were a preterm infant under 32 weeks: place undried in a plastic bag, use radiant heat, and do NOT apply ECG electrodes (risk of tissue damage).</span>`,log:'Gestational age confirmed — 40 weeks, term infant, standard NLS applies',type:'good',once:true},
-  nb_meconium:{title:'Meconium Check',body:`Liquor and birth canal assessment: <span class="good"><strong>No meconium staining present.</strong></span> Airway is clear of obvious debris. Routine suction is not required prior to inflation breaths. <span class="info">If meconium were present and the infant were not vigorous, suction under direct vision prior to inflation breaths would be considered.</span>`,log:'Meconium check — none present, no pre-inflation suction required',type:'good',once:true},
-  nb_dry:{title:'Dry & Stimulate',body:`<span class="good">Infant dried vigorously with a warm towel — wet towel discarded and replaced with a dry warm one.</span> Drying provides thermal protection and tactile stimulation. A response to stimulation (movement, grimace, improved tone) is a positive sign. <span class="warn">For preterm under 32 weeks: do NOT dry — place directly into a plastic bag to preserve heat.</span>`,log:'Dried and stimulated — wet towel discarded, dry warm towel applied',type:'good',once:true,onComplete:()=>{S.nbDried=true;}},
-  nb_warm:{title:'Keep Warm',body:`<span class="good">Infant wrapped in a dry warm towel. Environment temperature checked.</span> Hypothermia is a significant risk in newborns — they lose heat rapidly. <span class="warn">Maintain temperature throughout the resuscitation — do not allow the infant to become cold. Target temperature 36.5–37.5°C.</span>`,log:'Wrapped and kept warm — temperature maintenance in progress',type:'good',once:true},
+  nb_gestation:{title:'Gestational Age',body:`Mother and notes confirm: <span class="good"><strong>40 weeks gestation — term infant.</strong></span><br><br>Management follows standard NLS pathway. <span class="info">If this were a preterm infant under 32 weeks: dry and cover the head, place the body undried into a plastic bag, and use radiant heat.</span>`,log:'Gestational age confirmed — 40 weeks, term infant, standard NLS applies',type:'good',once:true},
+  nb_meconium:{title:'Meconium Check',body:`Liquor and birth canal assessment: <span class="good"><strong>No meconium staining present.</strong></span> Airway is clear of obvious debris. Go straight to inflation breaths. <span class="info">RCUK 2025: even when meconium is present, do not routinely suction the airway — it delays ventilation. Suction only under direct vision if the airway is visibly blocked.</span>`,log:'Meconium check — none present; routine suction not indicated either way',type:'good',once:true},
+  nb_dry:{title:'Dry & Stimulate',body:`<span class="good">Infant dried with a warm towel — wet towel discarded and replaced with a dry warm one.</span> Drying provides thermal protection and stimulation. Stimulate gently by rubbing the back or the soles of the feet — avoid vigorous stimulation. A response to stimulation (movement, grimace, improved tone) is a positive sign. <span class="warn">For preterm under 32 weeks: dry and cover the head only — place the body undried into a plastic bag to preserve heat.</span>`,log:'Dried and stimulated — wet towel discarded, dry warm towel applied',type:'good',once:true,onComplete:()=>{S.nbDried=true;}},
+  nb_warm:{title:'Keep Warm',body:`<span class="good">Infant wrapped in a dry warm towel with the head covered by a hat. Environment temperature checked.</span> Hypothermia is a significant risk in newborns — they lose heat rapidly. <span class="warn">Maintain temperature throughout the resuscitation — do not allow the infant to become cold. Target temperature 36.5–37.5°C.</span>`,log:'Wrapped and kept warm — temperature maintenance in progress',type:'good',once:true},
   nb_airway:{title:'Neutral Airway Position',body:`<span class="good">Head positioned in the neutral position — not flexed, not hyperextended.</span> A small folded towel under the shoulders can assist in achieving and maintaining the neutral position. <span class="warn">Overextension or flexion will obstruct the airway — the neutral position is critical in neonates.</span>`,log:'Airway positioned — neutral head position confirmed',type:'good',once:true,onComplete:()=>{S.nbAirwayOpened=true;advanceAlgoPhase(1);}},
-  nb_suction:{title:'Suction',body:`No meconium was identified at this scenario — <span class="good">routine suction is not indicated.</span> Suction should only be performed if:<br><br>• Meconium is present AND the infant is not vigorous, or<br>• There are visible secretions obstructing the airway after inflation attempts.<br><br><span class="warn">Routine aggressive suction can cause vagal bradycardia and delay effective inflation breaths.</span>`,log:'Suction considered — not indicated in this scenario (no meconium)',type:'info',once:true},
+  nb_suction:{title:'Suction',body:`<span class="good">Routine suction is not indicated</span> — with or without meconium — because it delays inflation breaths (RCUK 2025).<br><br>Suction only under direct vision, and only if something is visibly blocking the airway or the chest still does not move after correcting mask, head and jaw position.<br><br><span class="warn">Routine aggressive suction can cause vagal bradycardia and delay effective inflation breaths.</span>`,log:'Suction considered — routine suction not indicated',type:'info',once:true},
   nb_inflations:{title:'5 Inflation Breaths',
     body:`<span class="good">5 inflation breaths delivered — 30 cmH₂O pressure, 2–3 seconds each, starting in air (21% O₂).</span><br><br><span class="warn">Ensure the airway is in the neutral position and the mask seal is good before inflating.</span> Watch for chest rise with each inflation. Apply SpO₂ probe during or after inflations.<br><br>If chest is not rising — do not escalate to compressions. Reassess mask position, head position, jaw support, and consider 2-person technique first.`,log:'5 inflation breaths delivered — 30cmH₂O, started in air',type:'good',once:false,
     onComplete:()=>{S.nbInflationsDone=true;advanceAlgoPhase(2);}},
@@ -1951,8 +1949,8 @@ const nbResponses = {
     },
     log:'Chest moving — ongoing ventilation breaths commenced',type:'good',once:false,
     onComplete:()=>{S.nbChestMoving=true;advanceAlgoPhase(3);}},
-  nb_spo2:{title:'SpO₂ Probe',body:`<span class="good">SpO₂ probe applied to the right hand or wrist — pre-ductal position.</span> Initial reading is unreliable until perfusion improves. Titrate oxygen to achieve the pre-ductal target saturations shown on your monitor. <span class="warn">Start in air (21%) — only increase oxygen if saturations are below the age-appropriate target.</span>`,log:'SpO₂ probe applied — right hand (pre-ductal), titrating O₂ to target sats',type:'good',once:true,onComplete:()=>{S.nbSpO2On=true;updateVitals('spo2','ok','---');}},
-  nb_ecg:{title:'ECG Electrodes — Term Infant',body:`<span class="good">ECG electrodes can be applied to a term infant.</span> Attach to chest to monitor heart rate continuously — more accurate than intermittent auscultation once electrodes are in place.<br><br><span class="warn">Important: Do NOT apply ECG electrodes to a preterm infant under 32 weeks — risk of skin and tissue damage. This infant is term, so ECG monitoring is appropriate.</span>`,log:'ECG electrodes applied — term infant, continuous HR monitoring commenced',type:'good',once:true,onComplete:()=>{S.nbEcgOn=true;updateVitals('hr','warn','58');}},
+  nb_spo2:{title:'SpO₂ Probe',body:`<span class="good">SpO₂ probe applied to the right hand or wrist — pre-ductal position.</span> Initial reading is unreliable until perfusion improves. Titrate oxygen against the acceptable right-hand saturations (RCUK 2025): <strong>3 min 70–75% · 5 min 80–85% · 10 min 85–95%</strong>. <span class="warn">Start in air (21%) — only increase oxygen if saturations are below the target for the infant's age in minutes, and reduce it if they go above 95%.</span>`,log:'SpO₂ probe applied — right hand (pre-ductal), titrating O₂ to target sats',type:'good',once:true,onComplete:()=>{S.nbSpO2On=true;updateVitals('spo2','ok','---');}},
+  nb_ecg:{title:'ECG Electrodes',body:`<span class="good">ECG electrodes applied.</span> ECG gives a continuous heart rate and is more precise than intermittent auscultation, although a stethoscope remains a reasonable first option.<br><br><span class="info">The RCUK 2025 guidelines prefer continuous heart rate monitoring (pulse oximetry ± ECG) whenever a newborn needs intervention, including preterm infants. Check JRCalc and your trust guidance for any local restrictions.</span>`,log:'ECG electrodes applied — continuous HR monitoring commenced',type:'good',once:true,onComplete:()=>{S.nbEcgOn=true;updateVitals('hr','warn','58');}},
   nb_compressions:{title:'Commence 3:1 Compressions',
     check:()=>S.nbInflationsDone,
     failBody:`<span class="bad">Inflation breaths have not been given, or it has not been confirmed that the chest is moving.</span> The algorithm is clear: compressions are only indicated if HR remains below 60 or undetectable <strong>after 30 seconds of effective ventilation with chest movement.</strong> Address airway and ventilation first.`,
@@ -1989,18 +1987,39 @@ const adultResponses = {
     directAction:()=>{ closeModal(); triggerRhythmCheck(); },
     once:false
   },
-  defib_pads:{title:'Apply Defib Pads',check:()=>!S.defibPadsOn,alreadyDone:'Pads already applied.',body:`<span class="good">Pads applied — right infraclavicular and left lateral chest wall (V5–V6 position).</span> Rhythm is now displaying on the monitor. <span class="warn">Check for pacemaker or implanted device — avoid placing pads directly over these.</span> Minimise hands-off time during pad application.`,log:'Defib pads applied — rhythm displaying on monitor',type:'good',once:true,onComplete:()=>{S.defibPadsOn=true; S.currentDisplayRhythm=rhythmSeq[0]; document.getElementById('ecgContainer').style.display='block'; drawECG();}},
+  defib_pads:{title:'Apply Defib Pads',check:()=>!S.defibPadsOn,alreadyDone:'Pads already applied.',body:()=> S.track==='paeds'
+      ? `<span class="good">Pads applied front-and-back (antero-posterior) — front pad mid-chest just left of the sternum, back pad between the shoulder blades.</span> This is the RCUK 2025 position for a child under 25 kg. Rhythm is now displaying on the monitor. Minimise hands-off time during pad application.`
+      : `<span class="good">Pads applied — one below the right clavicle, the other on the left side directly below the armpit in the mid-axillary line.</span> Rhythm is now displaying on the monitor. <span class="warn">Check for pacemaker or implanted device — avoid placing pads directly over these.</span> Minimise hands-off time during pad application.`,
+    log:()=> S.track==='paeds' ? 'Defib pads applied front-and-back — rhythm displaying on monitor' : 'Defib pads applied — rhythm displaying on monitor',type:'good',once:true,onComplete:()=>{S.defibPadsOn=true; S.currentDisplayRhythm=rhythmSeq[0]; document.getElementById('ecgContainer').style.display='block'; drawECG();}},
+  pad_position:{title:'Pad Position Change',
+    failCheck:()=>S.shocksDelivered<3 || (S.rhythmCorrect!=='vf' && S.rhythmCorrect!=='vt'),
+    failBody:`<span class="warn">Not indicated at this point.</span> A change of pad position is only considered for a refractory shockable rhythm — when three shocks have failed. Keep the standard pad position for now.`,
+    body:`<span class="good">Appropriate to consider.</span> If the rhythm is still shockable after three shocks, the RCUK 2025 guidelines say to consider changing to a <strong>front-and-back (antero-posterior)</strong> pad position — front pad to the left of the sternum, back pad at the same height just medial to the left shoulder blade.<br><br><span class="warn">Prepare fresh pads and make the change at the next rhythm check so CPR is not interrupted. Follow JRCalc and your trust protocol.</span>`,
+    log:'Pad position change considered — antero-posterior, refractory shockable rhythm',type:'good',once:true},
   cpr_quality:{title:'CPR Quality',body:`Rate ~108/min, depth adequate. <span class="good">Acceptable.</span> Rotate compressor every 2 minutes.`,log:'CPR quality checked — acceptable',type:'info',once:false},
-  adrenaline:{title:'Adrenaline',check:()=>S.accessEstablished!==null,failBody:`<span class="bad">No access established.</span> Gain IV or IO access first.`,body:`Adrenaline is indicated. <span class="good">For non-shockable: give as soon as access available. For shockable: give after the 3rd shock.</span><div class="jrcalc-box"><div class="jrcalc-box-title">📖 Dosing — Refer to JRCalc</div><div class="jrcalc-box-text">Always refer to JRCalc for doses, concentration, and route. Paramind does not provide clinical dosing.</div></div>`,log:'Adrenaline administered — refer to JRCalc for dosing',type:'good',once:false,onComplete:()=>{ if(!S.adrenalineGiven){ S.adrenalineTime=S.elapsed; S.adrenalineAfterShocks=S.shocksDelivered; } S.adrenalineGiven=true; }},
+  adrenaline:{title:'Adrenaline',check:()=>S.accessEstablished!==null,failBody:`<span class="bad">No access established.</span> Gain IV or IO access first.`,body:()=> S.track==='trauma'
+      ? `<span class="warn">Adrenaline does not treat the cause of a traumatic cardiac arrest.</span> Treating the HOTT causes — haemorrhage control, oxygenation, chest decompression — takes priority. Refer to JRCalc and your trust protocol for the place of adrenaline in traumatic arrest.<div class="jrcalc-box"><div class="jrcalc-box-title">📖 Dosing — Refer to JRCalc</div><div class="jrcalc-box-text">Always refer to JRCalc for doses, concentration, and route. Paramind does not provide clinical dosing.</div></div>`
+      : `Adrenaline is indicated. <span class="good">For non-shockable: give as soon as access available. For shockable: give after the 3rd shock.</span><div class="jrcalc-box"><div class="jrcalc-box-title">📖 Dosing — Refer to JRCalc</div><div class="jrcalc-box-text">Always refer to JRCalc for doses, concentration, and route. Paramind does not provide clinical dosing.</div></div>`,
+    log:()=> S.track==='trauma' ? 'Adrenaline administered — HOTT causes remain the priority, refer to JRCalc' : 'Adrenaline administered — refer to JRCalc for dosing',type:'good',once:false,onComplete:()=>{ if(!S.adrenalineGiven){ S.adrenalineTime=S.elapsed; S.adrenalineAfterShocks=S.shocksDelivered; S.adrenalineRhythm=(S.rhythmCycle>0?S.rhythmCorrect:null); } S.adrenalineGiven=true; }},
   amiodarone:{title:'Amiodarone',check:()=>S.accessEstablished!==null,failBody:`<span class="bad">No access established.</span>`,body:`Indicated for <strong>refractory VF/pVT only</strong> — after 3rd shock. Not for non-shockable rhythms.<div class="jrcalc-box"><div class="jrcalc-box-title">📖 Dosing — Refer to JRCalc</div><div class="jrcalc-box-text">Refer to JRCalc for timing and dose.</div></div>`,log:'Amiodarone considered — JRCalc for dosing',type:'info',once:true},
   history_witness:{title:'Bystander Account',body:`Wife: <em>"He felt dizzy and sat down, then went limp."</em> <span class="good">Bystander CPR within ~1 minute.</span>`,log:'Witness account — witnessed collapse, bystander CPR ~1 min',type:'good',once:true},
   history_events:{title:'Events Leading to Arrest',body:`<strong>2 hours of central chest tightness</strong> prior to collapse. <span class="warn">Possible ACS aetiology.</span>`,log:'Events — 2hr chest tightness, possible ACS',type:'warn',once:true},
   history_pmh:{title:'Past Medical History',body:`<strong>Known IHD, previous MI 4 years ago.</strong> Hypertensive. <span class="warn">Consistent with ischaemic cause.</span>`,log:'PMH — known IHD, previous MI, hypertension',type:'warn',once:true},
   history_meds:{title:'Medications',body:`Aspirin 75mg, Atorvastatin 40mg, Ramipril 5mg, <span class="warn">Bisoprolol 5mg (beta-blocker)</span>. No medications suggesting specific reversible cause.`,log:'Medications reviewed — aspirin, statin, ACEi, beta-blocker',type:'info',once:true},
   dnacpr:{title:'DNACPR Search',body:`<span class="good">No DNACPR or ACP found. Wife requests continuation.</span>`,log:'DNACPR search — none found, continuation requested',type:'good',once:true},
-  downtime:{title:'Downtime',body:`Collapsed approx 14:32. Arrived 14:41. <span class="good">~7-9 mins total downtime, CPR from ~1-2 mins — survivable window.</span>`,log:'Downtime established — approx 7-9 min total, early CPR',type:'good',once:true},
+  downtime:{title:'Downtime',
+    body:()=> S.track==='trauma'
+      ? `RTC reported at approx. 14:32. You arrived at 14:41. Bystanders found him in cardiac arrest and started CPR — <span class="warn">the exact time of arrest is unknown.</span> Reversible causes must be addressed without delay.`
+      : `Collapsed approx 14:32. Arrived 14:41. <span class="good">~7-9 mins total downtime, CPR from ~1-2 mins — survivable window.</span>`,
+    log:()=> S.track==='trauma' ? 'Downtime — RTC approx 9 min before arrival, exact time of arrest unknown' : 'Downtime established — approx 7-9 min total, early CPR',
+    type:()=> S.track==='trauma' ? 'warn' : 'good',once:true},
   '4h':{title:'4 H\'s',body:`Hypoxia — being addressed. Hypovolaemia — unlikely. Hypo/Hyperkalaemia — BM pending. <span class="warn">Hypothermia — unlikely indoors.</span>`,log:'4 H\'s considered',type:'info',once:true},
-  '4t':{title:'4 T\'s',body:`<span class="warn">Thrombosis (ACS) most likely — 2hr chest pain, known IHD, VF.</span> Tension PTX — unlikely. Tamponade — unlikely. Toxins — unlikely.`,log:'4 T\'s — thrombosis/ACS most likely aetiology',type:'warn',once:true},
+  '4t':{title:'4 T\'s',
+    body:()=> S.track==='paeds'
+      ? `Tension pneumothorax — no signs. Tamponade — unlikely, no history of trauma. Thrombosis — unlikely in a previously well child. <span class="warn">Toxins — no known access to medicines, but cannot be fully excluded.</span><br><br>No single reversible cause identified. In children, hypoxia is the commonest cause of cardiac arrest — keep ventilation effective.`
+      : `<span class="warn">Thrombosis (ACS) most likely — 2hr chest pain, known IHD, VF.</span> Tension PTX — unlikely. Tamponade — unlikely. Toxins — unlikely.`,
+    log:()=> S.track==='paeds' ? '4 T\'s considered — no single reversible cause identified' : '4 T\'s — thrombosis/ACS most likely aetiology',
+    type:()=> S.track==='paeds' ? 'info' : 'warn',once:true},
   glucose:{title:'Blood Glucose',body:`<span class="good">BM: 6.4 mmol/L — normoglycaemic.</span>`,log:'BM — 6.4 mmol/L, normal',type:'good',once:true},
   team_roles:{title:'Team Roles',body:`<span class="good">Leader (you), compressor, airway delegated.</span> Closed-loop communication.`,log:'Team roles assigned',type:'good',once:true},
   family:{title:'Family',body:`Wife distressed — support assigned. <span class="warn">If termination considered, ensure she is not alone.</span>`,log:'Family managed — support assigned',type:'info',once:true},
@@ -2078,7 +2097,7 @@ const adultResponses = {
   paeds_igel:{title:'Advanced Airway',body:`A <strong class="warn">tracheal tube or supraglottic airway</strong> may be considered if BMV is insufficient or prolonged resuscitation ongoing. When a tracheal tube is in place, compressions can be <strong class="good">continuous</strong> at the appropriate rate. Refer to JRCalc for sizing guidance.`,log:'Advanced airway considered',type:'info',once:true},
   paeds_cpr:{title:'CPR — 15:2 Ratio',body:`Paediatric CPR uses a <strong class="warn">15:2 compression-to-ventilation ratio</strong> (not 30:2). Rate: <strong class="good">100–120 per minute</strong>. Depth: at least <strong class="warn">one third of the chest diameter</strong>. Allow full recoil. Minimise interruptions.`,log:'CPR commenced — 15:2 ratio, 100–120/min',type:'good',once:true},
   paeds_backup:{title:'Priority 1 Backup Requested',body:`<span class="good">Correct — request Priority 1 backup immediately</span> in any paediatric cardiac arrest. Early notification allows specialist paediatric resources to be mobilised. Pre-alert the receiving unit as soon as possible.`,log:'Priority 1 backup requested',type:'good',once:true},
-  paeds_family:{title:'Family on Scene',body:`A parent or carer is likely to be present. Assign a crew member to <strong class="warn">manage and support the family</strong> — away from the resuscitation if possible, but kept informed. Document their account and the medical history.`,log:'Family managed — support assigned',type:'good',once:true},
+  paeds_family:{title:'Family on Scene',body:`A parent or carer is present. The RCUK 2025 guidelines say parents should be <strong class="good">allowed to stay with their child</strong> during resuscitation, unless this compromises anyone's safety. Assign a crew member to <strong class="warn">support them, explain what is happening and keep them informed</strong>. Document their account and the medical history.`,log:'Family supported — crew member assigned, parent able to stay',type:'good',once:true},
   paeds_hx_witness:{title:'Parent / Carer Account',body:`Parent states: <em>"He was playing normally, then sat down and went limp. I could not wake him."</em> <span class="good">No history of choking, trauma, or preceding illness.</span> No known cardiac conditions. Vaccinations up to date.`,log:'Parent account obtained — sudden collapse, no preceding illness',type:'good',once:true},
   paeds_hx_pmh:{title:'Past Medical History',body:`<span class="good">No known cardiac conditions, no previous collapse episodes.</span> Previously fit and well. Normal birth and development. No hospital admissions. No known allergies.`,log:'PMH obtained — no relevant cardiac history, fit and well',type:'good',once:true},
   paeds_hx_meds:{title:'Current Medications',body:`<span class="good">No regular medications.</span> Parent confirms no recent prescribed or over-the-counter medications given.`,log:'Medications reviewed — none',type:'good',once:true}
@@ -2376,7 +2395,7 @@ function submitHRCount(counted) {
 
   if (result === '>100') {
     title = 'HR >100 bpm — Good Response'; titleClass = 'good';
-    body = accuracyHtml + `<span class="good">Heart rate above 100 — this is the target.</span> Continue to monitor breathing and colour. Check SpO₂ against the pre-ductal targets. If breathing spontaneously and HR >100, prepare for transport.<br><br>Continue to reassess every 30 seconds.`;
+    body = accuracyHtml + `<span class="good">Heart rate above 100 — this is the target.</span> Continue to monitor breathing and tone. Check SpO₂ against the target saturations. If breathing spontaneously and HR >100, prepare for transport.<br><br>Continue to reassess every 30 seconds.`;
     addLog(formatTime(S.elapsed), `HR reassessment — ~${userBpm} bpm (${counted} beats/6s), good response`, 'good');
     updateNBMonitor('>100');
     if (S.nbAlgoPhase >= 3) advanceAlgoPhase(5);
@@ -2715,7 +2734,7 @@ async function requestHollieDebrief() {
   const warnItems = Array.from(document.getElementById('debriefWarn').querySelectorAll('.debrief-item')).map(el => el.textContent).join('\n');
   const timeline = S.actionsLog.slice(0, 30).map(e => `[${e.time}] ${e.text}`).join('\n');
 
-  const prompt = `You are Hollie, a friendly, expert paramedic educator for Paramind, a UK pre-hospital education platform. A student has just completed a simulated cardiac arrest resuscitation scenario. Write a conversational, reflective clinical debrief in your voice — warm but clinically rigorous. Do not use bullet points or headers. Write in flowing paragraphs, like a clinical educator talking directly to the student after a simulation. Reference specific things they did and specific timestamps from the timeline. Ask at least one reflective question for them to consider. Address the student directly as "you". Keep it to 3-4 paragraphs.
+  const prompt = `You are Hollie, a friendly, expert paramedic educator for Paramind, a UK pre-hospital education platform. A student has just completed a simulated cardiac arrest resuscitation scenario. Write a conversational, reflective clinical debrief in your voice — warm but clinically rigorous. Do not use bullet points or headers. Write in flowing paragraphs, like a clinical educator talking directly to the student after a simulation. Reference specific things they did and specific timestamps from the timeline. Ask at least one reflective question for them to consider. Address the student directly as "you". Keep it to 3-4 paragraphs. Base all clinical reasoning on the Resuscitation Council UK Guidelines 2025. Do not state drug doses or defibrillation energy settings — refer the student to JRCalc and their trust protocols for those.
 
 SCENARIO: ${trackLabel} — ${variantLabel}
 ELAPSED TIME: ${formatTime(S.elapsed)}
@@ -3033,7 +3052,7 @@ function showDebrief() {
     if(S.done['trauma_bleeding_control'])
       good.push('External haemorrhage control addressed — H (Hypovolaemia) in HOTT considered');
     else
-      warn.push('External haemorrhage was not controlled — uncontrolled haemorrhage is the most common reversible cause of traumatic cardiac arrest and must be addressed simultaneously with CPR');
+      warn.push('External haemorrhage was not controlled — uncontrolled haemorrhage is the most common reversible cause of traumatic cardiac arrest and controlling it takes priority over chest compressions');
 
     if(tv.label !== 'Tension Pneumothorax') {
       if(S.done['trauma_pelvis_splint'])
@@ -3059,11 +3078,11 @@ function showDebrief() {
     const bothSides = S.done['trauma_thoracostomy_l'] && S.done['trauma_thoracostomy_r'];
     const oneSide = S.done['trauma_thoracostomy_l'] || S.done['trauma_thoracostomy_r'];
     if(bothSides)
-      good.push('Bilateral needle chest decompressions performed — T (Tension pneumothorax) correctly addressed; bilateral decompression is standard in all traumatic arrests');
+      good.push('Bilateral chest decompression performed — T (Tension pneumothorax) correctly addressed; the RCUK 2025 algorithm calls for bilateral decompression in traumatic arrest (by thoracostomy where within scope)');
     else if(oneSide)
       warn.push('Only one needle decompression performed — bilateral decompression is required in traumatic cardiac arrest regardless of which side is suspected; always decompress both');
     else
-      warn.push('Bilateral needle chest decompressions were not performed — tension pneumothorax must be excluded in all traumatic arrests; bilateral needle decompression should be performed as standard');
+      warn.push('Bilateral needle chest decompressions were not performed — tension pneumothorax must be excluded in all traumatic arrests; the RCUK 2025 algorithm calls for bilateral chest decompression (needle decompression where thoracostomy is outside your scope)');
 
     // T — Tamponade
     if(S.done['trauma_tamponade_assess'])
@@ -3083,10 +3102,10 @@ function showDebrief() {
       good.push('Termination of resuscitation recognised as appropriate after systematic HOTT assessment — refer to JRCalc for traumatic arrest termination criteria');
 
     const hollie = warn.length === 0
-      ? 'Excellent traumatic arrest run. You applied the HOTT protocol systematically — addressing Hypovolaemia, Oxygenation, Tension pneumothorax, and Tamponade alongside CPR. This is the correct approach in traumatic cardiac arrest: standard compressions alone are ineffective until the reversible cause is corrected. Strong clinical reasoning throughout.'
+      ? 'Excellent traumatic arrest run. You applied the HOTT protocol systematically — addressing Hypovolaemia, Oxygenation, Tension pneumothorax, and Tamponade. This is the correct approach in traumatic cardiac arrest: treating the reversible cause takes priority, because compressions alone are ineffective until it is corrected. Strong clinical reasoning throughout.'
       : warn.length <= 2
-      ? 'Good overall run with a couple of areas to revisit. The core principle is that HOTT causes must be identified and treated simultaneously alongside CPR. ' + (!S.done['trauma_bleeding_control']?'Haemorrhage control is the most common correctable cause and is the priority H in HOTT. ':'' ) + (!bothSides?'Bilateral needle decompression should be performed in all traumatic arrests — do not wait for clinical confirmation of tension before decompressing. ':'') + 'Review the areas below and consider another run.'
-      : 'There are several important areas to review. Traumatic cardiac arrest requires the HOTT framework rather than standard ALS — compressions continue but the priority is simultaneously identifying and treating Hypovolaemia, Oxygenation failure, Tension pneumothorax, and Tamponade. Work through each HOTT cause systematically on your next run.';
+      ? 'Good overall run with a couple of areas to revisit. The core principle is that identifying and treating the HOTT causes takes priority over chest compressions. ' + (!S.done['trauma_bleeding_control']?'Haemorrhage control is the most common correctable cause and is the priority H in HOTT. ':'' ) + (!bothSides?'Bilateral needle decompression should be performed in all traumatic arrests — do not wait for clinical confirmation of tension before decompressing. ':'') + 'Review the areas below and consider another run.'
+      : 'There are several important areas to review. Traumatic cardiac arrest requires the HOTT framework rather than standard ALS — the priority is identifying and treating Hypovolaemia, Oxygenation failure, Tension pneumothorax, and Tamponade, and chest compressions must not delay this. Work through each HOTT cause systematically on your next run.';
 
     document.getElementById('hollieSummary').textContent = hollie;
     document.getElementById('debriefGood').innerHTML = good.length ? good.map(t=>`<div class="debrief-item">${t}</div>`).join('') : '<div class="debrief-item">No standout positives this run — review the areas below</div>';
@@ -3129,6 +3148,9 @@ function showDebrief() {
     if(missedShocks.length === 0 && S.shocksDelivered > 0) good.push(`Defibrillation delivered correctly on all ${S.shocksDelivered} shockable rhythm${S.shocksDelivered>1?'s':''}`);
     if(missedShocks.length > 0) warn.push(`Defibrillation withheld ${missedShocks.length} time${missedShocks.length>1?'s':''} when a shockable rhythm was present — VF/pVT must be treated with immediate defibrillation`);
 
+    // ── Pad position change (refractory shockable rhythm) ──
+    if(S.done['pad_position']) good.push('Pad position change considered after three failed shocks — in line with RCUK 2025 guidance for a refractory shockable rhythm');
+
     // ── Adrenaline timing ──
     if(!S.adrenalineGiven){
       warn.push('Adrenaline was not administered during this resuscitation — for non-shockable rhythms it should be given as soon as access is available; for shockable rhythms after the 3rd shock');
@@ -3142,6 +3164,10 @@ function showDebrief() {
 
       if(givenAfterShocks >= 3){
         good.push(`Adrenaline given after the 3rd shock (${formatTime(givenAt)}) — correct timing for a predominantly shockable arrest`);
+      } else if(S.adrenalineRhythm === 'pea' || S.adrenalineRhythm === 'asystole'){
+        good.push(`Adrenaline given during a non-shockable rhythm (${formatTime(givenAt)}) — correct: for PEA/asystole it is given as soon as access is available`);
+      } else if(S.adrenalineRhythm === null || S.adrenalineRhythm === undefined){
+        warn.push(`Adrenaline given at ${formatTime(givenAt)} before the first rhythm check — the timing of adrenaline depends on the rhythm (as soon as access is available for non-shockable; after the 3rd shock for shockable), so confirm the rhythm first`);
       } else if(givenAfterShocks === 0 && givenAt < 180){
         warn.push(`Adrenaline given at ${formatTime(givenAt)} before any shocks were delivered — in a shockable arrest, adrenaline should be withheld until after the 3rd shock. Early adrenaline in VF may be counterproductive`);
       } else if(givenAfterShocks < 3){
@@ -3172,13 +3198,14 @@ function showDebrief() {
 
     // ── Hollie summary ──
     const warnCount = warn.length;
+    const adrenalineEarly = S.adrenalineGiven && S.adrenalineAfterShocks < 3 && (S.adrenalineRhythm === 'vf' || S.adrenalineRhythm === 'vt');
     let hollie = '';
     if(warnCount === 0){
       hollie = 'Excellent run — you covered all the key decision points correctly. Rhythm identification was accurate, defibrillation was timely, and you managed adrenaline appropriately. Strong situational awareness throughout.';
     } else if(warnCount <= 2){
-      hollie = `Good overall effort with a couple of areas to refine. ${S.adrenalineGiven && S.adrenalineAfterShocks < 3 ? 'The main teaching point here is adrenaline timing — in a shockable arrest, early adrenaline is not only unnecessary but may be detrimental. The priority is defibrillation first, drugs later. ' : ''}${missedShocks.length > 0 ? 'Defibrillation must not be withheld when a shockable rhythm is present — it is the single most effective intervention in VF arrest. ' : ''}Review the timeline and have another run.`;
+      hollie = `Good overall effort with a couple of areas to refine. ${adrenalineEarly ? 'The main teaching point here is adrenaline timing — in a shockable arrest, early adrenaline is not only unnecessary but may be detrimental. The priority is defibrillation first, drugs later. ' : ''}${missedShocks.length > 0 ? 'Defibrillation must not be withheld when a shockable rhythm is present — it is the single most effective intervention in VF arrest. ' : ''}Review the timeline and have another run.`;
     } else {
-      hollie = `There are several important areas to address. ${!S.adrenalineGiven ? 'Adrenaline was not given at all — ensure you establish access early and administer at the correct point in the algorithm. ' : S.adrenalineAfterShocks < 3 ? 'Adrenaline was given too early — the guideline for shockable arrest is clearly after the 3rd shock. Giving it earlier does not improve outcomes and may cause harm. ' : ''}${!S.defibPadsOn ? 'Defib pads are fundamental — without them you have no rhythm information and cannot defibrillate. Apply them as a first priority. ' : ''}${missedShocks.length > 0 ? 'Shockable rhythms were not treated — defibrillation is the most important intervention in VF and must not be delayed or withheld. ' : ''}Work through each area in the list below and run the scenario again.`;
+      hollie = `There are several important areas to address. ${!S.adrenalineGiven ? 'Adrenaline was not given at all — ensure you establish access early and administer at the correct point in the algorithm. ' : adrenalineEarly ? 'Adrenaline was given too early — the guideline for shockable arrest is clearly after the 3rd shock. Giving it earlier does not improve outcomes and may cause harm. ' : ''}${!S.defibPadsOn ? 'Defib pads are fundamental — without them you have no rhythm information and cannot defibrillate. Apply them as a first priority. ' : ''}${missedShocks.length > 0 ? 'Shockable rhythms were not treated — defibrillation is the most important intervention in VF and must not be delayed or withheld. ' : ''}Work through each area in the list below and run the scenario again.`;
     }
 
     document.getElementById('hollieSummary').textContent = hollie;
