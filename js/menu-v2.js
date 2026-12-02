@@ -69,6 +69,7 @@
         // Reflect section
         reflectNav: [
             { id: 'afterthecall', href: 'after-the-call.html', icon: 'bi-moon-stars', label: 'Debrief Your Calls', isPro: true },
+            { id: 'inquests', href: 'lessons-from-inquests.html', icon: 'bi-bank', label: 'Lessons from Inquests', isPro: true },
             { id: 'cpd', href: 'cpd.html', icon: 'bi-award', label: 'CPD Portfolio', isPro: true },
             { id: 'ebook', href: 'index-free-paramedic-book.html', icon: 'bi-book', label: 'Think Like a Paramedic' }
         ],
@@ -108,6 +109,7 @@
         if (path.includes('ecg')) return 'ecg';
         if (path.includes('blood-lab')) return 'bloodlab';
         if (path.includes('after-the-call')) return 'afterthecall';
+        if (path.includes('lessons-from-inquests')) return 'inquests';
         if (path.includes('cpd')) return 'cpd';
         if (path.includes('flashcards')) return 'flashcards';
         if (path.includes('index-free-paramedic-book')) return 'ebook';
