@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Lessons from Inquests: real cases from coroners' reports, worked through step by step, for UK paramedics and student paramedics.">
+    <title>Lessons from Inquests | Paramind</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Paramind CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/menu-v2.css">
+
+    <style>
+        /* ==================== LESSONS FROM INQUESTS ==================== */
+        .li-page { min-height: 100vh; background: var(--color-gray-50); }
+        .li-container { max-width: 620px; margin: 0 auto; padding: 1rem 1.1rem 7.5rem; color: #212529; font-family: var(--font-secondary); font-size: 1.05rem; line-height: 1.55; }
+        .li-container button { font-family: inherit; }
+        .li-container p { margin: 0; }
+        .li-container h1, .li-container h2, .li-container h3 { font-family: var(--font-primary); color: #1F3A44; letter-spacing: -0.02em; margin: 0; }
+        .li-container h1 { font-size: 2rem; line-height: 1.12; font-weight: 800; }
+        .li-container h2 { font-size: 1.6rem; line-height: 1.18; font-weight: 800; }
+        .li-container h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: 0; }
+
+        .li-section-name { font-family: var(--font-primary); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6C757D; margin: 0.4rem 0 0.6rem; }
+        .li-stack { display: flex; flex-direction: column; gap: 1.1rem; }
+        .li-stack-sm { display: flex; flex-direction: column; gap: 0.6rem; }
+        .li-eyebrow { font-family: var(--font-primary); font-weight: 700; font-size: 0.8rem; color: var(--color-teal-dark); letter-spacing: 0.04em; text-transform: uppercase; }
+        .li-lead { font-size: 1.12rem; color: #495057; }
+        .li-small { font-size: 0.88rem; color: #6C757D; }
+
+        /* Progress */
+        .li-progress { display: flex; gap: 5px; margin-bottom: 0.4rem; }
+        .li-progress span { flex: 1; height: 5px; border-radius: 3px; background: #DEE2E6; }
+        .li-progress span.done { background: var(--color-teal); }
+        .li-progress-label { font-size: 0.82rem; color: #6C757D; margin-bottom: 1.1rem; font-variant-numeric: tabular-nums; }
+
+        /* Cards */
+        .li-card { background: #fff; border: 1px solid #DEE2E6; border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.65rem; }
+        .li-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+        .li-facts li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #DEE2E6; }
+        .li-facts li:first-child { padding-top: 0; }
+        .li-facts li:last-child { border-bottom: 0; padding-bottom: 0; }
+        .li-facts .k { color: #6C757D; font-size: 0.95rem; flex: none; }
+        .li-facts .v { font-weight: 700; text-align: right; }
+        .li-respect { background: #1F3A44; color: #E6EEF0; border-radius: 12px; padding: 1rem 1.1rem; font-size: 1rem; }
+        .li-respect strong { color: #fff; }
+        .li-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+        .li-duo .li-card { padding: 0.85rem; }
+        .li-duo .who { font-family: var(--font-primary); font-size: 0.78rem; color: #6C757D; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+        .li-duo .says { font-family: var(--font-primary); font-weight: 800; font-size: 1.15rem; line-height: 1.2; color: #1F3A44; }
+        @media (max-width: 400px) { .li-duo { grid-template-columns: 1fr; } }
+
+        /* Pause point */
+        .li-pause { background: #E8F3F5; border: 1px solid #C5E0E6; border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.85rem; }
+        .li-pause-tag { font-family: var(--font-primary); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-teal-dark); }
+        .li-pause .q { font-family: var(--font-primary); font-weight: 700; font-size: 1.18rem; line-height: 1.3; color: #1F3A44; }
+        .li-pause .hint { font-size: 0.88rem; color: #495057; margin-top: -0.45rem; }
+        .li-options { display: flex; flex-direction: column; gap: 0.55rem; }
+        .li-opt { font-size: 1rem; text-align: left; width: 100%; min-height: 50px; padding: 0.7rem 0.85rem; border-radius: 10px; cursor: pointer; background: #fff; color: #212529; border: 2px solid #DEE2E6; display: flex; align-items: center; gap: 0.7rem; }
+        .li-opt .mark { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #ADB5BD; background: #fff; display: inline-flex; align-items: center; justify-content: center; }
+        .li-opt.multi .mark { border-radius: 6px; }
+        .li-opt[aria-pressed="true"] { border-color: var(--color-teal); background: #F4FAFB; }
+        .li-opt[aria-pressed="true"] .mark { border-color: var(--color-teal); background: var(--color-teal); }
+        .li-opt[aria-pressed="true"] .mark::after { content: ""; width: 9px; height: 5px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(-45deg) translateY(-1px); }
+        .li-opt:disabled { cursor: default; opacity: 0.75; }
+        .li-opt:focus-visible, .li-btn:focus-visible, .li-container a:focus-visible, .li-container textarea:focus-visible, .li-case-link:focus-visible { outline: 3px solid #F0AD4E; outline-offset: 2px; }
+
+        .li-btn { font-family: var(--font-primary); font-weight: 700; font-size: 1rem; min-height: 50px; padding: 0.7rem 1.2rem; border-radius: 10px; cursor: pointer; border: 2px solid var(--color-teal); background: var(--color-teal); color: #fff; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .li-btn:hover { background: var(--color-teal-dark); border-color: var(--color-teal-dark); color: #fff; }
+        .li-btn.ghost { background: transparent; color: var(--color-teal-dark); }
+        .li-btn.ghost:hover { background: #E8F3F5; color: var(--color-teal-dark); }
+        .li-btn:disabled { background: #CED4DA; border-color: #CED4DA; color: #fff; cursor: not-allowed; }
+        .li-btn.saved, .li-btn.saved:disabled { background: #4A9A4A; border-color: #4A9A4A; color: #fff; }
+
+        .li-reveal { display: none; flex-direction: column; gap: 0.7rem; background: #fff; border: 1px solid #DEE2E6; border-left: 4px solid #1F3A44; border-radius: 0 12px 12px 0; padding: 1rem 1.1rem; }
+        .li-reveal.show { display: flex; }
+        .li-reveal .label { font-family: var(--font-primary); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #1F3A44; }
+        .li-yours { font-size: 0.95rem; color: #495057; background: var(--color-gray-50); border-radius: 8px; padding: 0.6rem 0.75rem; }
+        .li-list { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; }
+
+        .li-outcome { background: #1F3A44; color: #E6EEF0; border-radius: 12px; padding: 1.35rem 1.25rem; display: flex; flex-direction: column; gap: 0.85rem; font-size: 1.1rem; }
+        .li-outcome .final { color: #fff; font-family: var(--font-primary); font-weight: 700; font-size: 1.3rem; }
+
+        .li-numbered { list-style: none; counter-reset: n; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+        .li-numbered li { counter-increment: n; display: grid; grid-template-columns: 30px 1fr; gap: 0.6rem; align-items: start; }
+        .li-numbered li::before { content: counter(n); font-family: var(--font-primary); font-weight: 800; font-size: 0.85rem; color: var(--color-teal-dark); background: #E8F3F5; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+
+        .li-lesson { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.85rem 0; border-bottom: 1px solid #DEE2E6; }
+        .li-lesson:first-child { padding-top: 0; }
+        .li-lesson:last-child { border-bottom: 0; padding-bottom: 0; }
+        .li-tag { align-self: flex-start; font-family: var(--font-primary); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-teal-dark); background: #E8F3F5; border-radius: 999px; padding: 0.2rem 0.65rem; }
+
+        .li-fieldlabel { font-family: var(--font-primary); font-weight: 700; color: #1F3A44; }
+        .li-container textarea { font: inherit; width: 100%; min-height: 110px; border: 2px solid #DEE2E6; border-radius: 10px; padding: 0.75rem; background: #fff; color: #212529; resize: vertical; }
+        .li-note { display: none; font-size: 0.92rem; border-radius: 8px; padding: 0.6rem 0.75rem; }
+        .li-note.show { display: block; }
+        .li-note.err { color: #842029; background: #F8D7DA; border: 1px solid #F1AEB5; }
+        .li-note.ok { color: #1E5C28; background: #E6F4E8; border: 1px solid #B7DDBC; }
+        .li-sources a { color: var(--color-teal-dark); font-weight: 700; }
+
+        /* Hub */
+        .li-hub-head h1 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.75rem; }
+        .li-hub-head h1 i { color: var(--color-teal); }
+        .li-case-link { width: 100%; text-align: left; background: #fff; border: 1px solid #DEE2E6; border-radius: 12px; padding: 0.85rem 1rem; display: flex; align-items: center; gap: 0.75rem; cursor: pointer; color: #212529; }
+        .li-case-link:hover { border-color: var(--color-teal); }
+        .li-case-link .t { font-family: var(--font-primary); font-weight: 700; color: #1F3A44; }
+        .li-case-link .m { font-size: 0.85rem; color: #6C757D; }
+        .li-case-link i { margin-left: auto; color: var(--color-teal); }
+        .li-preview-flag { font-family: var(--font-primary); font-size: 0.75rem; font-weight: 700; color: #664D03; background: #FFF3CD; border: 1px solid #F0D98A; border-radius: 999px; padding: 0.15rem 0.6rem; align-self: flex-start; }
+
+        /* Bottom action bar (case view only) */
+        .li-nav { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.97); border-top: 1px solid #DEE2E6; z-index: 50; display: none; }
+        .li-nav.show { display: block; }
+        .li-nav-inner { max-width: 620px; margin: 0 auto; padding: 0.7rem 1.1rem calc(0.7rem + env(safe-area-inset-bottom, 0px)); display: flex; gap: 0.6rem; }
+        .li-nav .li-btn { flex: 1; }
+        .li-nav .li-btn.ghost { flex: 0 0 100px; }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .li-reveal.show { animation: liRise 0.25s ease-out; }
+            @keyframes liRise { from { transform: translateY(6px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+        }
+    </style>
+</head>
+<body class="li-page">
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="member-navbar">
+    <div class="container">
+        <span class="brand-text">
+            <a class="navbar-brand" href="landing.html">
+                <span class="brand-para">para</span><span class="brand-mind">mind</span>
+            </a>
+        </span>
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+
+<div class="li-container" id="liApp"></div>
+
+<div class="li-nav" id="liNav">
+    <div class="li-nav-inner">
+        <button type="button" class="li-btn ghost" id="liBack">Back</button>
+        <button type="button" class="li-btn" id="liNext">Continue</button>
+    </div>
+</div>
+
+<!-- Lessons from Inquests content -->
+<script src="js/inquest-cases-data.js?v=1"></script>
+
+<script>
+/* ==================== LESSONS FROM INQUESTS — PAGE ENGINE ====================
+ * Reads window.INQUEST_CASES (js/inquest-cases-data.js) and shows:
+ *   - a hub: the newest released case, then earlier cases
+ *   - a case player: one step at a time, with pause points
+ * A case is shown once its releaseDate (UK time) has arrived.
+ * Add ?preview=1 to the address to see unreleased cases too (for checking).
+ * ========================================================================== */
+(function () {
+    'use strict';
+
+    var app = document.getElementById('liApp');
+    var nav = document.getElementById('liNav');
+    var backBtn = document.getElementById('liBack');
+    var nextBtn = document.getElementById('liNext');
+
+    var ALL = window.INQUEST_CASES || [];
+    var PREVIEW = /[?&]preview=1(&|$)/.test(window.location.search);
+
+    function todayUK() {
+        try {
+            return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        } catch (e) {
+            return new Date().toISOString().slice(0, 10);
+        }
+    }
+    function isReleased(c) { return c.releaseDate <= todayUK(); }
+    function monthLabel(c) {
+        var p = c.releaseDate.split('-');
+        return new Date(Number(p[0]), Number(p[1]) - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    }
+    function visibleCases() {
+        return ALL.filter(function (c) { return PREVIEW || isReleased(c); })
+                  .sort(function (a, b) { return a.releaseDate < b.releaseDate ? 1 : -1; });
+    }
+
+    // Small DOM helper: el('div', 'class', 'text')
+    function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined && text !== null) n.textContent = text;
+        return n;
+    }
+
+    // ==================== STATE ====================
+    var state = { caseItem: null, step: 0, answers: {}, done: {}, nodes: [], saved: false };
+
+    // ==================== HUB ====================
+    function renderHub() {
+        state.caseItem = null;
+        nav.classList.remove('show');
+        app.textContent = '';
+        var wrap = el('div', 'li-stack');
+
+        var head = el('div', 'li-stack-sm li-hub-head');
+        var h1 = el('h1');
+        h1.appendChild(el('i', 'bi bi-bank'));
+        h1.appendChild(document.createTextNode('Lessons from Inquests'));
+        head.appendChild(h1);
+        head.appendChild(el('p', 'li-lead', 'Real cases from coroners\' reports. You see what the crew saw, in the order they saw it, and decide what you would be thinking at each point.'));
+        wrap.appendChild(head);
+
+        var cases = visibleCases();
+        if (!cases.length) {
+            var empty = el('div', 'li-card');
+            empty.appendChild(el('p', null, 'The first case is on its way. Please check back soon.'));
+            wrap.appendChild(empty);
+            app.appendChild(wrap);
+            return;
+        }
+
+        var current = cases[0];
+        var card = el('div', 'li-card');
+        card.appendChild(el('span', 'li-eyebrow', 'This month\'s case · ' + monthLabel(current)));
+        if (!isReleased(current)) card.appendChild(el('span', 'li-preview-flag', 'Preview: not released yet'));
+        card.appendChild(el('h2', null, current.title));
+        card.appendChild(el('p', 'li-small', 'About ' + current.minutes + ' minutes · ' + current.themes.join(' · ')));
+        var start = el('button', 'li-btn', 'Open this case');
+        start.type = 'button';
+        start.addEventListener('click', function () { window.location.hash = 'case-' + current.id; });
+        card.appendChild(start);
+        wrap.appendChild(card);
+
+        if (cases.length > 1) {
+            var earlier = el('div', 'li-stack-sm');
+            earlier.appendChild(el('p', 'li-section-name', 'Earlier cases'));
+            cases.slice(1).forEach(function (c) {
+                var b = el('button', 'li-case-link');
+                b.type = 'button';
+                var txt = el('span', 'li-stack-sm');
+                txt.style.gap = '0.1rem';
+                txt.appendChild(el('span', 't', c.title));
+                txt.appendChild(el('span', 'm', monthLabel(c) + ' · about ' + c.minutes + ' minutes'));
+                b.appendChild(txt);
+                b.appendChild(el('i', 'bi bi-arrow-right'));
+                b.addEventListener('click', function () { window.location.hash = 'case-' + c.id; });
+                earlier.appendChild(b);
+            });
+            wrap.appendChild(earlier);
+        }
+
+        var foot = el('div', 'li-respect');
+        var fp = el('p');
+        fp.appendChild(el('strong', null, 'These are real people, and their families took part in the inquests. '));
+        fp.appendChild(document.createTextNode('Names, places and ambulance services are left out of each case. A new case is added on the 1st of each month.'));
+        foot.appendChild(fp);
+        wrap.appendChild(foot);
+
+        app.appendChild(wrap);
+        window.scrollTo(0, 0);
+    }
+
+    // ==================== BLOCKS ====================
+    function renderSimple(b) {
+        if (b.t === 'lead') return el('p', 'li-lead', b.text);
+        if (b.t === 'p') return el('p', null, b.text);
+        if (b.t === 'small') return el('p', 'li-small', b.text);
+        if (b.t === 'list') {
+            var ul = el('ul', 'li-list');
+            b.items.forEach(function (i) { ul.appendChild(el('li', null, i)); });
+            return ul;
+        }
+        return null;
+    }
+
+    function renderBlock(b, ctx) {
+        var simple = renderSimple(b);
+        if (simple) return simple;
+
+        if (b.t === 'card') {
+            var c = el('div', 'li-card');
+            if (b.title) c.appendChild(el('h3', null, b.title));
+            (b.paras || []).forEach(function (p) { c.appendChild(el('p', null, p)); });
+            if (b.small) c.appendChild(el('p', 'li-small', b.small));
+            return c;
+        }
+        if (b.t === 'facts') {
+            var f = el('div', 'li-card');
+            var ul = el('ul', 'li-facts');
+            b.rows.forEach(function (r) {
+                var li = el('li');
+                li.appendChild(el('span', 'k', r[0]));
+                li.appendChild(el('span', 'v', r[1]));
+                ul.appendChild(li);
+            });
+            f.appendChild(ul);
+            if (b.small) f.appendChild(el('p', 'li-small', b.small));
+            return f;
+        }
+        if (b.t === 'duo') {
+            var d = el('div', 'li-duo');
+            b.items.forEach(function (it) {
+                var c2 = el('div', 'li-card');
+                c2.appendChild(el('span', 'who', it[0]));
+                c2.appendChild(el('span', 'says', it[1]));
+                d.appendChild(c2);
+            });
+            return d;
+        }
+        if (b.t === 'respect') {
+            var r2 = el('div', 'li-respect');
+            var p2 = el('p');
+            p2.appendChild(el('strong', null, b.strong + ' '));
+            p2.appendChild(document.createTextNode(b.text));
+            r2.appendChild(p2);
+            return r2;
+        }
+        if (b.t === 'outcome') {
+            var o = el('div', 'li-outcome');
+            b.paras.forEach(function (p) { o.appendChild(el('p', null, p)); });
+            if (b.final) o.appendChild(el('p', 'final', b.final));
+            return o;
+        }
+        if (b.t === 'numbered') {
+            var n = el('div', 'li-card');
+            var ol = el('ol', 'li-numbered');
+            b.items.forEach(function (i) { var li = el('li'); li.appendChild(el('span', null, i)); ol.appendChild(li); });
+            n.appendChild(ol);
+            return n;
+        }
+        if (b.t === 'lessons') {
+            var l = el('div', 'li-card');
+            l.style.gap = '0';
+            b.items.forEach(function (it) {
+                var row = el('div', 'li-lesson');
+                row.appendChild(el('span', 'li-tag', it[0]));
+                row.appendChild(el('p', null, it[1]));
+                l.appendChild(row);
+            });
+            return l;
+        }
+        if (b.t === 'pause') return renderPause(b, ctx);
+        return document.createComment('unknown block');
+    }
+
+    // ==================== PAUSE POINT ====================
+    function renderPause(b, ctx) {
+        var frag = document.createDocumentFragment();
+        var box = el('div', 'li-pause');
+        box.appendChild(el('span', 'li-pause-tag', 'Pause point ' + ctx.pauseIndex + ' of ' + ctx.pauseTotal));
+        box.appendChild(el('p', 'q', b.q));
+        if (b.hint) box.appendChild(el('p', 'hint', b.hint));
+
+        var opts = el('div', 'li-options');
+        var buttons = [];
+        b.options.forEach(function (o) {
+            var text = typeof o === 'string' ? o : o.text;
+            var key = typeof o === 'string' ? '' : (o.key || '');
+            var btn = el('button', 'li-opt' + (b.mode === 'multi' ? ' multi' : ''));
+            btn.type = 'button';
+            btn.setAttribute('aria-pressed', 'false');
+            btn.setAttribute('data-key', key);
+            var mark = el('span', 'mark');
+            mark.setAttribute('aria-hidden', 'true');
+            btn.appendChild(mark);
+            btn.appendChild(el('span', null, text));
+            btn.liText = text;
+            buttons.push(btn);
+            opts.appendChild(btn);
+        });
+        box.appendChild(opts);
+
+        var commit = el('button', 'li-btn', 'Commit my answer');
+        commit.type = 'button';
+        commit.disabled = true;
+        box.appendChild(commit);
+
+        var reveal = el('div', 'li-reveal');
+        reveal.appendChild(el('span', 'label', b.reveal.label));
+        var compareNode = null;
+        b.reveal.blocks.forEach(function (rb) {
+            if (rb.t === 'compare') { compareNode = el('p', 'li-yours'); reveal.appendChild(compareNode); return; }
+            var n = renderSimple(rb);
+            if (n) reveal.appendChild(n);
+        });
+
+        function pressed() { return buttons.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; }); }
+
+        buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var on = btn.getAttribute('aria-pressed') === 'true';
+                if (b.mode === 'single') {
+                    buttons.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+                    btn.setAttribute('aria-pressed', 'true');
+                } else {
+                    if (btn.getAttribute('data-key') === 'none' && !on) {
+                        buttons.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+                    } else if (!on) {
+                        buttons.forEach(function (x) { if (x.getAttribute('data-key') === 'none') x.setAttribute('aria-pressed', 'false'); });
+                    }
+                    btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+                }
+                commit.disabled = pressed().length === 0;
+            });
+        });
+
+        commit.addEventListener('click', function () {
+            var chosen = pressed();
+            if (!chosen.length) return;
+            state.answers[b.key] = chosen.map(function (x) { return x.liText; });
+            buttons.forEach(function (x) { x.disabled = true; });
+            commit.hidden = true;
+            state.done[ctx.stepIndex] = true;
+            if (compareNode && b.compare) {
+                var keys = chosen.map(function (x) { return x.getAttribute('data-key'); });
+                var shared = keys.filter(function (k) { return b.compare.keys.indexOf(k) !== -1; }).length;
+                compareNode.textContent = shared === 0 ? b.compare.none : (shared === 1 ? b.compare.one : b.compare.many.replace('{n}', shared));
+            }
+            reveal.classList.add('show');
+            nextBtn.disabled = false;
+            try { reveal.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+        });
+
+        frag.appendChild(box);
+        frag.appendChild(reveal);
+        return frag;
+    }
+
+    // ==================== FINAL STEP EXTRAS ====================
+    function renderFinalExtras(c, holder) {
+        // Your answers
+        var recap = el('div', 'li-card');
+        recap.appendChild(el('h3', null, 'Your answers'));
+        var list = el('div', 'li-stack-sm');
+        c.steps.forEach(function (s) {
+            s.blocks.forEach(function (b) {
+                if (b.t !== 'pause') return;
+                var p = el('p', 'li-yours');
+                p.appendChild(el('strong', null, b.recap + ' '));
+                p.appendChild(document.createTextNode(state.answers[b.key] ? state.answers[b.key].join('; ') : 'Not answered'));
+                list.appendChild(p);
+            });
+        });
+        recap.appendChild(list);
+        holder.appendChild(recap);
+
+        // Reflection + save
+        var refl = el('div', 'li-card');
+        var label = el('label', 'li-fieldlabel', c.reflectionPrompt);
+        label.setAttribute('for', 'liReflection');
+        var ta = el('textarea');
+        ta.id = 'liReflection';
+        ta.placeholder = 'A few sentences in your own words.';
+        ta.maxLength = 3000;
+        var saveBtn = el('button', 'li-btn');
+        saveBtn.type = 'button';
+        saveBtn.id = 'liSaveBtn';
+        saveBtn.innerHTML = '<i class="bi bi-award"></i> Save to my CPD Portfolio';
+        var note = el('p', 'li-note');
+        note.setAttribute('role', 'status');
+        refl.appendChild(label);
+        refl.appendChild(ta);
+        var actions = el('div', 'li-stack-sm');
+        actions.appendChild(saveBtn);
+        actions.appendChild(note);
+        if (c.followUp) {
+            var fu = el('a', 'li-btn ghost', c.followUp.label);
+            fu.href = c.followUp.href;
+            actions.appendChild(fu);
+        }
+        refl.appendChild(actions);
+        holder.appendChild(refl);
+
+        saveBtn.addEventListener('click', function () { saveToPortfolio(c, ta, saveBtn, note); });
+
+        // Sources
+        var src = el('div', 'li-card li-sources');
+        src.appendChild(el('h3', null, 'Sources'));
+        var ul = el('ul', 'li-list');
+        c.sources.forEach(function (s) {
+            var li = el('li');
+            var a = el('a', null, s.label);
+            a.href = s.href;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            li.appendChild(a);
+            li.appendChild(document.createTextNode(', ' + s.publisher));
+            ul.appendChild(li);
+        });
+        src.appendChild(ul);
+        src.appendChild(el('p', 'li-small', 'Contains public sector information licensed under the Open Government Licence v3.0. The source reports name the people and organisations involved.'));
+        holder.appendChild(src);
+
+        var again = el('button', 'li-btn ghost', 'Back to all cases');
+        again.type = 'button';
+        again.addEventListener('click', function () { window.location.hash = ''; });
+        holder.appendChild(again);
+    }
+
+    // ==================== SAVE TO PORTFOLIO (existing cpdRecords collection) ====================
+    function showNote(note, kind, text) {
+        note.className = 'li-note show ' + kind;
+        note.textContent = text;
+    }
+
+    async function saveToPortfolio(c, ta, btn, note) {
+        if (btn.disabled) return;
+        var text = (ta.value || '').trim();
+        if (text.length < 20) {
+            showNote(note, 'err', 'Please write a sentence or two first, so there is a reflection to save.');
+            ta.focus();
+            return;
+        }
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Saving…';
+        try {
+            var user = firebase.auth().currentUser;
+            if (!user) throw new Error('Not signed in');
+            await firebase.firestore().collection('users').doc(user.uid).collection('cpdRecords').add({
+                type:                 'inquest-lesson',
+                scenarioId:           'inquest-' + c.id,
+                scenarioCode:         c.code,
+                scenarioType:         'Lessons from Inquests — ' + c.title,
+                scenarioCategory:     'Lessons from Inquests',
+                learning:             c.themes.join(', '),
+                reflection:           text,
+                pauseAnswers:         state.answers,
+                questionsAsked:       0,
+                assessmentsPerformed: 0,
+                completedAt:          new Date()
+            });
+            state.saved = true;
+            btn.classList.add('saved');
+            btn.innerHTML = '<i class="bi bi-check-circle-fill"></i> Saved to your CPD Portfolio';
+            ta.readOnly = true;
+            showNote(note, 'ok', 'Saved. You can find it in your CPD Portfolio.');
+        } catch (e) {
+            console.error('Lessons from Inquests save error:', e);
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-award"></i> Save to my CPD Portfolio';
+            showNote(note, 'err', 'Sorry, that did not save. Please check your connection and try again.');
+        }
+    }
+
+    // ==================== CASE PLAYER ====================
+    function openCase(c) {
+        state = { caseItem: c, step: 0, answers: {}, done: {}, nodes: [], saved: false };
+        app.textContent = '';
+
+        app.appendChild(el('p', 'li-section-name', 'Lessons from Inquests'));
+        var prog = el('div', 'li-progress');
+        prog.setAttribute('aria-hidden', 'true');
+        c.steps.forEach(function () { prog.appendChild(el('span')); });
+        app.appendChild(prog);
+        var label = el('p', 'li-progress-label');
+        app.appendChild(label);
+        state.prog = prog;
+        state.label = label;
+
+        var pauseTotal = 0;
+        c.steps.forEach(function (s) { s.blocks.forEach(function (b) { if (b.t === 'pause') pauseTotal += 1; }); });
+        var pauseIndex = 0;
+
+        c.steps.forEach(function (s, i) {
+            var sec = el('section', 'li-stack');
+            sec.hidden = true;
+            sec.appendChild(el('p', 'li-eyebrow', (i === 0 ? monthLabel(c) + ' · ' : '') + s.eyebrow));
+            sec.appendChild(el(i === 0 ? 'h1' : 'h2', null, s.heading));
+            var hasPause = false;
+            s.blocks.forEach(function (b) {
+                if (b.t === 'pause') { pauseIndex += 1; hasPause = true; }
+                sec.appendChild(renderBlock(b, { stepIndex: i, pauseIndex: pauseIndex, pauseTotal: pauseTotal }));
+            });
+            sec.liHasPause = hasPause;
+            if (s.final) {
+                var extras = el('div', 'li-stack');
+                sec.appendChild(extras);
+                sec.liExtras = extras;
+            }
+            state.nodes.push(sec);
+            app.appendChild(sec);
+        });
+
+        nav.classList.add('show');
+        showStep();
+    }
+
+    function stepReady(i) {
+        return !state.nodes[i].liHasPause || state.done[i] === true;
+    }
+
+    function showStep() {
+        var c = state.caseItem;
+        var i = state.step;
+        state.nodes.forEach(function (n, idx) { n.hidden = idx !== i; });
+        Array.prototype.forEach.call(state.prog.children, function (dot, idx) { dot.classList.toggle('done', idx <= i); });
+        state.label.textContent = 'Step ' + (i + 1) + ' of ' + c.steps.length + ' · ' + c.steps[i].title;
+
+        var last = i === c.steps.length - 1;
+        backBtn.textContent = i === 0 ? 'All cases' : 'Back';
+        nextBtn.hidden = last;
+        nextBtn.textContent = i === 0 ? 'Start the case' : 'Continue';
+        nextBtn.disabled = !stepReady(i);
+
+        if (last && state.nodes[i].liExtras && !state.nodes[i].liExtrasBuilt) {
+            renderFinalExtras(c, state.nodes[i].liExtras);
+            state.nodes[i].liExtrasBuilt = true;
+        }
+        window.scrollTo(0, 0);
+    }
+
+    nextBtn.addEventListener('click', function () {
+        if (!state.caseItem) return;
+        if (state.step < state.caseItem.steps.length - 1 && stepReady(state.step)) { state.step += 1; showStep(); }
+    });
+    backBtn.addEventListener('click', function () {
+        if (!state.caseItem) return;
+        if (state.step === 0) { window.location.hash = ''; return; }
+        state.step -= 1;
+        showStep();
+    });
+
+    // ==================== ROUTING ====================
+    function onRoute() {
+        var h = (window.location.hash || '').replace(/^#/, '');
+        if (h.indexOf('case-') === 0) {
+            var id = h.slice(5);
+            var found = visibleCases().filter(function (c) { return c.id === id; })[0];
+            if (found) { openCase(found); return; }
+        }
+        renderHub();
+    }
+
+    window.addEventListener('hashchange', onRoute);
+    onRoute();
+})();
+</script>
+
+<!-- Scripts -->
+<script src="js/app.js"></script>
+<script src="js/menu-v2.js"></script>
+<script src="js/pro-guard.js"></script>
+</body>
+</html>
