@@ -185,7 +185,9 @@
     var nextBtn = document.getElementById('liNext');
 
     var ALL = window.INQUEST_CASES || [];
-    var PREVIEW = /[?&]preview=1(&|$)/.test(window.location.search);
+    // Preview of unreleased cases: automatic for the admin account, or add ?preview=1 to the address.
+    var PREVIEW = /[?&]preview(=[^&]*)?(&|$)/i.test(window.location.search);
+    var ADMIN_EMAIL = 'markdevon@gmail.com';
 
     function todayUK() {
         try {
@@ -242,7 +244,7 @@
         var current = cases[0];
         var card = el('div', 'li-card');
         card.appendChild(el('span', 'li-eyebrow', 'This month\'s case · ' + monthLabel(current)));
-        if (!isReleased(current)) card.appendChild(el('span', 'li-preview-flag', 'Preview: not released yet'));
+        if (!isReleased(current)) card.appendChild(el('span', 'li-preview-flag', 'Preview: releases ' + monthLabel(current) + ', members cannot see this yet'));
         card.appendChild(el('h2', null, current.title));
         card.appendChild(el('p', 'li-small', 'About ' + current.minutes + ' minutes · ' + current.themes.join(' · ')));
         var start = el('button', 'li-btn', 'Open this case');
@@ -260,7 +262,7 @@
                 var txt = el('span', 'li-stack-sm');
                 txt.style.gap = '0.1rem';
                 txt.appendChild(el('span', 't', c.title));
-                txt.appendChild(el('span', 'm', monthLabel(c) + ' · about ' + c.minutes + ' minutes'));
+                txt.appendChild(el('span', 'm', (isReleased(c) ? '' : 'Preview · ') + monthLabel(c) + ' · about ' + c.minutes + ' minutes'));
                 b.appendChild(txt);
                 b.appendChild(el('i', 'bi bi-arrow-right'));
                 b.addEventListener('click', function () { window.location.hash = 'case-' + c.id; });
@@ -653,6 +655,27 @@
 
     window.addEventListener('hashchange', onRoute);
     onRoute();
+
+    // ==================== ADMIN PREVIEW ====================
+    // Firebase is loaded by menu-v2.js after this script, so wait for it, then check who is signed in.
+    (function watchForAdmin() {
+        var tries = 0;
+        var timer = setInterval(function () {
+            tries += 1;
+            if (typeof firebase !== 'undefined' && firebase.auth && firebase.apps && firebase.apps.length > 0) {
+                clearInterval(timer);
+                firebase.auth().onAuthStateChanged(function (user) {
+                    var email = user && user.email ? user.email.toLowerCase() : '';
+                    if (email === ADMIN_EMAIL && !PREVIEW) {
+                        PREVIEW = true;
+                        if (!state.caseItem) renderHub();
+                    }
+                });
+            } else if (tries > 150) {
+                clearInterval(timer);
+            }
+        }, 200);
+    })();
 })();
 </script>
 
