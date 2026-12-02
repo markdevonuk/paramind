@@ -237,43 +237,59 @@
         honest.appendChild(el('p', null, 'At each pause point, choose what you would honestly think on the day, not the answer you think we are looking for. That is where the value of this lies. There are no scores, and nobody else sees what you choose.'));
         wrap.appendChild(honest);
 
+        // Members only ever get released cases. The admin preview adds a separate "Coming up" list.
         var cases = visibleCases();
-        if (!cases.length) {
+        var released = cases.filter(isReleased);
+        var upcoming = cases.filter(function (c) { return !isReleased(c); })
+                            .sort(function (a, b) { return a.releaseDate < b.releaseDate ? -1 : 1; });
+
+        function caseLink(c, meta) {
+            var b = el('button', 'li-case-link');
+            b.type = 'button';
+            var txt = el('span', 'li-stack-sm');
+            txt.style.gap = '0.1rem';
+            txt.appendChild(el('span', 't', c.title));
+            txt.appendChild(el('span', 'm', meta));
+            b.appendChild(txt);
+            b.appendChild(el('i', 'bi bi-arrow-right'));
+            b.addEventListener('click', function () { window.location.hash = 'case-' + c.id; });
+            return b;
+        }
+
+        if (!released.length) {
             var empty = el('div', 'li-card');
             empty.appendChild(el('p', null, 'The first case is on its way. Please check back soon.'));
             wrap.appendChild(empty);
-            app.appendChild(wrap);
-            return;
+        } else {
+            var current = released[0];
+            var card = el('div', 'li-card');
+            card.appendChild(el('span', 'li-eyebrow', 'This month\'s case · ' + monthLabel(current)));
+            card.appendChild(el('h2', null, current.title));
+            card.appendChild(el('p', 'li-small', 'About ' + current.minutes + ' minutes · ' + current.themes.join(' · ')));
+            var start = el('button', 'li-btn', 'Open this case');
+            start.type = 'button';
+            start.addEventListener('click', function () { window.location.hash = 'case-' + current.id; });
+            card.appendChild(start);
+            wrap.appendChild(card);
+
+            if (released.length > 1) {
+                var earlier = el('div', 'li-stack-sm');
+                earlier.appendChild(el('p', 'li-section-name', 'Earlier cases'));
+                released.slice(1).forEach(function (c) {
+                    earlier.appendChild(caseLink(c, monthLabel(c) + ' · about ' + c.minutes + ' minutes'));
+                });
+                wrap.appendChild(earlier);
+            }
         }
 
-        var current = cases[0];
-        var card = el('div', 'li-card');
-        card.appendChild(el('span', 'li-eyebrow', 'This month\'s case · ' + monthLabel(current)));
-        if (!isReleased(current)) card.appendChild(el('span', 'li-preview-flag', 'Preview: releases ' + monthLabel(current) + ', members cannot see this yet'));
-        card.appendChild(el('h2', null, current.title));
-        card.appendChild(el('p', 'li-small', 'About ' + current.minutes + ' minutes · ' + current.themes.join(' · ')));
-        var start = el('button', 'li-btn', 'Open this case');
-        start.type = 'button';
-        start.addEventListener('click', function () { window.location.hash = 'case-' + current.id; });
-        card.appendChild(start);
-        wrap.appendChild(card);
-
-        if (cases.length > 1) {
-            var earlier = el('div', 'li-stack-sm');
-            earlier.appendChild(el('p', 'li-section-name', 'Earlier cases'));
-            cases.slice(1).forEach(function (c) {
-                var b = el('button', 'li-case-link');
-                b.type = 'button';
-                var txt = el('span', 'li-stack-sm');
-                txt.style.gap = '0.1rem';
-                txt.appendChild(el('span', 't', c.title));
-                txt.appendChild(el('span', 'm', (isReleased(c) ? '' : 'Preview · ') + monthLabel(c) + ' · about ' + c.minutes + ' minutes'));
-                b.appendChild(txt);
-                b.appendChild(el('i', 'bi bi-arrow-right'));
-                b.addEventListener('click', function () { window.location.hash = 'case-' + c.id; });
-                earlier.appendChild(b);
+        if (upcoming.length) {
+            var soon = el('div', 'li-stack-sm');
+            soon.appendChild(el('p', 'li-section-name', 'Coming up'));
+            soon.appendChild(el('span', 'li-preview-flag', 'Admin preview: members cannot see these yet'));
+            upcoming.forEach(function (c) {
+                soon.appendChild(caseLink(c, 'Releases 1 ' + monthLabel(c) + ' · about ' + c.minutes + ' minutes'));
             });
-            wrap.appendChild(earlier);
+            wrap.appendChild(soon);
         }
 
         var foot = el('div', 'li-respect');
