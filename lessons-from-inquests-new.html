@@ -114,6 +114,7 @@
         .li-note.err { color: #842029; background: #F8D7DA; border: 1px solid #F1AEB5; }
         .li-note.ok { color: #1E5C28; background: #E6F4E8; border: 1px solid #B7DDBC; }
         .li-sources a { color: var(--color-teal-dark); font-weight: 700; }
+        .li-note a { color: #1E5C28; font-weight: 700; text-decoration: underline; }
 
         /* Hub */
         .li-hub-head h1 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.75rem; }
@@ -560,7 +561,10 @@
             btn.classList.add('saved');
             btn.innerHTML = '<i class="bi bi-check-circle-fill"></i> Saved to your CPD Portfolio';
             ta.readOnly = true;
-            showNote(note, 'ok', 'Saved. You can find it in your CPD Portfolio.');
+            showNote(note, 'ok', 'Saved. ');
+            var cpdLink = el('a', null, 'Open your CPD Portfolio');
+            cpdLink.href = 'cpd.html';
+            note.appendChild(cpdLink);
         } catch (e) {
             console.error('Lessons from Inquests save error:', e);
             btn.disabled = false;
