@@ -1503,6 +1503,26 @@ function displayCpdRecords(records) {
         var resultClass = record.result === 'correct' ? 'correct' : record.result === 'partially_correct' ? 'partially-correct' : 'incorrect';
         var resultText  = record.result === 'correct' ? 'Correct' : record.result === 'partially_correct' ? 'Partially Correct' : 'Incorrect';
 
+        // Lessons from Inquests reflections have their own display
+        if (record.type === 'inquest-lesson') {
+            html += '<div class="cpd-record" data-record-id="' + record.id + '">' +
+                '<div class="cpd-record-header">' +
+                '<span class="cpd-record-date"><i class="bi bi-calendar3"></i>' + formattedDate + '</span>' +
+                '<span class="cpd-record-result correct">Reflection</span>' +
+                '</div>' +
+                '<div class="cpd-record-title"><i class="bi bi-bank me-1"></i>' + escapeHtml(record.scenarioType || 'Lessons from Inquests') + '</div>' +
+                '<div class="cpd-record-code"><i class="bi bi-hash"></i>' + escapeHtml(record.scenarioCode || 'N/A') + '</div>' +
+                '<div class="cpd-record-details">' +
+                '<div class="detail-row"><span class="detail-label">Lesson themes:</span> <span class="detail-value">' + escapeHtml(record.learning || 'N/A') + '</span></div>' +
+                '<div class="detail-row"><span class="detail-label">Reflection:</span> <span class="detail-value">' + escapeHtml(record.reflection || 'N/A') + '</span></div>' +
+                '</div>' +
+                '<div class="cpd-record-actions">' +
+                '<button class="btn btn-certificate" onclick="downloadCertificate(\'' + record.id + '\')"><i class="bi bi-download me-1"></i>Download Certificate</button>' +
+                '<button class="btn btn-delete" onclick="deleteRecord(\'' + record.id + '\')"><i class="bi bi-trash"></i></button>' +
+                '</div></div>';
+            return;
+        }
+
         // After the Call debrief records have their own display
         if (isDebrief) {
             html += '<div class="cpd-record" data-record-id="' + record.id + '">' +
@@ -1588,9 +1608,104 @@ async function downloadCertificate(recordId) {
 }
 
 function generateCertificatePdf(record, userName) {
-    if (record.type === 'after-the-call') { generateDebriefCertificatePdf(record, userName); }
+    if (record.type === 'inquest-lesson') { generateInquestCertificatePdf(record, userName); }
+    else if (record.type === 'after-the-call') { generateDebriefCertificatePdf(record, userName); }
     else if (record.debriefReport) { generateEnhancedCertificatePdf(record, userName); }
     else { generateLegacyCertificatePdf(record, userName); }
+}
+
+/* Certificate for a Lessons from Inquests reflection (record.type === 'inquest-lesson').
+   Same look as the After the Call certificate, with wording for a case reflection. */
+function generateInquestCertificatePdf(record, userName) {
+    var jsPDFLib = window.jspdf;
+    var doc = new jsPDFLib.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    var pw=210, ph=297, cx=pw/2, m=18, iw=pw-m*2;
+    var teal=[43,138,156], green=[92,184,92], navy=[26,26,46], white=[255,255,255], gray=[108,117,125], lgray=[200,206,212];
+
+    // Border
+    doc.setDrawColor(...teal); doc.setLineWidth(2.2); doc.rect(6,6,pw-12,ph-12);
+    doc.setDrawColor(...green); doc.setLineWidth(0.5); doc.rect(9,9,pw-18,ph-18);
+
+    // Header bar
+    doc.setFillColor(...navy); doc.rect(9,9,pw-18,32,'F');
+
+    // Brand
+    doc.setFontSize(11); doc.setFont('helvetica','bold');
+    doc.setTextColor(...teal); var paraW = doc.getTextWidth('para');
+    doc.text('para', m, 22);
+    doc.setTextColor(...green); doc.text('mind', m+paraW, 22);
+
+    // Title
+    doc.setFontSize(15); doc.setFont('helvetica','bold'); doc.setTextColor(...white);
+    doc.text('CERTIFICATE OF REFLECTION', cx, 21, { align:'center' });
+    doc.setFontSize(7.5); doc.setFont('helvetica','normal'); doc.setTextColor(...teal);
+    doc.text('LESSONS FROM INQUESTS - CONTINUING PROFESSIONAL DEVELOPMENT', cx, 28, { align:'center' });
+
+    var y = 52;
+
+    // This certifies
+    doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(...gray);
+    doc.text('This certifies that', cx, y, { align:'center' }); y += 9;
+    doc.setFontSize(20); doc.setFont('helvetica','bold'); doc.setTextColor(...navy);
+    doc.text(userName || 'Paramind User', cx, y, { align:'center' }); y += 8;
+    doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(...gray);
+    doc.text('has worked through a case study and written a reflection on it:', cx, y, { align:'center' }); y += 12;
+
+    // Case title
+    doc.setFontSize(15); doc.setFont('helvetica','bold'); doc.setTextColor(...navy);
+    var caseTitle = (record.scenarioType || 'Lessons from Inquests').replace(/\u2014/g, '-');
+    var caseLines = doc.splitTextToSize(caseTitle, iw);
+    doc.text(caseLines, cx, y, { align:'center' }); y += caseLines.length * 7 + 6;
+
+    // Divider
+    doc.setDrawColor(...lgray); doc.setLineWidth(0.3);
+    doc.line(m, y, pw-m, y); y += 10;
+
+    var sectionHead = function(title, yy) {
+        doc.setFillColor(...teal); doc.rect(m, yy, 3, 5, 'F');
+        doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(...teal);
+        doc.text(title.toUpperCase(), m+6, yy+3.8);
+        return yy + 10;
+    };
+
+    var bodyText = function(text, yy) {
+        doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...navy);
+        var lines = doc.splitTextToSize(text || '', iw - 6);
+        doc.text(lines, m+6, yy);
+        return yy + lines.length * 5.5 + 4;
+    };
+
+    y = sectionHead('Lesson Themes', y);
+    y = bodyText(record.learning || '', y);
+    y += 2;
+
+    y = sectionHead('Reflection', y);
+    y = bodyText(record.reflection || '', y);
+    y += 6;
+
+    // Date and reference
+    doc.setDrawColor(...lgray); doc.setLineWidth(0.3); doc.line(m, y, pw-m, y); y += 8;
+    var ts = record.completedAt;
+    var completedDate = ts
+        ? new Date(ts._seconds ? ts._seconds*1000 : ts).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
+        : new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(...gray);
+    doc.text('Completed: ' + completedDate, m, y);
+    doc.text('Case reference: ' + (record.scenarioCode || 'N/A'), pw-m, y, { align:'right' });
+    y += 8;
+
+    // Note
+    doc.setFontSize(7.5); doc.setFont('helvetica','italic'); doc.setTextColor(...gray);
+    var note = 'The reflection above is in the learner\'s own words. It was written after working through a Paramind case study based on a published coroner\'s Prevention of Future Deaths report. Suitable for inclusion in HCPC CPD portfolios.';
+    var noteLines = doc.splitTextToSize(note, iw);
+    doc.text(noteLines, m, y);
+
+    // Footer
+    doc.setFillColor(...lgray); doc.rect(0, ph-14, pw, 14, 'F');
+    doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(...gray);
+    doc.text('paramind.co.uk  -  Certificate ID: ' + (record.id || ''), cx, ph-6, { align:'center' });
+
+    savePdf(doc, 'Paramind_LessonsFromInquests_' + (record.scenarioCode || 'case') + '_' + completedDate.replace(/\s/g,'_').replace(/,/g,'') + '.pdf');
 }
 
 function generateDebriefCertificatePdf(record, userName) {
