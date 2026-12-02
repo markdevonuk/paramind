@@ -360,37 +360,56 @@
 
                         const purchases = await NativePurchases.getPurchases({ productType: 'subs' });
                         if (purchases && purchases.purchases && purchases.purchases.length > 0) {
-                            let token;
-                            if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
-                                token = await firebase.auth().currentUser.getIdToken();
+                            // Must be signed in, otherwise there is no account to restore Pro onto
+                            const restoreUser = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth().currentUser : null;
+                            if (!restoreUser) {
+                                restoreLinkAndroid.disabled = false; restoreLinkAndroid.textContent = 'Restore Purchases';
+                                alert('Please sign in first, then tap Restore Purchases again.');
+                                return;
                             }
-                            if (token) {
-                                const baseUrl = window.paramind?.CONFIG?.api?.baseUrl
-                                    || (typeof API_CONFIG !== 'undefined' ? API_CONFIG.baseUrl : null)
-                                    || 'https://europe-west2-paramind-64b8e.cloudfunctions.net';
-                                try {
-                                    const tx = purchases.purchases[0];
-                                    await fetch(baseUrl + '/verifyGooglePurchase', {
-                                        method: 'POST',
-                                        headers: {
-                                            'Authorization': 'Bearer ' + token,
-                                            'Content-Type': 'application/json'
-                                        },
-                                        body: JSON.stringify({
-                                            productId: tx.productIdentifier || tx.productId || null,
-                                            purchaseToken: tx.purchaseToken || null,
-                                            transactionId: tx.transactionId || null,
-                                            restored: true
-                                        })
-                                    });
-                                } catch (verifyErr) {
-                                    const uid = firebase.auth().currentUser.uid;
-                                    await firebase.firestore().collection('users').doc(uid).update({
-                                        subscriptionStatus: 'active',
-                                        subscriptionPlatform: 'google',
-                                        subscriptionUpdatedAt: new Date().toISOString()
-                                    });
-                                }
+
+                            const baseUrl = window.paramind?.CONFIG?.api?.baseUrl
+                                || (typeof API_CONFIG !== 'undefined' ? API_CONFIG.baseUrl : null)
+                                || 'https://europe-west2-paramind-64b8e.cloudfunctions.net';
+                            const tx = purchases.purchases[0];
+                            const restoreProductId = tx.productIdentifier || tx.productId || null;
+
+                            // Ask the server to record it. Only counts if the server says OK.
+                            let restoreSaved = false;
+                            try {
+                                const token = await restoreUser.getIdToken();
+                                const verifyResp = await fetch(baseUrl + '/verifyGooglePurchase', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Authorization': 'Bearer ' + token,
+                                        'Content-Type': 'application/json'
+                                    },
+                                    body: JSON.stringify({
+                                        productId: restoreProductId,
+                                        purchaseToken: tx.purchaseToken || null,
+                                        transactionId: tx.transactionId || null,
+                                        restored: true
+                                    })
+                                });
+                                restoreSaved = verifyResp.ok;
+                                console.log('Restore backend verify status:', verifyResp.status);
+                            } catch (verifyErr) {
+                                console.warn('Restore backend verify failed:', verifyErr);
+                            }
+
+                            // Server could not record it — write it directly instead.
+                            // If this also fails, the catch below tells the user to try again,
+                            // so "restored" is only ever shown when Pro has really been saved.
+                            if (!restoreSaved) {
+                                const directUpdate = {
+                                    subscriptionStatus: 'active',
+                                    subscriptionPlatform: 'google',
+                                    subscriptionUpdatedAt: new Date().toISOString()
+                                };
+                                if (restoreProductId) directUpdate.googleProductId = restoreProductId;
+                                if (tx.transactionId) directUpdate.googleTransactionId = tx.transactionId;
+                                if (tx.purchaseToken) directUpdate.googlePurchaseToken = tx.purchaseToken;
+                                await firebase.firestore().collection('users').doc(restoreUser.uid).update(directUpdate);
                             }
                             try {
                                 const cached = JSON.parse(localStorage.getItem('paramind_user') || '{}');
