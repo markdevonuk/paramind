@@ -41,6 +41,8 @@
         'cluehunt.html':         'Clue Hunt',
         'short-answer.html':     'Short Answer Practice',
         'history-taking.html':   'History Taking',
+        'lessons-from-inquests.html':     'Lessons from Inquests',
+        'lessons-from-inquests-new.html': 'Lessons from Inquests',
         'osce-practice.html':    'OSCE Practice',
         'major-incident.html':   'Incident Ground',
         'placement.html':        'On Placement',
