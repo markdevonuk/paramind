@@ -2922,6 +2922,7 @@ function showDebrief() {
 
     const good=[],warn=[];
     if(S.nbDried)good.push('Infant dried and stimulated promptly');
+    if(S.done['nb_warm'])good.push('Infant wrapped and kept warm — temperature control is a priority throughout newborn resuscitation');
     if(S.nbAirwayOpened)good.push('Airway positioned correctly in neutral position');
     if(S.nbInflationsDone)good.push('5 inflation breaths delivered — correct first intervention for apnoea');
     if(S.nbSpO2On)good.push('SpO₂ probe applied pre-ductally — O₂ titrated to targets');
@@ -2931,6 +2932,7 @@ function showDebrief() {
     if(good.length===0)good.push('Scenario completed — review the areas below');
 
     if(!S.nbDried)warn.push('Infant was not dried and stimulated — this is the first priority after birth');
+    if(!S.done['nb_warm'])warn.push('Infant was not wrapped and kept warm — newborns lose heat rapidly, and thermal care should be early and maintained throughout resuscitation and transport');
     if(!S.nbAirwayOpened)warn.push('Airway position was not confirmed before inflation breaths');
     if(!S.nbInflationsDone)warn.push('Inflation breaths were not given — this is the primary intervention for apnoea in the newborn');
     if(!S.nbSpO2On)warn.push('SpO₂ probe was not applied — oxygen titration requires monitoring');
