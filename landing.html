@@ -971,6 +971,73 @@
                             console.log('Silent restore check completed with no action:', restoreErr && restoreErr.message);
                         }
                     }
+
+                    // ==================== SILENT GOOGLE PLAY RESTORE (Android only) ====================
+                    // Same idea as the Apple check above, using the same method as the
+                    // Restore button in the upgrade pop-up (js/upgrade-modal.js).
+                    if (!isPro
+                        && window.Capacitor
+                        && window.Capacitor.isNativePlatform
+                        && window.Capacitor.isNativePlatform()
+                        && window.Capacitor.getPlatform
+                        && window.Capacitor.getPlatform() === 'android') {
+
+                        try {
+                            const NativePurchasesAndroid = window.Capacitor.Plugins.NativePurchases;
+                            if (NativePurchasesAndroid) {
+                                const gpResult = await NativePurchasesAndroid.getPurchases({ productType: 'subs' });
+                                const gpList = (gpResult && gpResult.purchases) ? gpResult.purchases : [];
+                                if (gpList.length > 0) {
+                                    const gpTx = gpList[0];
+                                    const gpProductId = gpTx.productIdentifier || gpTx.productId || null;
+                                    console.log('Silent restore found Google Play subscription:', gpProductId);
+
+                                    // Ask the server to record it. Only counts if the server says OK.
+                                    let gpSaved = false;
+                                    try {
+                                        const gpToken = await user.getIdToken();
+                                        const gpBaseUrl = window.paramind?.CONFIG?.api?.baseUrl || 'https://europe-west2-paramind-64b8e.cloudfunctions.net';
+                                        const gpResp = await fetch(gpBaseUrl + '/verifyGooglePurchase', {
+                                            method: 'POST',
+                                            headers: {
+                                                'Authorization': 'Bearer ' + gpToken,
+                                                'Content-Type': 'application/json'
+                                            },
+                                            body: JSON.stringify({
+                                                productId: gpProductId,
+                                                purchaseToken: gpTx.purchaseToken || null,
+                                                transactionId: gpTx.transactionId || null,
+                                                restored: true
+                                            })
+                                        });
+                                        gpSaved = gpResp.ok;
+                                    } catch (gpVerifyErr) {
+                                        console.log('Silent Google restore: server step failed:', gpVerifyErr && gpVerifyErr.message);
+                                    }
+
+                                    // Server could not record it — write it directly instead
+                                    if (!gpSaved) {
+                                        const gpUpdate = {
+                                            subscriptionStatus: 'active',
+                                            subscriptionPlatform: 'google',
+                                            subscriptionUpdatedAt: new Date().toISOString(),
+                                            restoredSilentlyOnLogin: true
+                                        };
+                                        if (gpProductId) gpUpdate.googleProductId = gpProductId;
+                                        if (gpTx.transactionId) gpUpdate.googleTransactionId = gpTx.transactionId;
+                                        if (gpTx.purchaseToken) gpUpdate.googlePurchaseToken = gpTx.purchaseToken;
+                                        await db.collection('users').doc(user.uid).update(gpUpdate);
+                                    }
+
+                                    isPro = true;
+                                    if (upgradeBanner) upgradeBanner.style.display = 'none';
+                                    console.log('Silent Google restore complete — user upgraded to Pro');
+                                }
+                            }
+                        } catch (gpRestoreErr) {
+                            console.log('Silent Google restore check completed with no action:', gpRestoreErr && gpRestoreErr.message);
+                        }
+                    }
                 } catch (err) {
                     console.warn('landing: could not load user state:', err);
                 }

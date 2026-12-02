@@ -672,6 +672,35 @@
         const isIOS = isNativePlatform && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'ios';
         const isAndroid = isNativePlatform && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android';
 
+        // Returns true ONLY when we are certain this signed-in person has no account
+        // record yet (signed in, but registration never finished). If the check itself
+        // fails (e.g. no signal) it returns false so nothing is blocked by mistake.
+        async function hasNoUserRecord(user) {
+            try {
+                const snap = await firebase.firestore().collection('users').doc(user.uid).get();
+                return !snap.exists;
+            } catch (e) {
+                console.warn('Could not check for a user record:', e);
+                return false;
+            }
+        }
+
+        // Sends a signed-in person with no account record to finish registering.
+        // register.html?google=1 completes the account for whoever is signed in.
+        function sendToFinishRegistration(user, message) {
+            try {
+                const nameParts = (user.displayName || '').split(' ');
+                localStorage.setItem('paramind_google_pending', JSON.stringify({
+                    uid: user.uid,
+                    firstName: nameParts[0] || '',
+                    surname: nameParts.slice(1).join(' ') || '',
+                    email: user.email || ''
+                }));
+            } catch (e) {}
+            alert(message);
+            window.location.href = 'register.html?google=1';
+        }
+
         async function restorePurchases() {
             const btn = document.getElementById('restoreBtn');
             btn.disabled = true;
@@ -679,36 +708,121 @@
 
             try {
                 const NativePurchases = window.Capacitor.Plugins.NativePurchases;
-                const result = await NativePurchases.restorePurchases();
-                console.log('Restore result:', JSON.stringify(result));
+                await waitForFirebaseReady();
+                const user = firebase.auth().currentUser;
 
-                // Check if any active subscription was found
-                if (result && result.transactions && result.transactions.length > 0) {
-                    const activeSub = result.transactions.find(function(tx) {
-                        return tx.isActive || tx.subscriptionState === 'subscribed';
-                    });
+                // ==================== ANDROID — GOOGLE PLAY ====================
+                // Same method as the Restore button in the upgrade pop-up (js/upgrade-modal.js)
+                if (isAndroid) {
+                    const purchases = await NativePurchases.getPurchases({ productType: 'subs' });
+                    console.log('Restore (Google Play) result:', JSON.stringify(purchases));
+                    const list = (purchases && purchases.purchases) ? purchases.purchases : [];
 
-                    if (activeSub) {
-                        // Update Firestore
-                        const user = firebase.auth().currentUser;
-                        if (user) {
-                            await firebase.firestore().collection('users').doc(user.uid).update({
-                                subscriptionStatus: 'active',
-                                subscriptionPlatform: 'apple',
-                                appleProductId: activeSub.productIdentifier || activeSub.productId || '',
-                                subscriptionUpdatedAt: new Date().toISOString()
-                            });
-
-                            try {
-                                const cached = JSON.parse(localStorage.getItem('paramind_user') || '{}');
-                                cached.subscriptionStatus = 'active';
-                                localStorage.setItem('paramind_user', JSON.stringify(cached));
-                            } catch (e) {}
-
-                            alert('Your Pro subscription has been restored!');
-                            window.location.href = 'landing.html';
+                    if (list.length > 0 && user) {
+                        if (await hasNoUserRecord(user)) {
+                            sendToFinishRegistration(user, 'We found your subscription, but your Paramind account is not fully set up yet. Please finish setting it up and your Pro access will be restored.');
                             return;
                         }
+
+                        const tx = list[0];
+                        const productId = tx.productIdentifier || tx.productId || null;
+
+                        // Ask the server to record it. Only counts if the server says OK.
+                        let saved = false;
+                        try {
+                            const token = await user.getIdToken();
+                            const baseUrl = window.paramind?.CONFIG?.api?.baseUrl || 'https://europe-west2-paramind-64b8e.cloudfunctions.net';
+                            const resp = await fetch(baseUrl + '/verifyGooglePurchase', {
+                                method: 'POST',
+                                headers: {
+                                    'Authorization': 'Bearer ' + token,
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    productId: productId,
+                                    purchaseToken: tx.purchaseToken || null,
+                                    transactionId: tx.transactionId || null,
+                                    restored: true
+                                })
+                            });
+                            saved = resp.ok;
+                            console.log('Restore backend verify status:', resp.status);
+                        } catch (verifyErr) {
+                            console.warn('Restore backend verify failed:', verifyErr);
+                        }
+
+                        // Server could not record it — write it directly instead.
+                        // If this also fails, the catch below tells the user to try again.
+                        if (!saved) {
+                            const directUpdate = {
+                                subscriptionStatus: 'active',
+                                subscriptionPlatform: 'google',
+                                subscriptionUpdatedAt: new Date().toISOString()
+                            };
+                            if (productId) directUpdate.googleProductId = productId;
+                            if (tx.transactionId) directUpdate.googleTransactionId = tx.transactionId;
+                            if (tx.purchaseToken) directUpdate.googlePurchaseToken = tx.purchaseToken;
+                            await firebase.firestore().collection('users').doc(user.uid).update(directUpdate);
+                        }
+
+                        try {
+                            const cached = JSON.parse(localStorage.getItem('paramind_user') || '{}');
+                            cached.subscriptionStatus = 'active';
+                            localStorage.setItem('paramind_user', JSON.stringify(cached));
+                        } catch (e) {}
+
+                        alert('Your Pro subscription has been restored!');
+                        window.location.href = 'landing.html';
+                        return;
+                    }
+                }
+
+                // ==================== iPHONE — APPLE ====================
+                // Same method as the Restore button in the upgrade pop-up and the
+                // automatic check on landing.html
+                if (isIOS) {
+                    await NativePurchases.restorePurchases();
+
+                    // Ask Apple for this Apple ID's purchases
+                    const purchases = await NativePurchases.getPurchases({});
+                    console.log('Restore (Apple) result:', JSON.stringify(purchases));
+                    const allTx = (purchases && purchases.purchases) ? purchases.purchases : [];
+                    // getPurchases() also returns EXPIRED purchases. Reject a purchase only when
+                    // Apple positively says it has ended or been refunded.
+                    const activeSub = allTx.find(function(tx) {
+                        var id = tx.productIdentifier || '';
+                        if (id !== 'paramind_pro_monthly' && id !== 'paramind_pro_annual') return false;
+                        if (tx.revocationDate) return false;
+                        if (tx.expirationDate) return tx.isActive === true || new Date(tx.expirationDate) > new Date();
+                        return true;
+                    });
+
+                    if (activeSub && user) {
+                        if (await hasNoUserRecord(user)) {
+                            sendToFinishRegistration(user, 'We found your subscription, but your Paramind account is not fully set up yet. Please finish setting it up and your Pro access will be restored.');
+                            return;
+                        }
+
+                        await firebase.firestore().collection('users').doc(user.uid).update({
+                            subscriptionStatus: 'active',
+                            subscriptionPlatform: 'apple',
+                            appleProductId: activeSub.productIdentifier || activeSub.productId || null,
+                            appleTransactionId: activeSub.transactionId || null,
+                            accessExpiresAt: null,
+                            cancelledAt: null,
+                            appleRestoredAt: new Date().toISOString(),
+                            subscriptionUpdatedAt: new Date().toISOString()
+                        });
+
+                        try {
+                            const cached = JSON.parse(localStorage.getItem('paramind_user') || '{}');
+                            cached.subscriptionStatus = 'active';
+                            localStorage.setItem('paramind_user', JSON.stringify(cached));
+                        } catch (e) {}
+
+                        alert('Your Pro subscription has been restored!');
+                        window.location.href = 'landing.html';
+                        return;
                     }
                 }
 
@@ -739,6 +853,16 @@
                     // Not signed in — send to login, then come back here
                     const returnUrl = encodeURIComponent(window.location.href);
                     window.location.href = 'login.html?redirect=' + returnUrl;
+                    return;
+                }
+
+                // Signed in but registration never finished (no account record):
+                // finish registering BEFORE any payment is taken, otherwise the
+                // payment succeeds but there is nowhere to record Pro.
+                if (await hasNoUserRecord(user)) {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    sendToFinishRegistration(user, 'Please finish setting up your Paramind account before upgrading. It only takes a moment, and no payment has been taken.');
                     return;
                 }
 

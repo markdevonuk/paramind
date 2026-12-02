@@ -4,7 +4,7 @@
    This file enables offline functionality and caching
 */
 
-const CACHE_NAME = 'paramind-v60';
+const CACHE_NAME = 'paramind-v61';
 
 // Files to cache for offline use
 // Add your main pages and essential assets here

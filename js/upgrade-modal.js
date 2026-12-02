@@ -484,6 +484,35 @@
             btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Loading...';
             btn.disabled = true;
 
+            // Signed in but registration never finished (no account record):
+            // finish registering BEFORE any payment is taken, otherwise the
+            // payment succeeds but there is nowhere to record Pro.
+            // If the check itself fails (e.g. no signal) nothing is blocked.
+            try {
+                if (typeof firebase !== 'undefined' && firebase.auth && firebase.firestore && firebase.auth().currentUser) {
+                    const pmRegUser = firebase.auth().currentUser;
+                    const pmRegSnap = await firebase.firestore().collection('users').doc(pmRegUser.uid).get();
+                    if (!pmRegSnap.exists) {
+                        try {
+                            const pmNameParts = (pmRegUser.displayName || '').split(' ');
+                            localStorage.setItem('paramind_google_pending', JSON.stringify({
+                                uid: pmRegUser.uid,
+                                firstName: pmNameParts[0] || '',
+                                surname: pmNameParts.slice(1).join(' ') || '',
+                                email: pmRegUser.email || ''
+                            }));
+                        } catch (e) {}
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                        alert('Please finish setting up your Paramind account before upgrading. It only takes a moment, and no payment has been taken.');
+                        window.location.href = 'register.html?google=1';
+                        return;
+                    }
+                }
+            } catch (pmRegErr) {
+                console.warn('Could not check for a user record:', pmRegErr);
+            }
+
             // ==================== iOS IN-APP PURCHASE ====================
             if (isIOS) {
                 const NativePurchases = window.Capacitor.Plugins.NativePurchases;
