@@ -167,6 +167,16 @@ window.STUDY_PLAN = {
    "badge": "1",
    "name": "Year 1",
    "tag": "Foundations and first placements",
+   "welcome": {
+    "lead": "Choosing a plan in your first year is one of the best decisions you can make. Most students dip in and out of their revision. You have decided to do it properly, and that will show.",
+    "tips": [
+     "Start with the block your course is teaching right now, so the plan backs up your lectures.",
+     "Aim for three or four steps a week. Twenty minutes after a lecture or a shift is enough.",
+     "Use your placements. Debriefing one call a week turns what you saw into something you keep."
+    ],
+    "video": "videos/study-plan-y1.mp4",
+    "poster": "videos/study-plan-y1.jpg"
+   },
    "blocks": [
     {
      "id": "y1_feet",
@@ -1156,6 +1166,16 @@ window.STUDY_PLAN = {
    "badge": "2",
    "name": "Year 2",
    "tag": "Building your reasoning",
+   "welcome": {
+    "lead": "Second year is where it starts to come together, and you have chosen to give it some structure. That says a lot about the clinician you are going to be.",
+    "tips": [
+     "This year is about reasoning, so do not skip the Differentials and Clue Hunt steps. They are where the thinking happens.",
+     "Keep the ECG steps little and often. Ten minutes twice a week beats an hour once a month.",
+     "When a step asks you to say something out loud, say it out loud. It feels odd and it works."
+    ],
+    "video": "videos/study-plan-y2.mp4",
+    "poster": "videos/study-plan-y2.jpg"
+   },
    "blocks": [
     {
      "id": "y2_abcde",
@@ -2232,6 +2252,16 @@ window.STUDY_PLAN = {
    "badge": "3",
    "name": "Year 3",
    "tag": "Decisions, pressure and NQP readiness",
+   "welcome": {
+    "lead": "You are nearly there, and you have chosen to finish strongly. In your final year the learning shifts from knowing things to making decisions, and this plan is built around that.",
+    "tips": [
+     "The scenarios step up to NQP level this year. Expect them to stretch you. That is the point.",
+     "Give the human factors and inquest steps proper time. They are the ones that change how you practise.",
+     "Do not leave the interview steps until the week before. Start them early and come back to them."
+    ],
+    "video": "videos/study-plan-y3.mp4",
+    "poster": "videos/study-plan-y3.jpg"
+   },
    "blocks": [
     {
      "id": "y3_missing",
@@ -3187,6 +3217,17 @@ window.STUDY_PLAN = {
    "badge": "A",
    "name": "Apprenticeship",
    "tag": "For apprentices already working on the road",
+   "note": "This path is Paramind’s own suggested order of study. It has not been mapped to the apprenticeship standard, so follow your training provider’s programme first.",
+   "welcome": {
+    "lead": "Studying while you are working full-time shifts takes real commitment, and you have chosen to give it a structure. That is exactly how apprentices who do well go about it.",
+    "tips": [
+     "You see patients every shift, so use them. Debrief a real call each week, with no patient details.",
+     "Keep sessions short. One or two steps after a shift adds up faster than you would think.",
+     "Your training provider’s programme comes first. Use this plan to back it up, and move blocks around to match."
+    ],
+    "video": "videos/study-plan-app.mp4",
+    "poster": "videos/study-plan-app.jpg"
+   },
    "blocks": [
     {
      "id": "app_start",
@@ -4489,14 +4530,23 @@ window.STUDY_PLAN = {
       }
      ]
     }
-   ],
-   "note": "This path is Paramind’s own suggested order of study. It has not been mapped to the apprenticeship standard, so follow your training provider’s programme first."
+   ]
   },
   {
    "id": "nqp",
    "badge": "N",
    "name": "NQP",
    "tag": "Your first two years on the road",
+   "welcome": {
+    "lead": "You have qualified, and you have chosen to keep learning with a plan. The first two years on the road shape the clinician you become, and this is a strong way to spend them.",
+    "tips": [
+     "Make a weekly habit of debriefing one call. It is the single most useful step on this path.",
+     "Every checkpoint quiz you pass is saved to your CPD Portfolio, so it doubles as evidence for your preceptorship.",
+     "Start with the block that matches what is worrying you most. Nothing is locked."
+    ],
+    "video": "videos/study-plan-nqp.mp4",
+    "poster": "videos/study-plan-nqp.jpg"
+   },
    "blocks": [
     {
      "id": "nqp_lead",
@@ -5188,6 +5238,16 @@ window.STUDY_PLAN = {
    "badge": "R",
    "name": "Registered paramedic",
    "tag": "Advanced level, built around your CPD",
+   "welcome": {
+    "lead": "Choosing structured learning when nobody is making you is the mark of a professional. This path is built for experienced clinicians, at Advanced level, around the time you actually have.",
+    "tips": [
+     "Set the level to Advanced, or tap Go deeper, on every step tagged Advanced. That is where the stretch is.",
+     "Pick the block where you feel least sharp and start there. You do not need to work through them in order.",
+     "Export your CPD report when you finish a block. It is ready-made evidence for your renewal."
+    ],
+    "video": "videos/study-plan-reg.mp4",
+    "poster": "videos/study-plan-reg.jpg"
+   },
    "blocks": [
     {
      "id": "reg_cardiac",
