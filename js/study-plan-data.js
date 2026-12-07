@@ -4542,6 +4542,7 @@ window.STUDY_PLAN = {
     ],
     "youtube": "https://youtube.com/shorts/kBgL_rgA_-s"
    },
+   "nowText": "I want to work on this now",
    "blocks": [
     {
      "id": "nqp_lead",
@@ -5242,6 +5243,7 @@ window.STUDY_PLAN = {
     ],
     "youtube": "https://youtube.com/shorts/8IqUPcugLq8"
    },
+   "nowText": "I want to work on this now",
    "blocks": [
     {
      "id": "reg_cardiac",

@@ -173,7 +173,7 @@
 </div>
 
 <!-- Study Plan content (data only) -->
-<script src="js/study-plan-data.js?v=12"></script>
+<script src="js/study-plan-data.js?v=13"></script>
 
 <script>
 /* ==================== STUDY PLAN ====================
@@ -347,6 +347,10 @@
         return h;
     }
 
+    // Wording for the "move this block to the top" button. Paths for people who are not
+    // on a course (NQP, Registered paramedic) set their own nowText in the data file.
+    function nowText(p) { return (p && p.nowText) || 'My course is teaching this now'; }
+
     // Takes any normal YouTube link (watch, youtu.be, shorts, embed) or a bare video id.
     // Returns null when there is no usable link, so the page simply shows no video.
     function youtubeInfo(url) {
@@ -378,7 +382,7 @@
              '<li>Each block is split into weeks, and each week has a handful of steps.</li>' +
              '<li>Every step sends you to one Paramind tool. Tap <b>How</b> to see where it is, what to do and when to tick it.</li>' +
              '<li>Each block ends with a checkpoint quiz. Pass at 70% and it is saved to your CPD Portfolio.</li>' +
-             '<li>Nothing is locked. Tap \u201cMy course is teaching this now\u201d on any block to move it to the top.</li></ol></div>';
+             '<li>Nothing is locked. Tap \u201c' + esc(nowText(p)) + '\u201d on any block to move it to the top.</li></ol></div>';
         if (w.tips && w.tips.length) {
             h += '<div class="sp-intro"><strong>Getting the best out of it</strong><ul class="sp-tips">';
             w.tips.forEach(function (t) { h += '<li>' + esc(t) + '</li>'; });
@@ -459,7 +463,7 @@
             });
             h += '</ul>';
             if (!isNow) {
-                h += '<div class="sp-bfoot"><button type="button" class="sp-link" data-act="now" data-id="' + esc(b.id) + '">My course is teaching this now: move it to the top</button></div>';
+                h += '<div class="sp-bfoot"><button type="button" class="sp-link" data-act="now" data-id="' + esc(b.id) + '">' + esc(nowText(p)) + ': move it to the top</button></div>';
             }
         }
         h += '</div>';
@@ -487,7 +491,7 @@
 
         if (!P.introHidden) {
             h += '<div class="sp-intro"><strong>How your study plan works</strong><ol>' +
-                 '<li>Open a block. Start with the one your course is teaching now.</li>' +
+                 '<li>Open a block. Start with the one ' + (p.nowText ? 'you most want to work on.' : 'your course is teaching now.') + '</li>' +
                  '<li>Tap <b>How</b> on any step to see where the tool is, what to do and when to tick it.</li>' +
                  '<li>Aim for one week of steps at a time. Nothing is locked, so skip ahead if you need to.</li></ol>' +
                  '<button type="button" class="sp-link" data-act="intro">Got it, hide this</button></div>';
