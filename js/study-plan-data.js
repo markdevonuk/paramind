@@ -4497,7 +4497,691 @@ window.STUDY_PLAN = {
    "badge": "N",
    "name": "NQP",
    "tag": "Your first two years on the road",
-   "blocks": []
+   "blocks": [
+    {
+     "id": "nqp_lead",
+     "title": "Your first shifts as the lead",
+     "when": "Suggested: about 4 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · The decision is yours",
+       "steps": [
+        {
+         "id": "nqp_lead_w1_place1",
+         "tool": "On Placement",
+         "text": "Becoming the decision-maker",
+         "mins": 10,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "nqp_lead_w1_ready1",
+         "tool": "Readiness Score",
+         "text": "Take your baseline at Newly Qualified level and note the score",
+         "mins": 10
+        },
+        {
+         "id": "nqp_lead_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Things That Catch Paramedics Out deck: two sessions",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Lead the call",
+       "steps": [
+        {
+         "id": "nqp_lead_w2_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 incidents at NQP level",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "nqp_lead_w2_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief the first call you led from start to finish",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · What am I missing?",
+       "steps": [
+        {
+         "id": "nqp_lead_w3_place2",
+         "tool": "On Placement",
+         "text": "What am I missing?",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "nqp_lead_w3_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve 3 intermediate cases",
+         "mins": 35,
+         "target": true
+        },
+        {
+         "id": "nqp_lead_w3_chat1",
+         "tool": "Chat",
+         "text": "Ask about something you were unsure of on a recent shift",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Prove it",
+       "steps": [
+        {
+         "id": "nqp_lead_w4_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 3 incidents at NQP level from the categories you meet least",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "nqp_lead_w4_fc2",
+         "tool": "Flash Cards",
+         "text": "Things That Catch Paramedics Out deck: finish a session with 80% or more",
+         "mins": 20,
+         "target": true
+        },
+        {
+         "id": "nqp_lead_w4_check1",
+         "quiz": "nqp_lead",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on leading a call and being accountable",
+         "mins": 15
+        },
+        {
+         "id": "nqp_lead_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nqp_decide",
+     "title": "Decisions you now own",
+     "when": "Suggested: about 4 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · Stay or go",
+       "steps": [
+        {
+         "id": "nqp_decide_w1_place1",
+         "tool": "On Placement",
+         "text": "Stay or go",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "nqp_decide_w1_place2",
+         "tool": "On Placement",
+         "text": "JRCALC as a tool, not a script",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "nqp_decide_w1_place3",
+         "tool": "On Placement",
+         "text": "The treatment ladder",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "nqp_decide_w1_diff1",
+         "tool": "Differentials",
+         "text": "Enter a patient like one from a recent shift, with no patient details, and read the guidance",
+         "mins": 15
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Practise",
+       "steps": [
+        {
+         "id": "nqp_decide_w2_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 4 incidents at NQP level, deciding stay or go before you read the feedback",
+         "mins": 100,
+         "target": true
+        },
+        {
+         "id": "nqp_decide_w2_place4",
+         "tool": "On Placement",
+         "text": "Red flags and safety netting",
+         "mins": 15,
+         "where": "Learn › On Placement › Second year",
+         "href": "placement-year-2.html"
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Check your thinking",
+       "steps": [
+        {
+         "id": "nqp_decide_w3_place5",
+         "tool": "On Placement",
+         "text": "Fixation error",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "nqp_decide_w3_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve 3 hard cases",
+         "mins": 45,
+         "target": true
+        },
+        {
+         "id": "nqp_decide_w3_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 Introduction cases from the category you find hardest",
+         "mins": 45,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Prove it",
+       "steps": [
+        {
+         "id": "nqp_decide_w4_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 3 incidents at Paramedic level",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "nqp_decide_w4_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one stay-or-go decision from your shifts",
+         "mins": 20
+        },
+        {
+         "id": "nqp_decide_w4_check1",
+         "quiz": "nqp_decide",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on decisions, risk and safety netting",
+         "mins": 15
+        },
+        {
+         "id": "nqp_decide_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nqp_docs",
+     "title": "Documentation and handover",
+     "when": "Suggested: about 4 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · The record",
+       "steps": [
+        {
+         "id": "nqp_docs_w1_epcr1",
+         "tool": "ePCR Practice",
+         "text": "Read the medical model: what goes under each heading",
+         "mins": 15
+        },
+        {
+         "id": "nqp_docs_w1_epcr2",
+         "tool": "ePCR Practice",
+         "text": "Role-play one call, then compare the record with how you would have written it",
+         "mins": 30
+        },
+        {
+         "id": "nqp_docs_w1_ht1",
+         "tool": "History Taking",
+         "text": "Chest pain: the section on how to document",
+         "mins": 15
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Records that stand up",
+       "steps": [
+        {
+         "id": "nqp_docs_w2_epcr3",
+         "tool": "ePCR Practice",
+         "text": "Role-play a call where the patient stays at home, and check the record explains why",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "nqp_docs_w2_ht2",
+         "tool": "History Taking",
+         "text": "A presentation you see often: the section on how to document",
+         "mins": 15
+        },
+        {
+         "id": "nqp_docs_w2_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 law, ethics and professional practice cases, Introduction level",
+         "mins": 45,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · The handover",
+       "steps": [
+        {
+         "id": "nqp_docs_w3_place1",
+         "tool": "On Placement",
+         "text": "ATMIST — pre-alert and handover",
+         "mins": 15,
+         "where": "Learn › On Placement › Second year",
+         "href": "placement-year-2.html"
+        },
+        {
+         "id": "nqp_docs_w3_atmist1",
+         "tool": "ATMIST/SBAR",
+         "text": "Build 3 ATMIST pre-alerts, saying each one out loud",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "nqp_docs_w3_place2",
+         "tool": "On Placement",
+         "text": "Talking to your GP, 111 and other agencies",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "nqp_docs_w3_atmist2",
+         "tool": "ATMIST/SBAR",
+         "text": "Build 3 SBAR handovers, as if speaking to a GP",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Prove it",
+       "steps": [
+        {
+         "id": "nqp_docs_w4_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 incidents at NQP level through to Handover",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "nqp_docs_w4_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one handover from your shifts, good or bad",
+         "mins": 20
+        },
+        {
+         "id": "nqp_docs_w4_check1",
+         "quiz": "nqp_docs",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on records and handover",
+         "mins": 15
+        },
+        {
+         "id": "nqp_docs_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nqp_learn",
+     "title": "Learning from calls",
+     "when": "Suggested: about 4 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · Start the habit",
+       "steps": [
+        {
+         "id": "nqp_learn_w1_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call from this week",
+         "mins": 20
+        },
+        {
+         "id": "nqp_learn_w1_inquest1",
+         "tool": "Lessons from Inquests",
+         "text": "Work through this month’s case and save your reflection",
+         "mins": 30
+        },
+        {
+         "id": "nqp_learn_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Professional Practice deck: two sessions",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Under pressure",
+       "steps": [
+        {
+         "id": "nqp_learn_w2_place1",
+         "tool": "On Placement",
+         "text": "Cognitive overload",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "nqp_learn_w2_place2",
+         "tool": "On Placement",
+         "text": "The deliberate reset",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "nqp_learn_w2_debrief2",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call where you felt overloaded",
+         "mins": 20
+        },
+        {
+         "id": "nqp_learn_w2_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 2 incidents at NQP level, pausing once in each for a deliberate reset",
+         "mins": 50,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · People",
+       "steps": [
+        {
+         "id": "nqp_learn_w3_place3",
+         "tool": "On Placement",
+         "text": "Human factors on the road",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "nqp_learn_w3_place4",
+         "tool": "On Placement",
+         "text": "Difficult conversations",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "nqp_learn_w3_debrief3",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief 2 more calls, including one that went well",
+         "mins": 40,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Prove it",
+       "steps": [
+        {
+         "id": "nqp_learn_w4_inquest2",
+         "tool": "Lessons from Inquests",
+         "text": "Work through another case: an earlier one, or next month’s when it is released",
+         "mins": 30
+        },
+        {
+         "id": "nqp_learn_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Read back your debriefs and note two things you now do differently",
+         "mins": 15
+        },
+        {
+         "id": "nqp_learn_w4_check1",
+         "quiz": "nqp_learn",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on reflection, reporting and learning from incidents",
+         "mins": 15
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nqp_sharp",
+     "title": "Keeping skills sharp",
+     "when": "Suggested: about 4 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · ECGs",
+       "steps": [
+        {
+         "id": "nqp_sharp_w1_ecg1",
+         "tool": "ECG Tool",
+         "text": "Assess the STEMI pattern and the hyperkalaemia pattern",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "nqp_sharp_w1_ecg2",
+         "tool": "ECG Tool",
+         "text": "The four heart blocks, first degree to third degree",
+         "mins": 30
+        },
+        {
+         "id": "nqp_sharp_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "ECG Features deck: finish a session with 80% or more",
+         "mins": 20,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Cardiac arrest",
+       "steps": [
+        {
+         "id": "nqp_sharp_w2_arrest1",
+         "tool": "Cardiac Arrest Simulator",
+         "text": "Adult ALS: complete 2 scenarios",
+         "mins": 50,
+         "target": true
+        },
+        {
+         "id": "nqp_sharp_w2_arrest2",
+         "tool": "Cardiac Arrest Simulator",
+         "text": "Paediatric ALS: one scenario",
+         "mins": 25
+        },
+        {
+         "id": "nqp_sharp_w2_arrest3",
+         "tool": "Cardiac Arrest Simulator",
+         "text": "Newborn Life Support: one scenario",
+         "mins": 25
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · The calls you rarely get",
+       "steps": [
+        {
+         "id": "nqp_sharp_w3_mi1",
+         "tool": "Major Incident Training",
+         "text": "Ten Second Triage in Hard Mode: complete 2 incidents",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "nqp_sharp_w3_mi2",
+         "tool": "Major Incident Training",
+         "text": "MITT in Guided mode: one incident",
+         "mins": 25
+        },
+        {
+         "id": "nqp_sharp_w3_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 2 paediatric and 2 obstetric incidents at NQP level",
+         "mins": 100,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Prove it",
+       "steps": [
+        {
+         "id": "nqp_sharp_w4_arrest4",
+         "tool": "Cardiac Arrest Simulator",
+         "text": "Traumatic Cardiac Arrest: one scenario",
+         "mins": 25
+        },
+        {
+         "id": "nqp_sharp_w4_bloods1",
+         "tool": "Understanding Bloods",
+         "text": "Test Yourself: one quiz",
+         "mins": 15
+        },
+        {
+         "id": "nqp_sharp_w4_check1",
+         "quiz": "nqp_sharp",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on ECGs, cardiac arrest and rare calls",
+         "mins": 15
+        },
+        {
+         "id": "nqp_sharp_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nqp_progress",
+     "title": "Portfolio and progression",
+     "when": "Suggested: about 4 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · Where you are",
+       "steps": [
+        {
+         "id": "nqp_progress_w1_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Open your Activity Log and Certificates and note where your record is thin",
+         "mins": 15
+        },
+        {
+         "id": "nqp_progress_w1_ready1",
+         "tool": "Readiness Score",
+         "text": "Retake at Newly Qualified level and compare with your baseline",
+         "mins": 10
+        },
+        {
+         "id": "nqp_progress_w1_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 Advanced cases from the category you find hardest",
+         "mins": 50,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Your evidence",
+       "steps": [
+        {
+         "id": "nqp_progress_w2_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief 2 calls that show how you have developed since qualifying",
+         "mins": 40,
+         "target": true
+        },
+        {
+         "id": "nqp_progress_w2_fc1",
+         "tool": "Flash Cards",
+         "text": "Professional Practice deck: finish a session with 80% or more",
+         "mins": 20,
+         "target": true
+        },
+        {
+         "id": "nqp_progress_w2_cpd2",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · The next step",
+       "steps": [
+        {
+         "id": "nqp_progress_w3_interview1",
+         "tool": "Interview Prep",
+         "text": "Take the tour, then NHS Trust Interview, Competency: answer 5 questions",
+         "mins": 30
+        },
+        {
+         "id": "nqp_progress_w3_interview2",
+         "tool": "Interview Prep",
+         "text": "NHS Trust Interview, Clinical: answer 5 questions",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "nqp_progress_w3_interview3",
+         "tool": "Interview Prep",
+         "text": "NHS Trust Interview, Random Mix in Hot Seat Mode: answer 5 questions",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · End of path check",
+       "steps": [
+        {
+         "id": "nqp_progress_w4_check1",
+         "quiz": "nqp_progress",
+         "tool": "Checkpoint quiz",
+         "text": "End of path: 30 questions across all six blocks",
+         "mins": 25
+        },
+        {
+         "id": "nqp_progress_w4_debrief2",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief the call that has shaped you most since qualifying",
+         "mins": 20
+        },
+        {
+         "id": "nqp_progress_w4_cpd3",
+         "tool": "CPD Portfolio",
+         "text": "Export your CPD report for your portfolio",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "reg",

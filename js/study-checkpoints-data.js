@@ -6177,6 +6177,1203 @@ window.STUDY_CHECKPOINTS = {
     "why": "The value is in what you take forward."
    }
   ]
+ },
+ "nqp_lead": {
+  "title": "Your first shifts as the lead",
+  "path": "NQP",
+  "stepId": "nqp_lead_w4_check1",
+  "questions": [
+   {
+    "q": "As a registered paramedic, who is accountable for your clinical decisions?",
+    "options": [
+     "Your crewmate",
+     "You",
+     "Your manager",
+     "The hospital"
+    ],
+    "answer": 1,
+    "why": "Registration brings personal accountability for your own practice."
+   },
+   {
+    "q": "You ask your crewmate to carry out a task. Who is responsible for deciding it was appropriate to delegate?",
+    "options": [
+     "You",
+     "Your crewmate",
+     "Control",
+     "Nobody"
+    ],
+    "answer": 0,
+    "why": "You remain accountable for the decision to delegate and for checking it is done safely."
+   },
+   {
+    "q": "What is the purpose of the NQP preceptorship period?",
+    "options": [
+     "To repeat the degree",
+     "To assess driving",
+     "To delay registration",
+     "To support you while you consolidate your practice"
+    ],
+    "answer": 3,
+    "why": "It is structured support during the move from student to autonomous clinician."
+   },
+   {
+    "q": "You feel out of your depth on scene. What is the best first move?",
+    "options": [
+     "Carry on and hope",
+     "Hide it from the crew",
+     "Go back to the primary survey and ask for help early",
+     "Leave quickly"
+    ],
+    "answer": 2,
+    "why": "Returning to basics and asking early are signs of safe practice."
+   },
+   {
+    "q": "When is it right to seek senior clinical advice?",
+    "options": [
+     "Never, once registered",
+     "Whenever you are unsure or the decision carries real risk",
+     "Only if a patient complains",
+     "Only during preceptorship"
+    ],
+    "answer": 1,
+    "why": "Asking for advice is part of autonomous practice at every grade."
+   },
+   {
+    "q": "At the start of a complex job, what helps your crew most?",
+    "options": [
+     "A short, clear plan and who is doing what",
+     "Silence",
+     "Doing everything yourself",
+     "Waiting to see what happens"
+    ],
+    "answer": 0,
+    "why": "A shared plan lets the crew anticipate and spot problems."
+   },
+   {
+    "q": "Why invite your crewmate to challenge your plan?",
+    "options": [
+     "To pass the time",
+     "To test their knowledge",
+     "Because policy says so",
+     "Because they may have seen something you have missed"
+    ],
+    "answer": 3,
+    "why": "A second pair of eyes is only useful if they feel able to speak."
+   },
+   {
+    "q": "What do the HCPC standards say about the limits of your knowledge and skills?",
+    "options": [
+     "You must exceed them",
+     "They do not apply to paramedics",
+     "You must work within them and refer on when needed",
+     "They apply only to students"
+    ],
+    "answer": 2,
+    "why": "Knowing when to refer is a professional requirement."
+   },
+   {
+    "q": "The monitor readings are normal but the patient looks very unwell. What should you trust?",
+    "options": [
+     "The monitor alone",
+     "The whole picture, including how the patient looks",
+     "The last crew’s notes",
+     "The patient’s age"
+    ],
+    "answer": 1,
+    "why": "Equipment supports assessment. It does not replace it."
+   },
+   {
+    "q": "A crew hands a patient over to you as “just a faller”. What should you do?",
+    "options": [
+     "Make your own assessment",
+     "Accept the label",
+     "Skip the history",
+     "Transport without assessing"
+    ],
+    "answer": 0,
+    "why": "A label from someone else is where your assessment starts, not where it ends."
+   },
+   {
+    "q": "A student is working with you. Who remains responsible for the patient’s care?",
+    "options": [
+     "The student",
+     "The university",
+     "Nobody",
+     "You"
+    ],
+    "answer": 3,
+    "why": "You supervise and remain accountable for what is done."
+   },
+   {
+    "q": "Why record the reasoning behind a decision, not only the decision?",
+    "options": [
+     "It fills the form",
+     "It is optional",
+     "It shows what you knew and why you acted as you did",
+     "It protects the crewmate"
+    ],
+    "answer": 2,
+    "why": "Your reasoning is what a later reader most needs to see."
+   },
+   {
+    "q": "A patient’s condition changes after you have made your plan. What should you do?",
+    "options": [
+     "Stick to the plan",
+     "Reassess and change the plan if needed",
+     "Leave it for the hospital",
+     "Record the first plan only"
+    ],
+    "answer": 1,
+    "why": "A plan is only right for the patient as they are now."
+   },
+   {
+    "q": "Which is the commonest trap for a newly qualified clinician leading a call?",
+    "options": [
+     "Becoming absorbed in one task and losing the overview",
+     "Talking to the patient",
+     "Asking for help",
+     "Writing things down"
+    ],
+    "answer": 0,
+    "why": "Hands-on tasks pull attention away from the whole picture."
+   },
+   {
+    "q": "How should you respond when you realise you have made an error?",
+    "options": [
+     "Hide it",
+     "Blame the equipment",
+     "Wait to see if anyone notices",
+     "Put the patient right first, then be open about it and report it"
+    ],
+    "answer": 3,
+    "why": "Openness protects the patient and lets others learn."
+   }
+  ]
+ },
+ "nqp_decide": {
+  "title": "Decisions you now own",
+  "path": "NQP",
+  "stepId": "nqp_decide_w4_check1",
+  "questions": [
+   {
+    "q": "What is the main risk when a patient is left at home?",
+    "options": [
+     "More paperwork",
+     "That they get worse with nobody able to act",
+     "A complaint",
+     "A longer shift"
+    ],
+    "answer": 1,
+    "why": "That is the risk a safety net exists to manage."
+   },
+   {
+    "q": "Which patient needs the most caution before a decision to stay at home?",
+    "options": [
+     "A frail older adult who lives alone",
+     "A young adult with a sprain",
+     "A patient with company all night",
+     "A patient who has seen their GP today"
+    ],
+    "answer": 0,
+    "why": "Frailty and living alone both raise the risk."
+   },
+   {
+    "q": "A referral to another service is only safe if:",
+    "options": [
+     "It is quick",
+     "It is nearby",
+     "It saves a journey",
+     "The service can see the patient in a time that matches the risk"
+    ],
+    "answer": 3,
+    "why": "A referral that happens too late is not a safety net."
+   },
+   {
+    "q": "How should a clinical guideline be used?",
+    "options": [
+     "As a script for every patient",
+     "As something to avoid",
+     "As a guide applied with judgement to this patient",
+     "Only when audited"
+    ],
+    "answer": 2,
+    "why": "Guidelines describe the usual best course. Judgement decides whether this patient is usual."
+   },
+   {
+    "q": "You decide to depart from a guideline. What must you do?",
+    "options": [
+     "Keep quiet about it",
+     "Have a clear reason and record it",
+     "Ask the patient to sign",
+     "Nothing"
+    ],
+    "answer": 1,
+    "why": "A justified, recorded departure is good practice. An unexplained one is not."
+   },
+   {
+    "q": "What makes a decision “shared”?",
+    "options": [
+     "The patient understands the options and risks and takes part in choosing",
+     "The crew agree",
+     "A relative decides",
+     "It is recorded"
+    ],
+    "answer": 0,
+    "why": "The patient’s values are part of the decision."
+   },
+   {
+    "q": "A patient lacks capacity and refuses help. What guides your actions?",
+    "options": [
+     "Their refusal alone",
+     "The relatives’ wishes alone",
+     "Your convenience",
+     "Their best interests, using the least restrictive option"
+    ],
+    "answer": 3,
+    "why": "A refusal made without capacity is not binding, but their wishes still matter."
+   },
+   {
+    "q": "Which is a red flag that outweighs a reassuring set of observations?",
+    "options": [
+     "A normal temperature",
+     "A good appetite",
+     "New confusion",
+     "A steady pulse"
+    ],
+    "answer": 2,
+    "why": "New confusion signals serious illness even when the numbers look fine."
+   },
+   {
+    "q": "At the end of a long night shift, what is the risk to your decisions?",
+    "options": [
+     "None",
+     "Fatigue makes shortcuts and errors more likely",
+     "They become more careful",
+     "They are quicker and better"
+    ],
+    "answer": 1,
+    "why": "Knowing when you are most at risk helps you slow down at the right moments."
+   },
+   {
+    "q": "You have left a patient at home and are still uneasy. What should you do?",
+    "options": [
+     "Act on it: reassess, seek advice or change the plan",
+     "Ignore it",
+     "Record that you were happy",
+     "Wait for a call back"
+    ],
+    "answer": 0,
+    "why": "Unease is information and should be followed up."
+   },
+   {
+    "q": "What should be recorded when a patient is not taken to hospital?",
+    "options": [
+     "Only the time",
+     "Only the address",
+     "Only the observations",
+     "The assessment, your reasoning, the capacity assessment and the advice given"
+    ],
+    "answer": 3,
+    "why": "The record should let anyone see why the decision was safe."
+   },
+   {
+    "q": "A patient’s condition is time-critical. Which is the bigger risk?",
+    "options": [
+     "Leaving too early",
+     "Forgetting a signature",
+     "Staying on scene too long",
+     "Missing the social history"
+    ],
+    "answer": 2,
+    "why": "Definitive care is at hospital, so delay harms."
+   },
+   {
+    "q": "What is fixation error?",
+    "options": [
+     "A faulty lead",
+     "Holding onto one explanation and missing what does not fit",
+     "A missed turning",
+     "A late handover"
+    ],
+    "answer": 1,
+    "why": "A planned pause to ask what else it could be is the defence."
+   },
+   {
+    "q": "Which safety-netting advice can a patient actually use?",
+    "options": [
+     "“If the pain moves to your chest or you become breathless tonight, call 999”",
+     "“Ring if worried”",
+     "“You should be fine”",
+     "“See how you go”"
+    ],
+    "answer": 0,
+    "why": "It names the symptoms, the timescale and the action."
+   },
+   {
+    "q": "An older patient has fallen for the third time this month, with no injury. What matters most?",
+    "options": [
+     "Helping them up",
+     "Reassuring them",
+     "Leaving quickly",
+     "Finding out why they keep falling and referring on"
+    ],
+    "answer": 3,
+    "why": "Repeated falls point to an underlying cause."
+   }
+  ]
+ },
+ "nqp_docs": {
+  "title": "Documentation and handover",
+  "path": "NQP",
+  "stepId": "nqp_docs_w4_check1",
+  "questions": [
+   {
+    "q": "When should a patient record be written?",
+    "options": [
+     "At the end of the week",
+     "At the time, or as soon as possible afterwards",
+     "Only if asked",
+     "When the shift is quiet"
+    ],
+    "answer": 1,
+    "why": "Records made close to the event are more accurate and carry more weight."
+   },
+   {
+    "q": "You notice a mistake in a record you wrote earlier. What should you do?",
+    "options": [
+     "Add a clearly dated correction without hiding the original",
+     "Delete the entry",
+     "Leave it",
+     "Rewrite it as if new"
+    ],
+    "answer": 0,
+    "why": "An honest, visible correction keeps the record trustworthy."
+   },
+   {
+    "q": "Why record negative findings such as “no neck stiffness”?",
+    "options": [
+     "To lengthen the record",
+     "They are not needed",
+     "To use the space",
+     "They show what you looked for and did not find"
+    ],
+    "answer": 3,
+    "why": "A missing finding and an unexamined one look the same unless you write it down."
+   },
+   {
+    "q": "How should a patient’s own words be recorded?",
+    "options": [
+     "Corrected into medical terms",
+     "Left out",
+     "In quotation marks, as they said them",
+     "Summarised as “vague”"
+    ],
+    "answer": 2,
+    "why": "Their exact words can matter later."
+   },
+   {
+    "q": "Which describes good record-keeping?",
+    "options": [
+     "Opinion about the patient’s character",
+     "Facts and findings, kept separate from your interpretation",
+     "Abbreviations only you understand",
+     "As brief as possible"
+    ],
+    "answer": 1,
+    "why": "A reader should be able to tell what you observed from what you concluded."
+   },
+   {
+    "q": "A patient record may later be read by:",
+    "options": [
+     "Other clinicians, the patient, the regulator and a court",
+     "Nobody",
+     "Only you",
+     "Only your manager"
+    ],
+    "answer": 0,
+    "why": "Write every record as though all of them will read it."
+   },
+   {
+    "q": "What should be recorded about a capacity assessment?",
+    "options": [
+     "Only “has capacity”",
+     "Nothing",
+     "The relative’s opinion",
+     "The decision in question and how each part of the test was met or not"
+    ],
+    "answer": 3,
+    "why": "The reasoning matters as much as the outcome."
+   },
+   {
+    "q": "How should a safeguarding concern be recorded?",
+    "options": [
+     "With your suspicions about who is to blame",
+     "Not at all",
+     "Factually: what you saw, what was said and by whom",
+     "In vague terms"
+    ],
+    "answer": 2,
+    "why": "Facts recorded at the time are what a later enquiry depends on."
+   },
+   {
+    "q": "Why avoid unusual abbreviations?",
+    "options": [
+     "They take longer",
+     "They can be misread by the next clinician",
+     "They are banned",
+     "They look untidy"
+    ],
+    "answer": 1,
+    "why": "An abbreviation is only useful if everyone reads it the same way."
+   },
+   {
+    "q": "What does a pre-alert need above all?",
+    "options": [
+     "To be brief, structured and include an arrival time",
+     "To be long",
+     "To include the full history",
+     "To be made on arrival"
+    ],
+    "answer": 0,
+    "why": "The hospital needs enough to prepare and no more."
+   },
+   {
+    "q": "During handover, the receiving team begin moving the patient while you are talking. What is the risk?",
+    "options": [
+     "None",
+     "It speeds things up",
+     "It is good teamwork",
+     "Important information is lost"
+    ],
+    "answer": 3,
+    "why": "A handover is best given once, to a team that is listening."
+   },
+   {
+    "q": "You hand over to a GP by phone. What should you record?",
+    "options": [
+     "Nothing",
+     "Only that you called",
+     "Who you spoke to, when, and what was agreed",
+     "The GP’s opinion of you"
+    ],
+    "answer": 2,
+    "why": "The record should show the plan and who agreed it."
+   },
+   {
+    "q": "Who may you share patient information with?",
+    "options": [
+     "Anyone who asks",
+     "Those directly involved in the patient’s care, or where the law requires it",
+     "Friends, if anonymised badly",
+     "Social media"
+    ],
+    "answer": 1,
+    "why": "Confidentiality has specific, limited exceptions."
+   },
+   {
+    "q": "In SBAR, which part states what you want to happen?",
+    "options": [
+     "Recommendation",
+     "Situation",
+     "Background",
+     "Assessment"
+    ],
+    "answer": 0,
+    "why": "Without it the listener has to guess."
+   },
+   {
+    "q": "Why are accurate times important in a record?",
+    "options": [
+     "They fill boxes",
+     "They are for payroll",
+     "They do not matter",
+     "They show the sequence of events and how quickly things changed"
+    ],
+    "answer": 3,
+    "why": "Times turn a list of findings into a story."
+   }
+  ]
+ },
+ "nqp_learn": {
+  "title": "Learning from calls",
+  "path": "NQP",
+  "stepId": "nqp_learn_w4_check1",
+  "questions": [
+   {
+    "q": "What is the point of debriefing a call?",
+    "options": [
+     "To find fault",
+     "To learn what to keep doing and what to change",
+     "To fill time",
+     "To satisfy a manager"
+    ],
+    "answer": 1,
+    "why": "A debrief turns one call into better practice on the next."
+   },
+   {
+    "q": "What is a “hot” debrief?",
+    "options": [
+     "A short debrief straight after the event",
+     "A formal review weeks later",
+     "A disciplinary meeting",
+     "A written complaint"
+    ],
+    "answer": 0,
+    "why": "It captures what is fresh and checks how people are."
+   },
+   {
+    "q": "Why reflect on calls that went well, not only those that went badly?",
+    "options": [
+     "It is quicker",
+     "It is required",
+     "It avoids criticism",
+     "To understand what made them work, so it can be repeated"
+    ],
+    "answer": 3,
+    "why": "Good practice is worth understanding too."
+   },
+   {
+    "q": "What is hindsight bias?",
+    "options": [
+     "Remembering details clearly",
+     "Planning ahead",
+     "Judging a past decision as if the outcome had been obvious at the time",
+     "Checking records"
+    ],
+    "answer": 2,
+    "why": "Knowing how it ended makes the right choice look easier than it was."
+   },
+   {
+    "q": "What is outcome bias?",
+    "options": [
+     "Recording outcomes",
+     "Judging a decision by how it turned out, not by how sound it was",
+     "Preferring good news",
+     "Following up patients"
+    ],
+    "answer": 1,
+    "why": "A good decision can have a bad outcome, and a poor one can turn out fine."
+   },
+   {
+    "q": "What is a just culture?",
+    "options": [
+     "Honest reporting and learning, with reckless behaviour still addressed",
+     "No one is ever responsible",
+     "Every error is punished",
+     "Only managers report"
+    ],
+    "answer": 0,
+    "why": "People report when they trust the response will be fair."
+   },
+   {
+    "q": "Why report an incident where no harm resulted?",
+    "options": [
+     "It is pointless",
+     "To protect yourself",
+     "To blame a colleague",
+     "Because the same problem may harm the next patient"
+    ],
+    "answer": 3,
+    "why": "Near misses show where the system is weak."
+   },
+   {
+    "q": "What does the duty of candour require?",
+    "options": [
+     "Silence until asked",
+     "A report to the police",
+     "Telling the patient openly when something has gone wrong, and apologising",
+     "A formal complaint"
+    ],
+    "answer": 2,
+    "why": "An apology is not an admission of liability."
+   },
+   {
+    "q": "What is a coroner’s inquest for?",
+    "options": [
+     "To punish",
+     "To establish who died, and when, where and how",
+     "To award compensation",
+     "To review a registration"
+    ],
+    "answer": 1,
+    "why": "It is an inquiry into the facts."
+   },
+   {
+    "q": "You are asked for a statement for an inquest. What should it be based on?",
+    "options": [
+     "The facts, from your records and what you directly recall",
+     "What you assume happened",
+     "What colleagues told you",
+     "What you wish you had done"
+    ],
+    "answer": 0,
+    "why": "A statement sets out facts, and your record is its foundation."
+   },
+   {
+    "q": "A call has stayed with you and is affecting your sleep. What is the right response?",
+    "options": [
+     "Ignore it",
+     "Work extra shifts",
+     "Tell nobody",
+     "Talk to someone and use the support available"
+    ],
+    "answer": 3,
+    "why": "Looking after yourself is part of being fit to practise."
+   },
+   {
+    "q": "What is a deliberate reset?",
+    "options": [
+     "Restarting the monitor",
+     "A break at the station",
+     "Stopping to reassess from the start",
+     "A change of crew"
+    ],
+    "answer": 2,
+    "why": "It restores the whole picture."
+   },
+   {
+    "q": "What does cognitive overload do to your attention?",
+    "options": [
+     "Widens it",
+     "Narrows it, so things get missed",
+     "Nothing",
+     "Improves memory"
+    ],
+    "answer": 1,
+    "why": "Recognising it is the first step to managing it."
+   },
+   {
+    "q": "Why ask a trusted colleague for feedback?",
+    "options": [
+     "Others see things in your practice that you cannot",
+     "To be praised",
+     "Because it is compulsory",
+     "To compare pay"
+    ],
+    "answer": 0,
+    "why": "Feedback fills the gaps in self-assessment."
+   },
+   {
+    "q": "What is a Prevention of Future Deaths report?",
+    "options": [
+     "A family statement",
+     "A hospital audit",
+     "A police report",
+     "A coroner’s report raising concerns so similar deaths can be avoided"
+    ],
+    "answer": 3,
+    "why": "It is a source of learning for every clinician, not only those involved."
+   }
+  ]
+ },
+ "nqp_sharp": {
+  "title": "Keeping skills sharp",
+  "path": "NQP",
+  "stepId": "nqp_sharp_w4_check1",
+  "questions": [
+   {
+    "q": "ST elevation in leads II, III and aVF points to which area?",
+    "options": [
+     "Anterior",
+     "Inferior",
+     "Lateral",
+     "Septal"
+    ],
+    "answer": 1,
+    "why": "II, III and aVF are the inferior leads."
+   },
+   {
+    "q": "ST elevation in V1 to V4 points to which area?",
+    "options": [
+     "The front of the heart",
+     "The inferior wall",
+     "The lateral wall",
+     "The right atrium"
+    ],
+    "answer": 0,
+    "why": "V1 to V4 look at the septum and anterior wall."
+   },
+   {
+    "q": "Which ECG change is the early sign of a high potassium?",
+    "options": [
+     "A short QT",
+     "Deep Q waves",
+     "A delta wave",
+     "Tall, peaked T waves"
+    ],
+    "answer": 3,
+    "why": "Peaked T waves come first."
+   },
+   {
+    "q": "In Mobitz type II, what happens to the PR interval before a dropped beat?",
+    "options": [
+     "It lengthens",
+     "It shortens",
+     "It stays the same",
+     "It disappears"
+    ],
+    "answer": 2,
+    "why": "The beat is dropped without warning."
+   },
+   {
+    "q": "In complete heart block, the P waves and QRS complexes:",
+    "options": [
+     "March together",
+     "Have no relationship to each other",
+     "Are both absent",
+     "Alternate"
+    ],
+    "answer": 1,
+    "why": "The atria and ventricles beat independently."
+   },
+   {
+    "q": "Which arrest rhythms are shockable?",
+    "options": [
+     "Ventricular fibrillation and pulseless ventricular tachycardia",
+     "Asystole and PEA",
+     "Sinus bradycardia and heart block",
+     "Atrial fibrillation and flutter"
+    ],
+    "answer": 0,
+    "why": "The rhythm decides which side of the algorithm applies."
+   },
+   {
+    "q": "What is pulseless electrical activity?",
+    "options": [
+     "A chaotic rhythm",
+     "A flat line",
+     "A paced rhythm",
+     "An organised rhythm with no pulse"
+    ],
+    "answer": 3,
+    "why": "There is electrical activity but no output."
+   },
+   {
+    "q": "The reversible causes of cardiac arrest are remembered as:",
+    "options": [
+     "ABCDE",
+     "SAMPLE",
+     "The 4 Hs and 4 Ts",
+     "FAST"
+    ],
+    "answer": 2,
+    "why": "Looking for a reversible cause is part of managing every arrest."
+   },
+   {
+    "q": "Which of these is one of the 4 Hs?",
+    "options": [
+     "Hypertension",
+     "Hypoxia",
+     "Headache",
+     "Hyperglycaemia"
+    ],
+    "answer": 1,
+    "why": "Hypoxia, hypovolaemia, hypo- or hyperkalaemia and hypothermia."
+   },
+   {
+    "q": "In children, cardiac arrest is most often caused by:",
+    "options": [
+     "A breathing problem or circulatory failure",
+     "A primary heart rhythm problem",
+     "A stroke",
+     "An allergy"
+    ],
+    "answer": 0,
+    "why": "Which is why early recognition of a sick child matters so much."
+   },
+   {
+    "q": "What is assessed first in a newborn baby?",
+    "options": [
+     "Weight",
+     "Temperature only",
+     "Blood sugar",
+     "Breathing, heart rate and tone"
+    ],
+    "answer": 3,
+    "why": "These three guide what the baby needs."
+   },
+   {
+    "q": "In Ten Second Triage, a casualty who can walk is:",
+    "options": [
+     "Priority 1",
+     "Priority 2",
+     "Priority 3",
+     "Not triaged"
+    ],
+    "answer": 2,
+    "why": "Walking casualties are the lowest priority at first sort."
+   },
+   {
+    "q": "How does MITT differ from Ten Second Triage?",
+    "options": [
+     "It is faster",
+     "It uses physiological measurements",
+     "It is for children only",
+     "It needs no assessment"
+    ],
+    "answer": 1,
+    "why": "MITT uses breathing rate, heart rate and response."
+   },
+   {
+    "q": "A raised lactate tells you:",
+    "options": [
+     "The tissues are short of oxygen",
+     "The blood sugar is high",
+     "The kidneys are healthy",
+     "The patient is anaemic"
+    ],
+    "answer": 0,
+    "why": "It points to poor perfusion."
+   },
+   {
+    "q": "Why practise the calls you rarely attend?",
+    "options": [
+     "They are easy",
+     "They are optional",
+     "They never happen",
+     "Skills fade fastest when they are seldom used"
+    ],
+    "answer": 3,
+    "why": "Rare, high-stakes calls are where rehearsal pays off."
+   }
+  ]
+ },
+ "nqp_progress": {
+  "title": "End of path check",
+  "path": "NQP",
+  "stepId": "nqp_progress_w4_check1",
+  "questions": [
+   {
+    "q": "How often do paramedics renew their HCPC registration?",
+    "options": [
+     "Every year",
+     "Every two years",
+     "Every five years",
+     "Once only"
+    ],
+    "answer": 1,
+    "why": "Renewal comes round every two years."
+   },
+   {
+    "q": "At renewal, what may the HCPC ask a sample of registrants for?",
+    "options": [
+     "A CPD profile for audit",
+     "A driving test",
+     "A fitness test",
+     "A degree certificate"
+    ],
+    "answer": 0,
+    "why": "A proportion of registrants are audited each time."
+   },
+   {
+    "q": "What should your CPD record show?",
+    "options": [
+     "Only courses attended",
+     "Only mandatory training",
+     "Hours spent at work",
+     "A mix of learning activities and how they have benefited your practice and service users"
+    ],
+    "answer": 3,
+    "why": "The HCPC looks for variety and for the effect on your practice."
+   },
+   {
+    "q": "What must be removed from portfolio evidence?",
+    "options": [
+     "Dates",
+     "Your reflections",
+     "Anything that identifies a patient",
+     "Your name"
+    ],
+    "answer": 2,
+    "why": "Confidentiality applies to your portfolio too."
+   },
+   {
+    "q": "What does the STAR structure stand for?",
+    "options": [
+     "Start, Talk, Act, Review",
+     "Situation, Task, Action, Result",
+     "Scene, Triage, Assess, Report",
+     "Skills, Training, Aims, Results"
+    ],
+    "answer": 1,
+    "why": "It keeps an interview answer clear."
+   },
+   {
+    "q": "What makes a strong interview example?",
+    "options": [
+     "A specific event, what you did and what came of it",
+     "A general statement of your values",
+     "A long story",
+     "Someone else’s case"
+    ],
+    "answer": 0,
+    "why": "Panels score evidence of what you actually did."
+   },
+   {
+    "q": "Who is accountable for your clinical decisions?",
+    "options": [
+     "Your crewmate",
+     "Your trust",
+     "The hospital",
+     "You"
+    ],
+    "answer": 3,
+    "why": "Registration brings personal accountability."
+   },
+   {
+    "q": "When should you seek senior clinical advice?",
+    "options": [
+     "Never",
+     "Only as a student",
+     "When you are unsure or the risk is significant",
+     "Only after a complaint"
+    ],
+    "answer": 2,
+    "why": "It is part of safe autonomous practice."
+   },
+   {
+    "q": "What is the main risk in leaving a patient at home?",
+    "options": [
+     "A complaint",
+     "Deterioration with nobody able to act",
+     "Extra paperwork",
+     "A late finish"
+    ],
+    "answer": 1,
+    "why": "A safety net is how that risk is managed."
+   },
+   {
+    "q": "What makes safety-netting advice usable?",
+    "options": [
+     "Specific symptoms, a timescale and an action",
+     "Reassurance",
+     "Medical terms",
+     "Brevity"
+    ],
+    "answer": 0,
+    "why": "The patient needs to know exactly when to call."
+   },
+   {
+    "q": "You depart from a guideline. What is required?",
+    "options": [
+     "Nothing",
+     "The patient’s signature",
+     "A manager on scene",
+     "A clear reason, recorded"
+    ],
+    "answer": 3,
+    "why": "Judgement must be explained."
+   },
+   {
+    "q": "How should a correction be made to a record?",
+    "options": [
+     "By deleting the entry",
+     "By rewriting it",
+     "By adding a dated correction with the original still visible",
+     "By leaving it"
+    ],
+    "answer": 2,
+    "why": "The original must remain readable."
+   },
+   {
+    "q": "Why record negative findings?",
+    "options": [
+     "To fill space",
+     "They show what was looked for and not found",
+     "They are not needed",
+     "To impress"
+    ],
+    "answer": 1,
+    "why": "Otherwise nobody can tell it was checked."
+   },
+   {
+    "q": "In SBAR, the Recommendation is:",
+    "options": [
+     "What you want to happen",
+     "The history",
+     "The observations",
+     "The patient’s details"
+    ],
+    "answer": 0,
+    "why": "It turns information into a request."
+   },
+   {
+    "q": "What is hindsight bias?",
+    "options": [
+     "Good memory",
+     "Forward planning",
+     "Checking records",
+     "Judging a decision as if its outcome had been obvious"
+    ],
+    "answer": 3,
+    "why": "Outcomes make past choices look simpler than they were."
+   },
+   {
+    "q": "What is a just culture?",
+    "options": [
+     "No accountability",
+     "Blame for every error",
+     "Honest reporting and learning, with recklessness still addressed",
+     "Reporting by managers only"
+    ],
+    "answer": 2,
+    "why": "It encourages people to report."
+   },
+   {
+    "q": "What does the duty of candour require?",
+    "options": [
+     "Silence",
+     "Openness with the patient when something goes wrong",
+     "A police report",
+     "A complaint form"
+    ],
+    "answer": 1,
+    "why": "And an apology."
+   },
+   {
+    "q": "What is a coroner’s inquest for?",
+    "options": [
+     "To establish who died, and when, where and how",
+     "To decide blame",
+     "To award damages",
+     "To discipline staff"
+    ],
+    "answer": 0,
+    "why": "It establishes facts."
+   },
+   {
+    "q": "ST elevation in II, III and aVF points to:",
+    "options": [
+     "The anterior wall",
+     "The lateral wall",
+     "The septum",
+     "The inferior wall"
+    ],
+    "answer": 3,
+    "why": "These are the inferior leads."
+   },
+   {
+    "q": "Tall, peaked T waves suggest:",
+    "options": [
+     "A low sodium",
+     "A low blood sugar",
+     "A high potassium",
+     "Dehydration"
+    ],
+    "answer": 2,
+    "why": "They are the early ECG sign."
+   },
+   {
+    "q": "Which arrest rhythms are non-shockable?",
+    "options": [
+     "VF and pulseless VT",
+     "Asystole and PEA",
+     "AF and flutter",
+     "SVT and sinus tachycardia"
+    ],
+    "answer": 1,
+    "why": "The arrest rhythms divide into two groups."
+   },
+   {
+    "q": "In children, cardiac arrest is most often caused by:",
+    "options": [
+     "Breathing or circulatory failure",
+     "A heart rhythm problem",
+     "A stroke",
+     "An allergy"
+    ],
+    "answer": 0,
+    "why": "Recognising the sick child early is the priority."
+   },
+   {
+    "q": "What is fixation error?",
+    "options": [
+     "A late handover",
+     "A missed turning",
+     "A faulty lead",
+     "Holding onto one explanation and missing what does not fit"
+    ],
+    "answer": 3,
+    "why": "It narrows what you notice."
+   },
+   {
+    "q": "What does cognitive overload do?",
+    "options": [
+     "Sharpens attention",
+     "Improves memory",
+     "Narrows attention so things are missed",
+     "Nothing"
+    ],
+    "answer": 2,
+    "why": "A deliberate reset helps."
+   },
+   {
+    "q": "A patient lacks capacity for a decision. You act:",
+    "options": [
+     "On the relatives’ instructions",
+     "In their best interests",
+     "As is quickest",
+     "By doing nothing"
+    ],
+    "answer": 1,
+    "why": "With the least restrictive option."
+   },
+   {
+    "q": "What is the aim of triage at a major incident?",
+    "options": [
+     "To do the most for the most",
+     "To treat the first casualty",
+     "To record names",
+     "To clear the scene"
+    ],
+    "answer": 0,
+    "why": "Resources are limited."
+   },
+   {
+    "q": "Why invite challenge from your crew?",
+    "options": [
+     "To be polite",
+     "To pass the time",
+     "Because it is policy",
+     "They may see what you have missed"
+    ],
+    "answer": 3,
+    "why": "A flat hierarchy catches more errors."
+   },
+   {
+    "q": "A student is working with you. Who is accountable for the care given?",
+    "options": [
+     "The student",
+     "The university",
+     "You",
+     "Nobody"
+    ],
+    "answer": 2,
+    "why": "Supervision does not transfer accountability."
+   },
+   {
+    "q": "Why reflect on calls that went well?",
+    "options": [
+     "It is easier",
+     "To understand what worked so it can be repeated",
+     "To avoid criticism",
+     "It is required"
+    ],
+    "answer": 1,
+    "why": "Good practice is worth understanding."
+   },
+   {
+    "q": "A call is affecting your sleep and mood. What should you do?",
+    "options": [
+     "Talk to someone and use the support available",
+     "Ignore it",
+     "Take on more shifts",
+     "Tell nobody"
+    ],
+    "answer": 0,
+    "why": "Your wellbeing is part of your fitness to practise."
+   }
+  ]
  }
 };
 
