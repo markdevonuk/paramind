@@ -262,6 +262,7 @@ window.STUDY_PLAN = {
         },
         {
          "id": "y1_feet_w4_check1",
+         "quiz": "y1_feet",
          "tool": "Checkpoint quiz",
          "text": "15 questions on the job, the scene and medical terms",
          "mins": 15
@@ -391,6 +392,7 @@ window.STUDY_PLAN = {
         },
         {
          "id": "y1_survey_w4_check1",
+         "quiz": "y1_survey",
          "tool": "Checkpoint quiz",
          "text": "15 questions on the primary survey and vital signs",
          "mins": 15
@@ -690,6 +692,7 @@ window.STUDY_PLAN = {
         },
         {
          "id": "y1_breathing_w6_check1",
+         "quiz": "y1_breathing",
          "tool": "Checkpoint quiz",
          "text": "15 questions on breathing",
          "mins": 15
@@ -845,6 +848,7 @@ window.STUDY_PLAN = {
         },
         {
          "id": "y1_talking_w6_check1",
+         "quiz": "y1_talking",
          "tool": "Checkpoint quiz",
          "text": "15 questions on history, records and handover",
          "mins": 15
@@ -996,6 +1000,7 @@ window.STUDY_PLAN = {
         },
         {
          "id": "y1_bones_w6_check1",
+         "quiz": "y1_bones",
          "tool": "Checkpoint quiz",
          "text": "15 questions on bones, injuries and triage",
          "mins": 15
@@ -1100,6 +1105,7 @@ window.STUDY_PLAN = {
         },
         {
          "id": "y1_yearcheck_w4_check1",
+         "quiz": "y1_yearcheck",
          "tool": "Checkpoint quiz",
          "text": "End of year: 30 questions across all seven blocks",
          "mins": 25
