@@ -140,7 +140,7 @@
 </div>
 
 <!-- Study Plan content (data only) -->
-<script src="js/study-plan-data.js?v=1"></script>
+<script src="js/study-plan-data.js?v=2"></script>
 
 <script>
 /* ==================== STUDY PLAN ====================
@@ -160,6 +160,7 @@
     var DATA  = window.STUDY_PLAN || { paths: [], tools: {} };
     var TOOLS = DATA.tools;
     var app   = document.getElementById('spApp');
+    var CHECKPOINT_PAGE = 'study-checkpoint-new.html';
 
     // P = what is saved to the account.  UI = what is only on screen.
     var P  = { path: null, now: {}, ticks: {}, introHidden: false };
@@ -175,7 +176,14 @@
         return null;
     }
     function isReady(p) { return !!(p && p.blocks && p.blocks.length); }
-    function isSoon(step) { return !!(TOOLS[step.tool] && TOOLS[step.tool].comingSoon); }
+    // A checkpoint is "coming soon" until its quiz exists. A step with a
+    // "quiz" id in the data file has a live quiz and ticks itself on a pass.
+    function isSoon(step) { return !step.quiz && !!(TOOLS[step.tool] && TOOLS[step.tool].comingSoon); }
+    function stepHref(step) {
+        if (step.quiz) return CHECKPOINT_PAGE + '?b=' + encodeURIComponent(step.quiz);
+        return (TOOLS[step.tool] || {}).href || '';
+    }
+    function openLabel(step) { return step.quiz ? 'Take the quiz' : 'Open ' + step.tool; }
 
     // Every step in a block, flat. Steps that are "coming soon" cannot be
     // ticked yet, so they are left out of the counts.
@@ -260,35 +268,37 @@
         var n = nextStep(p);
         if (!n) {
             return '<div class="sp-next"><div class="sp-eyebrow">Next step</div><h2>Every step is ticked</h2>' +
-                   '<p>Well done. The checkpoint quizzes are on their way.</p></div>';
+                   '<p>Well done. More checkpoint quizzes are on their way.</p></div>';
         }
-        var tool = TOOLS[n.step.tool] || {};
+        var href = stepHref(n.step);
         return '<div class="sp-next"><div class="sp-eyebrow">Next step</div>' +
                '<h2>' + esc(n.step.tool) + ': ' + esc(n.step.text) + '</h2>' +
                '<p>' + esc(p.name) + ' · ' + esc(n.block.title) + ' · about ' + n.step.mins + ' min</p>' +
                '<div class="row">' +
-               (tool.href ? '<a class="sp-pill white" href="' + esc(tool.href) + '">Open ' + esc(n.step.tool) + '</a>' : '') +
+               (href ? '<a class="sp-pill white" href="' + esc(href) + '">' + esc(openLabel(n.step)) + '</a>' : '') +
                '<button type="button" class="sp-pill ghost" data-act="show" data-block="' + esc(n.block.id) + '" data-id="' + esc(n.step.id) + '">Show me how</button>' +
                '</div></div>';
     }
 
     function stepRow(s) {
         var tool = TOOLS[s.tool] || {}, soon = isSoon(s), on = !!P.ticks[s.id], open = UI.help === s.id, h = '';
+        var href = stepHref(s);
         h += '<li class="' + (on ? 'ticked' : '') + '" id="step-' + esc(s.id) + '">';
         h += '<input type="checkbox" id="c-' + esc(s.id) + '" data-step="' + esc(s.id) + '"' +
-             (on ? ' checked' : '') + (soon ? ' disabled' : '') + '>';
+             (on ? ' checked' : '') + ((soon || s.quiz) ? ' disabled' : '') + '>';
         h += '<label for="c-' + esc(s.id) + '"><span class="tool">' + esc(s.tool) + '</span>' +
              '<span class="what">' + esc(s.text) + '</span>' +
              '<span class="meta">' + s.mins + ' min' +
              (s.target ? '<span class="sp-chip tgt">Target</span>' : '') +
-             (soon ? '<span class="sp-chip soon">Coming soon</span>' : '') + '</span></label>';
+             (soon ? '<span class="sp-chip soon">Coming soon</span>' : '') +
+             (s.quiz ? '<span>' + (on ? 'Passed' : 'Ticks itself when you pass') + '</span>' : '') + '</span></label>';
         h += '<button type="button" class="sp-how" data-act="help" data-id="' + esc(s.id) + '" aria-expanded="' + open + '">How</button>';
         if (open) {
             h += '<div class="sp-howp">' +
                  '<div><b>Where to find it</b>' + esc(tool.where || '') + '</div>' +
                  '<div><b>What to do</b>' + esc(tool.how || '') + '</div>' +
                  '<div><b>Tick it when</b>' + esc(tool.done || '') + '</div>' +
-                 (tool.href ? '<a class="sp-pill teal" href="' + esc(tool.href) + '">Open ' + esc(s.tool) + '</a>' : '') +
+                 (href && !soon ? '<a class="sp-pill teal" href="' + esc(href) + '">' + esc(openLabel(s)) + '</a>' : '') +
                  '</div>';
         }
         h += '</li>';
@@ -331,7 +341,7 @@
         var pct = total ? Math.round(done / total * 100) : 0;
         var h = '';
 
-        h += '<div class="sp-banner test"><strong>Test version.</strong> Year 1 only for now. The checkpoint quiz at the end of each block is coming soon.</div>';
+        h += '<div class="sp-banner test"><strong>Test version.</strong> Year 1 only for now. The Heart and circulation checkpoint quiz is ready to try. The other checkpoint quizzes are coming soon.</div>';
         if (UI.saveError) h += '<div class="sp-banner err" role="alert">' + esc(UI.saveError) + '</div>';
 
         h += '<div class="sp-summary">' +
@@ -433,6 +443,10 @@
             render();
         });
     }
+
+    // Coming back from the quiz with the browser's Back button can show an
+    // old copy of this page. Reload so a newly passed checkpoint shows.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) window.location.reload(); });
 
     var started = false, waitedSince = Date.now();
     (function waitForFirebase() {

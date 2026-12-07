@@ -544,6 +544,7 @@ window.STUDY_PLAN = {
         },
         {
          "id": "y1_heart_w6_check1",
+         "quiz": "y1_heart",
          "tool": "Checkpoint quiz",
          "text": "15 questions on heart and circulation",
          "mins": 15
