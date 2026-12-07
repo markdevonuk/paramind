@@ -40,7 +40,8 @@
         .sp-loading { text-align: center; padding: 3rem 0; color: #4A6670; }
 
         .sp-banner { border-radius: var(--radius-lg); padding: 0.75rem 1rem; font-size: 0.875rem; }
-        .sp-banner.test { background: #12303A; color: #fff; }
+        .sp-banner.preview { background: #12303A; color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+        .sp-banner.preview span { flex: 1 1 14rem; }
         .sp-banner.note { background: #FFEFC9; color: #5C3A00; border: 1px solid #EBCB7A; }
         .sp-banner.err { background: #FDECEC; color: #8A1F1F; border: 1px solid #F2B8B8; }
 
@@ -184,11 +185,23 @@
  *     users/{uid}/studyPlan/state
  *     { path, now: {pathId: blockId}, ticks: {stepId: timestamp},
  *       introHidden, updatedAt }
- * Access (sign-in + Pro) is handled entirely by js/pro-guard.js.
+ * Access is handled on this page (see START at the bottom), not by pro-guard.js:
+ *   - not signed in  -> sent to login.html
+ *   - Pro member     -> the full plan, saved to their account
+ *   - free member    -> a look-around (PREVIEW). They can choose a path, watch the
+ *                       welcome video and read the whole plan. Nothing is saved,
+ *                       and ticking a step or opening a tool asks them to upgrade.
  * Firebase (compat SDK) is loaded by js/menu-v2.js.
  * ==================================================== */
 (function () {
     'use strict';
+
+    // True for a signed-in member who is not Pro. Set once in START.
+    var PREVIEW = false;
+    function askUpgrade() {
+        if (typeof window.showUpgradeModal === 'function') { window.showUpgradeModal(); return; }
+        window.location.href = 'upgrade.html?from=' + encodeURIComponent(window.location.href);
+    }
 
     var DATA  = window.STUDY_PLAN || { paths: [], tools: {} };
     var TOOLS = DATA.tools;
@@ -340,7 +353,7 @@
                  '</button>';
         });
         h += '</div>';
-        h += '<label class="sp-check" for="spEmailOpt"><input type="checkbox" id="spEmailOpt"' + (UI.emailChoice ? ' checked' : '') + '>' +
+        if (!PREVIEW) h += '<label class="sp-check" for="spEmailOpt"><input type="checkbox" id="spEmailOpt"' + (UI.emailChoice ? ' checked' : '') + '>' +
              '<span><strong>Email me a weekly note and my milestones</strong>' +
              '<span>A short note from Mark each Sunday with your progress and next steps. You can turn it off at any time.</span></span></label>';
         h += '<p class="sp-note">Every university teaches in a different order, so nothing is locked. Do the blocks in the order your course does.</p>';
@@ -391,7 +404,7 @@
         if (p.note) h += '<div class="sp-banner note">' + esc(p.note) + '</div>';
         h += '</div>';
         h += '<div class="sp-mailrow sp-w-actions"><button type="button" class="sp-pill teal" data-act="begin">' +
-             (P.welcomed[p.id] ? 'Back to my plan' : 'Start my plan') + '</button>' +
+             (PREVIEW ? 'Look inside the plan' : (P.welcomed[p.id] ? 'Back to my plan' : 'Start my plan')) + '</button>' +
              '<button type="button" class="sp-link" data-act="choose">Choose a different path</button></div>';
         h += '</div>';
         return h;
@@ -408,7 +421,7 @@
                '<h2>' + esc(n.step.tool) + ': ' + esc(n.step.text) + '</h2>' +
                '<p>' + esc(p.name) + ' · ' + esc(n.block.title) + ' · about ' + n.step.mins + ' min</p>' +
                '<div class="row">' +
-               (href ? '<a class="sp-pill white" href="' + esc(href) + '">' + esc(openLabel(n.step)) + '</a>' : '') +
+               (href ? '<a class="sp-pill white" data-pro="1" href="' + esc(href) + '">' + esc(openLabel(n.step)) + '</a>' : '') +
                '<button type="button" class="sp-pill ghost" data-act="show" data-block="' + esc(n.block.id) + '" data-id="' + esc(n.step.id) + '">Show me how</button>' +
                '</div></div>';
     }
@@ -433,7 +446,7 @@
                  '<div><b>What to do</b>' + esc(tool.how || '') + '</div>' +
                  (s.adv ? '<div><b>Set the level</b>Choose Advanced on the level switch, or tap Go deeper where the tool has that button.</div>' : '') +
                  '<div><b>Tick it when</b>' + esc(tool.done || '') + '</div>' +
-                 (href && !soon ? '<a class="sp-pill teal" href="' + esc(href) + '">' + esc(openLabel(s)) + '</a>' : '') +
+                 (href && !soon ? '<a class="sp-pill teal" data-pro="1" href="' + esc(href) + '">' + esc(openLabel(s)) + '</a>' : '') +
                  '</div>';
         }
         h += '</li>';
@@ -497,7 +510,7 @@
                  '<button type="button" class="sp-link" data-act="intro">Got it, hide this</button></div>';
         }
 
-        if (P.emails === undefined) {
+        if (!PREVIEW && P.emails === undefined) {
             h += '<div class="sp-intro"><strong>Would you like a weekly note from Mark?</strong>' +
                  '<p style="margin:0.375rem 0 0;">A short email each Sunday with your progress and next steps, plus a note when you reach a milestone. You can turn it off at any time.</p>' +
                  '<div class="sp-mailrow"><button type="button" class="sp-pill teal" data-act="mail" data-id="on">Yes please</button>' +
@@ -510,7 +523,7 @@
         orderedBlocks(p).forEach(function (b, i) { h += blockCard(p, b, i); });
         h += '</div>';
 
-        if (P.emails !== undefined) {
+        if (!PREVIEW && P.emails !== undefined) {
             h += '<p class="sp-note sp-mailfoot">Weekly emails from Mark are <strong>' + (P.emails ? 'on' : 'off') + '</strong>. ' +
                  '<button type="button" class="sp-link" data-act="mail" data-id="' + (P.emails ? 'off' : 'on') + '">' +
                  (P.emails ? 'Turn them off' : 'Turn them on') + '</button></p>';
@@ -529,14 +542,21 @@
         } else {
             app.innerHTML = viewPlan(p);
         }
+        if (PREVIEW) {
+            app.insertAdjacentHTML('afterbegin', '<div class="sp-banner preview"><span><strong>You are looking around the Study Plan.</strong> ' +
+                'It is part of Paramind Pro. Upgrade to tick off steps, open each tool from your plan and take the checkpoint quizzes.</span>' +
+                '<button type="button" class="sp-pill white" data-act="upgrade">Upgrade to Pro</button></div>');
+        }
         app.classList.toggle('sp-wide', wide);
     }
 
     // ==================== EVENTS ====================
     app.addEventListener('click', function (e) {
+        if (PREVIEW && e.target.closest('a[data-pro]')) { e.preventDefault(); askUpgrade(); return; }
         var t = e.target.closest('[data-act]');
         if (!t) return;
         var act = t.getAttribute('data-act'), id = t.getAttribute('data-id');
+        if (act === 'upgrade') { askUpgrade(); return; }
         var p = pathById(P.path);
 
         if (act === 'route') {
@@ -544,7 +564,7 @@
             P.path = id; UI.view = P.welcomed[id] ? 'plan' : 'welcome'; UI.open = null; UI.help = null;
             save(withSummary({ path: id }));
             // The tick box on this screen: apply it when it differs from what is saved
-            if (P.emails !== UI.emailChoice) setEmails(UI.emailChoice);
+            if (!PREVIEW && P.emails !== UI.emailChoice) setEmails(UI.emailChoice);
             render(); window.scrollTo(0, 0);
             return;
         }
@@ -583,6 +603,7 @@
         if (e.target.id === 'spEmailOpt') { UI.emailChoice = !!e.target.checked; return; }
         var id = e.target.getAttribute && e.target.getAttribute('data-step');
         if (!id) return;
+        if (PREVIEW) { e.target.checked = false; askUpgrade(); return; }
         if (e.target.checked) { P.ticks[id] = true; } else { delete P.ticks[id]; }
         saveTick(id, e.target.checked);
         render();
@@ -590,8 +611,28 @@
 
     // ==================== START ====================
     // Wait for Firebase (loaded by menu-v2.js) and a signed-in member, then
-    // load their saved plan. pro-guard.js deals with anyone who is not
-    // signed in or not Pro, so this page never needs to redirect.
+    // check whether they are Pro. Pro members load their saved plan; free
+    // members get the look-around. The Pro test is the same one pro-guard.js uses.
+    function startPreview() {
+        PREVIEW = true;
+        UI.view = 'choose';
+        render();
+    }
+    function checkMember(user) {
+        firebase.firestore().collection('users').doc(user.uid).get().then(function (doc) {
+            var d = doc.exists ? (doc.data() || {}) : {};
+            var isPro = d.subscriptionStatus === 'active' || d.subscriptionStatus === 'pro' || d.isPro === true;
+            if (isPro) { start(user); } else { startPreview(); }
+        }).catch(function (err) {
+            // Same choice as pro-guard.js: if the check itself fails, do not lock a member out.
+            console.warn('Study Plan: could not check membership', err);
+            start(user);
+        });
+    }
+    function goToLogin() {
+        window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href);
+    }
+
     function start(user) {
         userRef = firebase.firestore().collection('users').doc(user.uid);
         docRef = userRef.collection('studyPlan').doc('state');
@@ -630,8 +671,20 @@
     var started = false, waitedSince = Date.now();
     (function waitForFirebase() {
         if (typeof firebase !== 'undefined' && firebase.auth && firebase.firestore && firebase.apps && firebase.apps.length > 0) {
+            // iPhone Safari reports "nobody signed in" first, then the real member a
+            // moment later, so wait 3 seconds before sending anyone to the login page.
+            var loginTimer = null;
             firebase.auth().onAuthStateChanged(function (user) {
-                if (user && !started) { started = true; start(user); }
+                if (started) return;
+                if (user) { started = true; clearTimeout(loginTimer); checkMember(user); return; }
+                if (!loginTimer) {
+                    loginTimer = setTimeout(function () {
+                        if (started) return;
+                        var u = firebase.auth().currentUser;
+                        started = true;
+                        if (u) { checkMember(u); } else { goToLogin(); }
+                    }, 3000);
+                }
             });
             return;
         }
@@ -647,6 +700,6 @@
 <!-- Scripts -->
 <script src="js/app.js"></script>
 <script src="js/menu-v2.js"></script>
-<script src="js/pro-guard.js"></script>
+<script src="js/upgrade-modal.js"></script>
 </body>
 </html>
