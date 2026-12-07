@@ -1382,6 +1382,1547 @@ window.STUDY_CHECKPOINTS = {
     "why": "Breathing rate is an early warning sign and a quick glance often gets it wrong."
    }
   ]
+ },
+ "y2_abcde": {
+  "title": "When ABCDE breaks",
+  "path": "Year 2",
+  "stepId": "y2_abcde_w4_check1",
+  "questions": [
+   {
+    "q": "When is it right to act before working through the airway?",
+    "options": [
+     "When the patient is in pain",
+     "When there is catastrophic external bleeding",
+     "When the patient is anxious",
+     "When relatives ask you to"
+    ],
+    "answer": 1,
+    "why": "Catastrophic bleeding is dealt with first, then the survey continues in order."
+   },
+   {
+    "q": "When should the primary survey be repeated?",
+    "options": [
+     "Whenever the patient changes, and after anything you do",
+     "Only on arrival at hospital",
+     "Once every hour",
+     "Only if the first one was abnormal"
+    ],
+    "answer": 0,
+    "why": "The survey is a loop. A change in the patient sends you back to the start."
+   },
+   {
+    "q": "A patient’s observations are all in range, but they look grey and sweaty. What should you do?",
+    "options": [
+     "Trust the numbers and relax",
+     "Stop assessing",
+     "Assume it is anxiety",
+     "Trust your first impression and keep looking"
+    ],
+    "answer": 3,
+    "why": "How a patient looks is information. Normal numbers do not cancel out a worrying appearance."
+   },
+   {
+    "q": "What is the starting point when judging an adult’s mental capacity?",
+    "options": [
+     "They lack capacity until they prove otherwise",
+     "Their family decides",
+     "They are assumed to have capacity unless shown otherwise",
+     "It depends on their age"
+    ],
+    "answer": 2,
+    "why": "Capacity is presumed. It is for the clinician to show it is lacking, not for the patient to prove it."
+   },
+   {
+    "q": "A patient with capacity makes a decision you think is unwise. This means:",
+    "options": [
+     "They lack capacity",
+     "They still have the right to make it",
+     "You can overrule them",
+     "Their family should decide"
+    ],
+    "answer": 1,
+    "why": "An unwise decision is not, on its own, evidence that someone lacks capacity."
+   },
+   {
+    "q": "To have capacity for a decision, a person must be able to understand the information, retain it, weigh it up, and:",
+    "options": [
+     "Communicate their decision",
+     "Sign a form",
+     "Agree with you",
+     "Explain it to a relative"
+    ],
+    "answer": 0,
+    "why": "Understand, retain, weigh and communicate are the four parts of the test."
+   },
+   {
+    "q": "Capacity is best described as:",
+    "options": [
+     "Fixed for life",
+     "The same for every decision",
+     "Decided by the next of kin",
+     "Specific to the decision and the time it is made"
+    ],
+    "answer": 3,
+    "why": "Someone may have capacity for one decision and not another, and it can change through the day."
+   },
+   {
+    "q": "A patient does not want to go to hospital. What is the most useful first step?",
+    "options": [
+     "Tell them they have to go",
+     "Leave straight away",
+     "Find out what is worrying them",
+     "Call the police"
+    ],
+    "answer": 2,
+    "why": "Most refusals have a reason behind them, and it is often something you can help with."
+   },
+   {
+    "q": "What is the difference between a sign and a symptom?",
+    "options": [
+     "They mean the same thing",
+     "A sign is something you can observe; a symptom is what the patient reports",
+     "A sign is reported; a symptom is measured",
+     "A symptom is always more serious"
+    ],
+    "answer": 1,
+    "why": "Breathlessness the patient feels is a symptom. A raised breathing rate you count is a sign."
+   },
+   {
+    "q": "An anxious young patient is breathing fast and says their hands are tingling. What is the safest approach?",
+    "options": [
+     "Rule out physical causes before settling on anxiety",
+     "Assume it is a panic attack",
+     "Tell them to calm down and leave",
+     "Ignore the breathing rate"
+    ],
+    "answer": 0,
+    "why": "Anxiety is a diagnosis you reach after considering the physical causes, not before."
+   },
+   {
+    "q": "What are the three parts of the Glasgow Coma Scale?",
+    "options": [
+     "Airway, breathing, circulation",
+     "Pupils, pulse, pressure",
+     "Alert, voice, pain",
+     "Eyes, verbal and motor response"
+    ],
+    "answer": 3,
+    "why": "Eye opening is scored out of 4, verbal out of 5 and motor out of 6."
+   },
+   {
+    "q": "A patient has a heart rate of 118 and a normal blood pressure. What might this mean?",
+    "options": [
+     "They are definitely well",
+     "The monitor is wrong",
+     "The body may be compensating, so they could still be unwell",
+     "Nothing, the two are unrelated"
+    ],
+    "answer": 2,
+    "why": "A fast heart rate can hold the blood pressure up for a while. Normal pressure does not mean all is well."
+   },
+   {
+    "q": "An older patient has become confused over the last day. How should this be treated?",
+    "options": [
+     "As normal ageing",
+     "As a sign of illness until proven otherwise",
+     "As dementia",
+     "As a reason not to take a history"
+    ],
+    "answer": 1,
+    "why": "New confusion is a red flag. It is often the only early sign of illness in an older adult."
+   },
+   {
+    "q": "In a mental health crisis, which finding is the most urgent?",
+    "options": [
+     "The patient has a plan and the means to harm themselves",
+     "The patient is tearful",
+     "The patient has not slept well",
+     "The patient feels stressed at work"
+    ],
+    "answer": 0,
+    "why": "A plan together with the means signals high and immediate risk."
+   },
+   {
+    "q": "You notice one pupil is larger than the other, and this is new. Where does this fit in your assessment?",
+    "options": [
+     "Exposure, and it is minor",
+     "Circulation",
+     "It is not part of the survey",
+     "Disability, and it may be a neurological emergency"
+    ],
+    "answer": 3,
+    "why": "Pupils are checked under D. A new difference between them needs to be taken seriously."
+   }
+  ]
+ },
+ "y2_hist": {
+  "title": "Fuller histories",
+  "path": "Year 2",
+  "stepId": "y2_hist_w5_check1",
+  "questions": [
+   {
+    "q": "In SOCRATES, what does the first “S” stand for?",
+    "options": [
+     "Severity",
+     "Site",
+     "Symptoms",
+     "Signs"
+    ],
+    "answer": 1,
+    "why": "Site asks where the pain is. Severity is the last S."
+   },
+   {
+    "q": "In SOCRATES, what does the “A” stand for?",
+    "options": [
+     "Associated symptoms",
+     "Allergies",
+     "Age",
+     "Assessment"
+    ],
+    "answer": 0,
+    "why": "A asks what else came with the pain, such as nausea, sweating or breathlessness."
+   },
+   {
+    "q": "In SOCRATES, what does the “E” stand for?",
+    "options": [
+     "Events",
+     "Examination",
+     "Exacerbating and relieving factors",
+     "Environment"
+    ],
+    "answer": 2,
+    "why": "E asks what makes the pain worse and what eases it."
+   },
+   {
+    "q": "Why record a pain score more than once?",
+    "options": [
+     "It is required for every patient",
+     "It replaces the history",
+     "It proves the diagnosis",
+     "To see whether the pain is changing over time"
+    ],
+    "answer": 3,
+    "why": "A single score says little. The change between scores tells you which way things are going."
+   },
+   {
+    "q": "Which abdominal finding is the most worrying?",
+    "options": [
+     "Mild bloating after a meal",
+     "A rigid, board-like abdomen",
+     "Pain that eases after passing wind",
+     "A rumbling stomach"
+    ],
+    "answer": 1,
+    "why": "Rigidity suggests irritation of the lining of the abdomen and needs urgent assessment."
+   },
+   {
+    "q": "A woman of childbearing age has lower abdominal pain. What must always be considered?",
+    "options": [
+     "Indigestion",
+     "A pulled muscle",
+     "Pregnancy, including ectopic pregnancy",
+     "Constipation"
+    ],
+    "answer": 2,
+    "why": "Ectopic pregnancy can be life-threatening and is easily missed if pregnancy is not considered."
+   },
+   {
+    "q": "Which back pain feature is a red flag?",
+    "options": [
+     "Loss of bladder or bowel control, or numbness around the saddle area",
+     "Pain after gardening",
+     "Stiffness in the morning",
+     "Pain that eases with movement"
+    ],
+    "answer": 0,
+    "why": "These suggest pressure on the nerves at the base of the spine and need urgent attention."
+   },
+   {
+    "q": "An older patient has sudden, severe back or abdominal pain and has collapsed. Which cause must be considered?",
+    "options": [
+     "A muscle strain",
+     "Kidney infection",
+     "Indigestion",
+     "A leaking abdominal aortic aneurysm"
+    ],
+    "answer": 3,
+    "why": "Sudden severe pain with collapse in an older patient is a leaking aneurysm until proven otherwise."
+   },
+   {
+    "q": "Which headache history is the most worrying?",
+    "options": [
+     "A dull ache at the end of a long day",
+     "A sudden headache that is the worst of the patient’s life",
+     "A headache that eases with rest",
+     "A headache the patient has had for years, unchanged"
+    ],
+    "answer": 1,
+    "why": "A sudden, severe “thunderclap” headache can mean bleeding around the brain."
+   },
+   {
+    "q": "Headache with fever, a stiff neck and dislike of bright light suggests:",
+    "options": [
+     "Migraine",
+     "Tension headache",
+     "Meningitis",
+     "Dehydration"
+    ],
+    "answer": 2,
+    "why": "This combination is a red flag for meningitis."
+   },
+   {
+    "q": "A patient says they are dizzy. “Vertigo” specifically means:",
+    "options": [
+     "A feeling that the room is spinning",
+     "Feeling faint",
+     "Feeling tired",
+     "Blurred vision"
+    ],
+    "answer": 0,
+    "why": "Asking what the patient means by dizzy is the first step, because the causes differ."
+   },
+   {
+    "q": "What is a review of systems for?",
+    "options": [
+     "To replace the examination",
+     "To record the patient’s address",
+     "To check blood results",
+     "To ask briefly about each body system so nothing is missed"
+    ],
+    "answer": 3,
+    "why": "It catches symptoms the patient did not think were worth mentioning."
+   },
+   {
+    "q": "What does “HPC” stand for in a patient record?",
+    "options": [
+     "Health professional contact",
+     "History of presenting complaint",
+     "Hospital pre-alert call",
+     "Heart, pulse, circulation"
+    ],
+    "answer": 1,
+    "why": "The HPC is the full story of the problem that led to the call."
+   },
+   {
+    "q": "Which is a leading question, best avoided?",
+    "options": [
+     "Where is the pain?",
+     "What does the pain feel like?",
+     "The pain goes down your arm, doesn’t it?",
+     "When did it start?"
+    ],
+    "answer": 2,
+    "why": "A leading question suggests the answer and can produce a history that is not true."
+   },
+   {
+    "q": "What is the best order for questions in a history?",
+    "options": [
+     "Start open, then narrow down with closed questions",
+     "Closed questions only",
+     "Open questions only",
+     "Start with the patient’s date of birth and work down the form"
+    ],
+    "answer": 0,
+    "why": "Open questions give the story. Closed questions fill in the gaps."
+   }
+  ]
+ },
+ "y2_pattern": {
+  "title": "Spot the pattern",
+  "path": "Year 2",
+  "stepId": "y2_pattern_w5_check1",
+  "questions": [
+   {
+    "q": "What is a differential diagnosis?",
+    "options": [
+     "The final diagnosis",
+     "A list of the possible causes of the patient’s presentation",
+     "The patient’s past medical history",
+     "A second opinion"
+    ],
+    "answer": 1,
+    "why": "Holding several possibilities in mind stops you settling too early."
+   },
+   {
+    "q": "What is a working impression?",
+    "options": [
+     "The most likely cause for now, which can change as you learn more",
+     "A confirmed diagnosis",
+     "The hospital’s diagnosis",
+     "A guess that is never revised"
+    ],
+    "answer": 0,
+    "why": "It guides what you do next, but it is not fixed."
+   },
+   {
+    "q": "What is anchoring bias?",
+    "options": [
+     "Forgetting the first thing you were told",
+     "Asking too many questions",
+     "Relying on the monitor",
+     "Fixing on your first impression and discounting new information"
+    ],
+    "answer": 3,
+    "why": "First impressions are useful, but they should be tested, not defended."
+   },
+   {
+    "q": "What is confirmation bias?",
+    "options": [
+     "Checking your findings twice",
+     "Asking a colleague to confirm",
+     "Looking only for evidence that supports what you already think",
+     "Confirming the patient’s name"
+    ],
+    "answer": 2,
+    "why": "A good clinician looks for what would prove them wrong."
+   },
+   {
+    "q": "What does “worst first” thinking mean?",
+    "options": [
+     "Treating the sickest patient last",
+     "Considering the most dangerous possible cause before the most common",
+     "Expecting the worst outcome",
+     "Starting with the hardest task"
+    ],
+    "answer": 1,
+    "why": "The dangerous causes are the ones you cannot afford to miss."
+   },
+   {
+    "q": "Sudden breathlessness and sharp chest pain on breathing in, two days after a long flight. Which cause must be considered?",
+    "options": [
+     "A blood clot in the lung",
+     "Asthma",
+     "Indigestion",
+     "A chest wall strain"
+    ],
+    "answer": 0,
+    "why": "Recent immobility raises the risk of a clot travelling to the lung."
+   },
+   {
+    "q": "Sudden, tearing chest pain that goes through to the back suggests:",
+    "options": [
+     "Heartburn",
+     "A panic attack",
+     "Pneumonia",
+     "A tear in the wall of the aorta"
+    ],
+    "answer": 3,
+    "why": "A tearing pain radiating to the back is the classic description of aortic dissection."
+   },
+   {
+    "q": "Which condition can look like a stroke or like being drunk, and is quick to check for?",
+    "options": [
+     "A broken wrist",
+     "A chest infection",
+     "A low blood sugar",
+     "A migraine"
+    ],
+    "answer": 2,
+    "why": "A low blood sugar can cause confusion, slurred speech and weakness."
+   },
+   {
+    "q": "An older patient with diabetes has “indigestion”, looks pale and is sweating. What must be considered?",
+    "options": [
+     "A stomach bug",
+     "A cardiac cause",
+     "Food poisoning",
+     "Anxiety"
+    ],
+    "answer": 1,
+    "why": "Heart problems can present without typical chest pain, particularly in older people and those with diabetes."
+   },
+   {
+    "q": "An older patient is breathless and wheezy, has swollen ankles and cannot lie flat. Which is more likely than asthma?",
+    "options": [
+     "Heart failure",
+     "A cold",
+     "Hay fever",
+     "A rib injury"
+    ],
+    "answer": 0,
+    "why": "Wheeze is not always from the lungs. Swollen ankles and breathlessness lying flat point to the heart."
+   },
+   {
+    "q": "One calf is swollen, warm and tender. Which cause must be considered?",
+    "options": [
+     "Cramp",
+     "A bruise",
+     "Arthritis",
+     "A deep vein thrombosis"
+    ],
+    "answer": 3,
+    "why": "A clot in a deep leg vein matters because it can travel to the lungs."
+   },
+   {
+    "q": "In which groups is a heart attack more likely to present without typical chest pain?",
+    "options": [
+     "Young athletes",
+     "Children",
+     "Women, older people and people with diabetes",
+     "People with asthma"
+    ],
+    "answer": 2,
+    "why": "Knowing who presents atypically helps you avoid missing it."
+   },
+   {
+    "q": "A new finding does not fit your working impression. What should you do?",
+    "options": [
+     "Ignore it",
+     "Go back to your list of possible causes",
+     "Leave it out of the record",
+     "Repeat it until it fits"
+    ],
+    "answer": 1,
+    "why": "A finding that does not fit is a reason to think again, not an inconvenience."
+   },
+   {
+    "q": "After a collapse, the patient has bitten the side of their tongue and stays confused for twenty minutes. This points towards:",
+    "options": [
+     "A seizure",
+     "A simple faint",
+     "A trip",
+     "Low blood pressure on standing"
+    ],
+    "answer": 0,
+    "why": "A bitten tongue and a slow recovery are much more typical of a seizure than a faint."
+   },
+   {
+    "q": "You are called to a patient the crew knows well as a frequent caller. What is the risk?",
+    "options": [
+     "There is no risk",
+     "They will be rude",
+     "The call will take longer",
+     "Assuming it is the usual problem and missing something new"
+    ],
+    "answer": 3,
+    "why": "Every patient deserves a fresh assessment, however often you have met them."
+   }
+  ]
+ },
+ "y2_rhythms": {
+  "title": "Rhythms beyond sinus",
+  "path": "Year 2",
+  "stepId": "y2_rhythms_w5_check1",
+  "questions": [
+   {
+    "q": "Which description fits supraventricular tachycardia (SVT)?",
+    "options": [
+     "Slow, regular, wide complexes",
+     "Fast, regular, narrow complexes with P waves hard to see",
+     "Irregular with no P waves",
+     "A flat line"
+    ],
+    "answer": 1,
+    "why": "SVT is a fast, regular, narrow-complex rhythm that often starts and stops suddenly."
+   },
+   {
+    "q": "What does a premature ventricular complex (PVC) look like?",
+    "options": [
+     "An early, wide and unusual-looking QRS with no P wave before it",
+     "An early beat with a narrow QRS",
+     "A missing beat",
+     "A sawtooth baseline"
+    ],
+    "answer": 0,
+    "why": "It starts in the ventricles, so the QRS is wide and looks different from the others."
+   },
+   {
+    "q": "What does a premature atrial complex (PAC) look like?",
+    "options": [
+     "A wide, late beat",
+     "A flat line",
+     "A sawtooth pattern",
+     "An early beat with a narrow QRS and a P wave that looks different"
+    ],
+    "answer": 3,
+    "why": "It starts in the atria, so the QRS is normal but the P wave has a different shape."
+   },
+   {
+    "q": "What defines first degree heart block?",
+    "options": [
+     "Dropped beats",
+     "No P waves",
+     "A long PR interval, with every P wave followed by a QRS",
+     "A rate above 150"
+    ],
+    "answer": 2,
+    "why": "The signal is delayed, but every beat still gets through."
+   },
+   {
+    "q": "In second degree block Mobitz type I, the PR interval:",
+    "options": [
+     "Stays the same",
+     "Gets longer with each beat until a QRS is dropped",
+     "Is always short",
+     "Cannot be measured"
+    ],
+    "answer": 1,
+    "why": "The lengthening and the dropped beat then repeat in a cycle."
+   },
+   {
+    "q": "In second degree block Mobitz type II, the PR interval:",
+    "options": [
+     "Stays the same, with some QRS complexes dropped without warning",
+     "Gets longer each beat",
+     "Is absent",
+     "Shortens each beat"
+    ],
+    "answer": 0,
+    "why": "The sudden dropped beats without warning are what make it more concerning."
+   },
+   {
+    "q": "What defines third degree (complete) heart block?",
+    "options": [
+     "A long PR interval",
+     "A fast, regular rhythm",
+     "An irregular rhythm with no P waves",
+     "P waves and QRS complexes with no relationship to each other"
+    ],
+    "answer": 3,
+    "why": "The atria and ventricles are beating independently."
+   },
+   {
+    "q": "Which description fits a junctional rhythm?",
+    "options": [
+     "Rate 150, wide complexes",
+     "Irregular, rate 110",
+     "Rate 40 to 60, narrow complexes, P waves absent or upside down",
+     "Rate 80, normal P waves"
+    ],
+    "answer": 2,
+    "why": "The beat starts near the AV node, so the P wave is missing or inverted."
+   },
+   {
+    "q": "What is the normal PR interval?",
+    "options": [
+     "Under 80 milliseconds",
+     "120 to 200 milliseconds",
+     "200 to 300 milliseconds",
+     "Over 400 milliseconds"
+    ],
+    "answer": 1,
+    "why": "120 to 200 milliseconds is three to five small squares."
+   },
+   {
+    "q": "What is the normal width of a QRS complex?",
+    "options": [
+     "Less than 120 milliseconds",
+     "120 to 200 milliseconds",
+     "More than 200 milliseconds",
+     "Exactly 400 milliseconds"
+    ],
+    "answer": 0,
+    "why": "A QRS under three small squares is narrow."
+   },
+   {
+    "q": "At standard paper speed, one small square on an ECG represents:",
+    "options": [
+     "1 second",
+     "0.2 seconds",
+     "0.5 seconds",
+     "0.04 seconds"
+    ],
+    "answer": 3,
+    "why": "One large square, made of five small ones, is 0.2 seconds."
+   },
+   {
+    "q": "For a regular rhythm, a quick way to estimate the rate is:",
+    "options": [
+     "Count the P waves in one second",
+     "Multiply the QRS width by ten",
+     "Divide 300 by the number of large squares between two R waves",
+     "Add the PR interval to the QRS width"
+    ],
+    "answer": 2,
+    "why": "Two large squares between R waves gives 150, three gives 100, four gives 75."
+   },
+   {
+    "q": "Which of these is generally the least concerning on its own?",
+    "options": [
+     "Third degree heart block",
+     "First degree heart block",
+     "Mobitz type II",
+     "Ventricular tachycardia"
+    ],
+    "answer": 1,
+    "why": "First degree block is a delay, and every beat still conducts."
+   },
+   {
+    "q": "A patient reports palpitations. Which detail is a red flag?",
+    "options": [
+     "They came with chest pain, breathlessness or a collapse",
+     "They happen after coffee",
+     "They last a second or two",
+     "They have had them for years with no change"
+    ],
+    "answer": 0,
+    "why": "Palpitations with other symptoms, or a family history of sudden death, need to be taken seriously."
+   },
+   {
+    "q": "A narrow QRS complex tells you the beat most likely started:",
+    "options": [
+     "In the ventricles",
+     "Outside the heart",
+     "In the lungs",
+     "Above the ventricles"
+    ],
+    "answer": 3,
+    "why": "A beat that travels down the normal pathway gives a narrow QRS."
+   }
+  ]
+ },
+ "y2_neuro": {
+  "title": "The nervous system",
+  "path": "Year 2",
+  "stepId": "y2_neuro_w5_check1",
+  "questions": [
+   {
+    "q": "What does FAST stand for?",
+    "options": [
+     "Fever, Airway, Speech, Temperature",
+     "Face, Arm, Speech, Time",
+     "Fall, Arm, Sight, Time",
+     "Face, Ankle, Sight, Time"
+    ],
+    "answer": 1,
+    "why": "FAST is the quick screen for stroke."
+   },
+   {
+    "q": "Which is the most important question in a suspected stroke?",
+    "options": [
+     "When were they last known to be well?",
+     "Do they smoke?",
+     "What did they eat today?",
+     "Who is their GP?"
+    ],
+    "answer": 0,
+    "why": "The time of onset decides which hospital treatments are possible."
+   },
+   {
+    "q": "Which quick test should always be done in a suspected stroke, because it can look the same?",
+    "options": [
+     "Temperature",
+     "Pain score",
+     "Peak flow",
+     "Blood sugar"
+    ],
+    "answer": 3,
+    "why": "A low blood sugar can cause weakness, confusion and slurred speech."
+   },
+   {
+    "q": "What is a transient ischaemic attack (TIA)?",
+    "options": [
+     "A type of seizure",
+     "A migraine",
+     "Stroke symptoms that resolve completely",
+     "A faint"
+    ],
+    "answer": 2,
+    "why": "A TIA is a warning sign and still needs urgent assessment, even if the patient now feels well."
+   },
+   {
+    "q": "What does “post-ictal” describe?",
+    "options": [
+     "The warning before a seizure",
+     "The drowsy, confused period after a seizure",
+     "A seizure in sleep",
+     "A seizure caused by fever"
+    ],
+    "answer": 1,
+    "why": "Recovery after a seizure is gradual, and the patient may be confused or sleepy."
+   },
+   {
+    "q": "A seizure lasting more than five minutes, or repeated seizures without recovery in between, is called:",
+    "options": [
+     "Status epilepticus",
+     "A focal seizure",
+     "A febrile convulsion",
+     "A faint"
+    ],
+    "answer": 0,
+    "why": "Status epilepticus is a time-critical emergency."
+   },
+   {
+    "q": "What is a focal seizure?",
+    "options": [
+     "A seizure that always causes collapse",
+     "A seizure caused by alcohol",
+     "A seizure lasting over an hour",
+     "A seizure starting in one area of the brain, where the patient may stay aware"
+    ],
+    "answer": 3,
+    "why": "Focal seizures can be subtle, such as twitching of one limb or a period of odd behaviour."
+   },
+   {
+    "q": "A patient opens their eyes when you speak, is confused, and obeys commands. What is their GCS?",
+    "options": [
+     "15",
+     "10",
+     "13",
+     "8"
+    ],
+    "answer": 2,
+    "why": "Eyes to voice is 3, confused speech is 4, obeying commands is 6."
+   },
+   {
+    "q": "Which part of the brain controls balance and coordination?",
+    "options": [
+     "The frontal lobe",
+     "The cerebellum",
+     "The brainstem",
+     "The occipital lobe"
+    ],
+    "answer": 1,
+    "why": "Problems here cause unsteadiness and clumsy movements."
+   },
+   {
+    "q": "A stroke in the left side of the brain usually causes weakness on:",
+    "options": [
+     "The right side of the body",
+     "The left side of the body",
+     "Both sides",
+     "Neither side"
+    ],
+    "answer": 0,
+    "why": "The pathways cross over, so each side of the brain controls the opposite side of the body."
+   },
+   {
+    "q": "What is dysphasia?",
+    "options": [
+     "Difficulty swallowing",
+     "Double vision",
+     "Loss of balance",
+     "Difficulty finding or understanding words"
+    ],
+    "answer": 3,
+    "why": "Dysphasia is a problem with language. Difficulty swallowing is dysphagia."
+   },
+   {
+    "q": "A dizzy patient also has new slurred speech and cannot walk steadily. This suggests the cause is:",
+    "options": [
+     "An inner ear problem",
+     "Dehydration",
+     "In the brain, such as a stroke",
+     "Low mood"
+    ],
+    "answer": 2,
+    "why": "Dizziness with other neurological signs points to the brain, not the ear."
+   },
+   {
+    "q": "After a faint, a patient usually:",
+    "options": [
+     "Stays confused for an hour",
+     "Recovers quickly once lying flat",
+     "Has bitten their tongue",
+     "Cannot remember the whole day"
+    ],
+    "answer": 1,
+    "why": "A quick recovery is typical of a faint. A slow one suggests something else."
+   },
+   {
+    "q": "A patient responds only to pain. What are they at risk of?",
+    "options": [
+     "Not being able to protect their own airway",
+     "A broken bone",
+     "A fast pulse",
+     "A high temperature"
+    ],
+    "answer": 0,
+    "why": "A reduced conscious level threatens the airway."
+   },
+   {
+    "q": "After a head injury, one pupil becomes large and stops reacting to light. This suggests:",
+    "options": [
+     "Tiredness",
+     "A normal variation",
+     "An eye infection",
+     "Rising pressure inside the skull"
+    ],
+    "answer": 3,
+    "why": "A newly dilated, unreactive pupil after a head injury is an emergency."
+   }
+  ]
+ },
+ "y2_bloods": {
+  "title": "Bloods and the patient’s medicines",
+  "path": "Year 2",
+  "stepId": "y2_bloods_w5_check1",
+  "questions": [
+   {
+    "q": "A low haemoglobin is called:",
+    "options": [
+     "Infection",
+     "Anaemia",
+     "Dehydration",
+     "Diabetes"
+    ],
+    "answer": 1,
+    "why": "Less haemoglobin means the blood can carry less oxygen."
+   },
+   {
+    "q": "A raised white cell count most often suggests:",
+    "options": [
+     "Infection or inflammation",
+     "Low blood sugar",
+     "A broken bone",
+     "Dehydration"
+    ],
+    "answer": 0,
+    "why": "White cells rise as the body responds to infection or inflammation."
+   },
+   {
+    "q": "Why does a high potassium level matter?",
+    "options": [
+     "It causes a rash",
+     "It lowers the temperature",
+     "It raises the blood sugar",
+     "It can cause dangerous heart rhythms"
+    ],
+    "answer": 3,
+    "why": "Potassium affects the heart’s electrical activity."
+   },
+   {
+    "q": "A raised creatinine with a low eGFR tells you about the:",
+    "options": [
+     "Liver",
+     "Lungs",
+     "Kidneys",
+     "Thyroid"
+    ],
+    "answer": 2,
+    "why": "Together they show the kidneys are filtering less well."
+   },
+   {
+    "q": "What is troponin a marker of?",
+    "options": [
+     "Infection",
+     "Damage to heart muscle",
+     "Kidney function",
+     "Blood clotting"
+    ],
+    "answer": 1,
+    "why": "Troponin is released when heart muscle is injured."
+   },
+   {
+    "q": "A raised lactate suggests:",
+    "options": [
+     "The tissues are not getting enough oxygen",
+     "A high blood sugar",
+     "An allergy",
+     "Good hydration"
+    ],
+    "answer": 0,
+    "why": "Lactate rises when the tissues are poorly supplied with blood, as in shock or sepsis."
+   },
+   {
+    "q": "What does a raised CRP indicate?",
+    "options": [
+     "Anaemia",
+     "Low potassium",
+     "Kidney failure",
+     "Inflammation somewhere in the body"
+    ],
+    "answer": 3,
+    "why": "CRP is a general marker of inflammation and infection."
+   },
+   {
+    "q": "What does HbA1c show?",
+    "options": [
+     "The blood sugar right now",
+     "The risk of bleeding",
+     "The average blood sugar over the last two to three months",
+     "The oxygen level"
+    ],
+    "answer": 2,
+    "why": "It shows how well diabetes has been controlled over time."
+   },
+   {
+    "q": "A raised INR means the blood:",
+    "options": [
+     "Clots more quickly",
+     "Takes longer to clot",
+     "Carries more oxygen",
+     "Has too much sugar"
+    ],
+    "answer": 1,
+    "why": "A high INR means a higher risk of bleeding."
+   },
+   {
+    "q": "A raised BNP points towards:",
+    "options": [
+     "Heart failure",
+     "A chest infection",
+     "A stroke",
+     "An allergy"
+    ],
+    "answer": 0,
+    "why": "BNP is released when the heart is under strain."
+   },
+   {
+    "q": "Why is a patient’s medicines list so useful?",
+    "options": [
+     "It tells you their address",
+     "It replaces the history",
+     "It shows their allergies only",
+     "It tells you which conditions they are being treated for"
+    ],
+    "answer": 3,
+    "why": "The list is often the quickest way to learn a patient’s medical history."
+   },
+   {
+    "q": "A patient who takes a medicine to thin the blood has fallen and hit their head. Why does this matter?",
+    "options": [
+     "They will feel less pain",
+     "It does not matter",
+     "They have a higher risk of bleeding inside the skull",
+     "They cannot have a head injury"
+    ],
+    "answer": 2,
+    "why": "A minor head injury is more serious in someone whose blood clots slowly."
+   },
+   {
+    "q": "A patient’s medicines include several inhalers. This suggests:",
+    "options": [
+     "A heart condition",
+     "A long-term breathing condition",
+     "Diabetes",
+     "Epilepsy"
+    ],
+    "answer": 1,
+    "why": "Inhalers point to a condition such as asthma or COPD."
+   },
+   {
+    "q": "A patient who takes medicine to lower their blood sugar is confused and sweaty. What should be checked first?",
+    "options": [
+     "Blood sugar",
+     "Temperature",
+     "Peak flow",
+     "Their shoe size"
+    ],
+    "answer": 0,
+    "why": "Confusion and sweating in someone on these medicines is a low blood sugar until proven otherwise."
+   },
+   {
+    "q": "In a suspected overdose, which set of questions matters most?",
+    "options": [
+     "Where they bought it and what it cost",
+     "Their date of birth and address",
+     "Whether they have eaten today",
+     "What was taken, how much, when, and whether anything else was taken with it"
+    ],
+    "answer": 3,
+    "why": "These details shape the whole assessment and what the hospital needs to know."
+   }
+  ]
+ },
+ "y2_sepsis": {
+  "title": "Sepsis and the unwell patient",
+  "path": "Year 2",
+  "stepId": "y2_sepsis_w4_check1",
+  "questions": [
+   {
+    "q": "What is sepsis?",
+    "options": [
+     "Any infection",
+     "A life-threatening reaction to infection that damages the body’s own organs",
+     "A high temperature",
+     "A type of rash"
+    ],
+    "answer": 1,
+    "why": "Sepsis is the body’s response to infection going wrong, not the infection itself."
+   },
+   {
+    "q": "Which of these is a sepsis red flag in an adult?",
+    "options": [
+     "New confusion",
+     "A runny nose",
+     "A mild cough",
+     "Feeling tired"
+    ],
+    "answer": 0,
+    "why": "New confusion in someone with an infection is a red flag."
+   },
+   {
+    "q": "What is NEWS2?",
+    "options": [
+     "A pain score",
+     "A capacity test",
+     "A stroke screen",
+     "A score built from vital signs to show how unwell a patient is"
+    ],
+    "answer": 3,
+    "why": "It turns a set of observations into a score that tracks deterioration."
+   },
+   {
+    "q": "Which of these is not part of the NEWS2 score?",
+    "options": [
+     "Breathing rate",
+     "Level of consciousness",
+     "Blood sugar",
+     "Heart rate"
+    ],
+    "answer": 2,
+    "why": "NEWS2 uses breathing rate, oxygen saturations, air or oxygen, blood pressure, heart rate, consciousness and temperature."
+   },
+   {
+    "q": "How may an older adult with a serious infection present?",
+    "options": [
+     "Always with a high fever",
+     "With new confusion, a fall or being “off their legs”, sometimes with no fever",
+     "Always with a rash",
+     "Always with a cough"
+    ],
+    "answer": 1,
+    "why": "Older adults often show infection through a change in behaviour or mobility."
+   },
+   {
+    "q": "In sepsis, the temperature:",
+    "options": [
+     "May be high or low",
+     "Is always high",
+     "Is always normal",
+     "Cannot be measured"
+    ],
+    "answer": 0,
+    "why": "A low temperature can be as worrying as a high one."
+   },
+   {
+    "q": "What is a non-blanching rash?",
+    "options": [
+     "A rash that itches",
+     "A rash that fades in the sun",
+     "A rash only on the hands",
+     "A rash that does not fade when pressed"
+    ],
+    "answer": 3,
+    "why": "A rash that stays visible under pressure is a red flag."
+   },
+   {
+    "q": "What is safety netting?",
+    "options": [
+     "A way of restraining a patient",
+     "A hospital admission",
+     "Telling the patient what to look out for and what to do if things get worse",
+     "A type of handover"
+    ],
+    "answer": 2,
+    "why": "It gives a patient who is staying at home a clear plan."
+   },
+   {
+    "q": "Good safety-netting advice is:",
+    "options": [
+     "“Call us if you’re worried”",
+     "Specific about symptoms, timescale and who to contact",
+     "Written in medical terms",
+     "Given only to relatives"
+    ],
+    "answer": 1,
+    "why": "Vague advice is hard to act on. Specific advice is not."
+   },
+   {
+    "q": "A patient has passed very little urine all day. What might this show?",
+    "options": [
+     "The kidneys are not getting enough blood flow",
+     "They are well hydrated",
+     "A bladder infection only",
+     "Nothing of note"
+    ],
+    "answer": 0,
+    "why": "Low urine output is a sign the body is struggling to supply its organs."
+   },
+   {
+    "q": "Mottled skin and a slow capillary refill suggest:",
+    "options": [
+     "A skin allergy",
+     "Sunburn",
+     "Good circulation",
+     "Poor blood flow to the tissues"
+    ],
+    "answer": 3,
+    "why": "Both are signs that blood is being diverted away from the skin."
+   },
+   {
+    "q": "A patient having chemotherapy has a fever. Why is this an emergency?",
+    "options": [
+     "Chemotherapy causes fevers that do not matter",
+     "They cannot catch infections",
+     "Their ability to fight infection may be very low",
+     "Fever is normal for them"
+    ],
+    "answer": 2,
+    "why": "With a weakened immune system, an infection can become life-threatening quickly."
+   },
+   {
+    "q": "Which are common sources of infection in adults?",
+    "options": [
+     "Hair and nails",
+     "Chest, urine, abdomen and skin",
+     "Bones only",
+     "The eyes only"
+    ],
+    "answer": 1,
+    "why": "Thinking through the common sources helps you ask the right questions."
+   },
+   {
+    "q": "For a “generally unwell” older adult, what is the most useful thing to ask family or carers?",
+    "options": [
+     "What has changed from their normal?",
+     "What is their favourite food?",
+     "How old is the house?",
+     "Who is their dentist?"
+    ],
+    "answer": 0,
+    "why": "The change from baseline is often the only clue to how unwell someone is."
+   },
+   {
+    "q": "A patient looks unwell but one set of observations is normal. What does this mean?",
+    "options": [
+     "They are fine",
+     "The equipment is faulty",
+     "You should stop assessing",
+     "It does not rule out serious illness, so repeat them and watch the trend"
+    ],
+    "answer": 3,
+    "why": "Observations are repeated because one normal set can be falsely reassuring."
+   }
+  ]
+ },
+ "y2_handover": {
+  "title": "End of year check",
+  "path": "Year 2",
+  "stepId": "y2_handover_w4_check1",
+  "questions": [
+   {
+    "q": "In ATMIST, what does the first “T” stand for?",
+    "options": [
+     "Treatment",
+     "Time of the incident or onset",
+     "Temperature",
+     "Triage"
+    ],
+    "answer": 1,
+    "why": "The first T is the time. The last T is treatment given."
+   },
+   {
+    "q": "In ATMIST, what does the “I” stand for?",
+    "options": [
+     "Injuries or illness found",
+     "Incident number",
+     "Intervention",
+     "Identity"
+    ],
+    "answer": 0,
+    "why": "I tells the receiving team what you found."
+   },
+   {
+    "q": "In SBAR, what does the “A” stand for?",
+    "options": [
+     "Age",
+     "Airway",
+     "Allergies",
+     "Assessment"
+    ],
+    "answer": 3,
+    "why": "A is your assessment of what is going on."
+   },
+   {
+    "q": "What is a pre-alert for?",
+    "options": [
+     "To book a bed",
+     "To check the patient’s details",
+     "To let the hospital prepare the right team before you arrive",
+     "To record the call time"
+    ],
+    "answer": 2,
+    "why": "A good pre-alert means the team is ready when the doors open."
+   },
+   {
+    "q": "What is closed-loop communication?",
+    "options": [
+     "Speaking only to the team leader",
+     "The person receiving a message repeats it back to confirm it",
+     "Writing everything down",
+     "Using a radio"
+    ],
+    "answer": 1,
+    "why": "Repeating a message back catches errors before they cause harm."
+   },
+   {
+    "q": "You notice something unsafe that the rest of your crew has not seen. What should you do?",
+    "options": [
+     "Say so clearly, straight away",
+     "Wait to see if someone else notices",
+     "Mention it after the job",
+     "Say nothing as you are the student"
+    ],
+    "answer": 0,
+    "why": "Speaking up is part of the job for everyone on scene, whatever their grade."
+   },
+   {
+    "q": "At a major incident, what is primary triage for?",
+    "options": [
+     "Treating each casualty fully",
+     "Recording names",
+     "Moving everyone to hospital",
+     "Quickly sorting casualties into priority groups"
+    ],
+    "answer": 3,
+    "why": "Triage sorts casualties so the most people can be helped."
+   },
+   {
+    "q": "What is METHANE used for?",
+    "options": [
+     "Assessing pain",
+     "Recording observations",
+     "Passing a structured report from a major incident",
+     "Checking capacity"
+    ],
+    "answer": 2,
+    "why": "METHANE is the standard format for a major incident report. The M is for major incident declared."
+   },
+   {
+    "q": "Capacity is assessed:",
+    "options": [
+     "Once, for all decisions",
+     "For a particular decision at a particular time",
+     "By the next of kin",
+     "Only in hospital"
+    ],
+    "answer": 1,
+    "why": "It is specific to the decision being made and when."
+   },
+   {
+    "q": "A symptom is:",
+    "options": [
+     "Something the patient experiences and tells you about",
+     "Something you measure",
+     "A blood result",
+     "A diagnosis"
+    ],
+    "answer": 0,
+    "why": "A sign is observed. A symptom is reported."
+   },
+   {
+    "q": "What is the highest score for the verbal part of the Glasgow Coma Scale?",
+    "options": [
+     "3",
+     "4",
+     "6",
+     "5"
+    ],
+    "answer": 3,
+    "why": "Eyes are out of 4, verbal out of 5 and motor out of 6."
+   },
+   {
+    "q": "What does asking about a patient’s ideas, concerns and expectations help you find out?",
+    "options": [
+     "Their diagnosis",
+     "Their medicines",
+     "What they think is wrong, what worries them and what they hope will happen",
+     "Their blood pressure"
+    ],
+    "answer": 2,
+    "why": "Knowing these often explains a patient’s decisions."
+   },
+   {
+    "q": "New weakness in both legs with back pain is:",
+    "options": [
+     "Normal after exercise",
+     "A red flag",
+     "A sign of dehydration",
+     "Not relevant"
+    ],
+    "answer": 1,
+    "why": "It may mean pressure on the spinal cord or its nerves."
+   },
+   {
+    "q": "What is premature closure?",
+    "options": [
+     "Stopping thinking once you have reached a diagnosis",
+     "Ending a call early",
+     "Closing a wound too soon",
+     "Finishing a record before handover"
+    ],
+    "answer": 0,
+    "why": "It is one of the most common thinking errors in healthcare."
+   },
+   {
+    "q": "What is pleuritic chest pain?",
+    "options": [
+     "A dull ache in the arm",
+     "Pain when swallowing",
+     "Pain brought on by walking",
+     "Sharp pain that is worse on breathing in"
+    ],
+    "answer": 3,
+    "why": "It suggests the lining of the lung is involved."
+   },
+   {
+    "q": "A tall, slim young adult has sudden one-sided chest pain and breathlessness. Which cause should be considered?",
+    "options": [
+     "Heart failure",
+     "Asthma",
+     "A collapsed lung",
+     "Indigestion"
+    ],
+    "answer": 2,
+    "why": "A spontaneous pneumothorax is typical in this group."
+   },
+   {
+    "q": "Which description fits ventricular tachycardia?",
+    "options": [
+     "Slow, narrow and regular",
+     "Fast, wide and regular",
+     "Irregular with no P waves",
+     "A sawtooth baseline"
+    ],
+    "answer": 1,
+    "why": "A fast, regular, wide-complex rhythm is ventricular tachycardia until proven otherwise."
+   },
+   {
+    "q": "Why does atrial fibrillation raise the risk of stroke?",
+    "options": [
+     "Clots can form in the heart and travel to the brain",
+     "It raises the blood sugar",
+     "It lowers the temperature",
+     "It damages the lungs"
+    ],
+    "answer": 0,
+    "why": "Blood pools in atria that are not contracting properly, and clots can form."
+   },
+   {
+    "q": "How might a patient in complete heart block present?",
+    "options": [
+     "With a rash",
+     "With a fever",
+     "With a cough",
+     "With dizziness or collapse and a slow pulse"
+    ],
+    "answer": 3,
+    "why": "A very slow heart rate may not supply the brain with enough blood."
+   },
+   {
+    "q": "A wide QRS complex suggests the beat:",
+    "options": [
+     "Is normal",
+     "Started in the atria",
+     "Started in the ventricles or is travelling abnormally through them",
+     "Is too slow to measure"
+    ],
+    "answer": 2,
+    "why": "Wide complexes mean the ventricles are being activated by an abnormal route."
+   },
+   {
+    "q": "A blood sugar below which level is treated as low in someone with diabetes?",
+    "options": [
+     "10.0 mmol/L",
+     "4.0 mmol/L",
+     "7.0 mmol/L",
+     "15.0 mmol/L"
+    ],
+    "answer": 1,
+    "why": "Below 4.0 mmol/L is hypoglycaemia."
+   },
+   {
+    "q": "Which word describes difficulty swallowing?",
+    "options": [
+     "Dysphagia",
+     "Dysphasia",
+     "Dyspnoea",
+     "Dysuria"
+    ],
+    "answer": 0,
+    "why": "Dysphagia is swallowing. Dysphasia is language."
+   },
+   {
+    "q": "A stroke in the right side of the brain usually causes weakness on:",
+    "options": [
+     "The right side",
+     "Both sides",
+     "Neither side",
+     "The left side"
+    ],
+    "answer": 3,
+    "why": "Each side of the brain controls the opposite side of the body."
+   },
+   {
+    "q": "What is the normal range for potassium?",
+    "options": [
+     "1.0 to 2.0 mmol/L",
+     "7.0 to 9.0 mmol/L",
+     "3.5 to 5.3 mmol/L",
+     "10 to 20 mmol/L"
+    ],
+    "answer": 2,
+    "why": "Values well outside this range can affect the heart."
+   },
+   {
+    "q": "A low sodium level can cause:",
+    "options": [
+     "A rash",
+     "Confusion",
+     "A cough",
+     "Chest pain"
+    ],
+    "answer": 1,
+    "why": "Sodium affects the brain, and a low level can cause confusion or seizures."
+   },
+   {
+    "q": "What does a low eGFR tell you?",
+    "options": [
+     "The kidneys are filtering less well",
+     "The liver is inflamed",
+     "The blood is clotting slowly",
+     "The blood sugar is high"
+    ],
+    "answer": 0,
+    "why": "eGFR is an estimate of kidney function."
+   },
+   {
+    "q": "Which breathing rate is a sepsis red flag in an adult?",
+    "options": [
+     "12 a minute",
+     "16 a minute",
+     "20 a minute",
+     "25 a minute or more"
+    ],
+    "answer": 3,
+    "why": "A breathing rate of 25 or more is a red flag."
+   },
+   {
+    "q": "A total NEWS2 score of 7 or more means:",
+    "options": [
+     "The patient is well",
+     "The score is invalid",
+     "The patient needs an emergency response",
+     "The patient can be left at home"
+    ],
+    "answer": 2,
+    "why": "A score of 7 or more signals a high risk of deterioration."
+   },
+   {
+    "q": "Which is the most useful single question to ask a carer about an unwell older adult?",
+    "options": [
+     "How long have you worked here?",
+     "Is this normal for them?",
+     "What time is lunch?",
+     "Do they like the television?"
+    ],
+    "answer": 1,
+    "why": "Carers know the patient’s baseline, and a change from it is the key finding."
+   },
+   {
+    "q": "What should safety-netting advice always include?",
+    "options": [
+     "When and how to get help if things get worse",
+     "The crew’s names",
+     "A full diagnosis",
+     "The hospital’s address"
+    ],
+    "answer": 0,
+    "why": "A patient left at home needs to know exactly when to call back."
+   }
+  ]
  }
 };
 

@@ -140,7 +140,7 @@
 </div>
 
 <!-- Study Plan content (data only) -->
-<script src="js/study-plan-data.js?v=3"></script>
+<script src="js/study-plan-data.js?v=4"></script>
 
 <script>
 /* ==================== STUDY PLAN ====================
@@ -181,7 +181,7 @@
     function isSoon(step) { return !step.quiz && !!(TOOLS[step.tool] && TOOLS[step.tool].comingSoon); }
     function stepHref(step) {
         if (step.quiz) return CHECKPOINT_PAGE + '?b=' + encodeURIComponent(step.quiz);
-        return (TOOLS[step.tool] || {}).href || '';
+        return step.href || (TOOLS[step.tool] || {}).href || '';
     }
     function openLabel(step) { return step.quiz ? 'Take the quiz' : 'Open ' + step.tool; }
 
@@ -295,7 +295,7 @@
         h += '<button type="button" class="sp-how" data-act="help" data-id="' + esc(s.id) + '" aria-expanded="' + open + '">How</button>';
         if (open) {
             h += '<div class="sp-howp">' +
-                 '<div><b>Where to find it</b>' + esc(tool.where || '') + '</div>' +
+                 '<div><b>Where to find it</b>' + esc(s.where || tool.where || '') + '</div>' +
                  '<div><b>What to do</b>' + esc(tool.how || '') + '</div>' +
                  '<div><b>Tick it when</b>' + esc(tool.done || '') + '</div>' +
                  (href && !soon ? '<a class="sp-pill teal" href="' + esc(href) + '">' + esc(openLabel(s)) + '</a>' : '') +
@@ -341,7 +341,7 @@
         var pct = total ? Math.round(done / total * 100) : 0;
         var h = '';
 
-        h += '<div class="sp-banner test"><strong>Test version.</strong> Year 1 only for now. Every block ends with a checkpoint quiz.</div>';
+        h += '<div class="sp-banner test"><strong>Test version.</strong> Year 1 and Year 2 are ready, and every block ends with a checkpoint quiz. The Year 2 quiz questions are still being checked.</div>';
         if (UI.saveError) h += '<div class="sp-banner err" role="alert">' + esc(UI.saveError) + '</div>';
 
         h += '<div class="sp-summary">' +
