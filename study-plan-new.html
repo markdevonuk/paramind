@@ -68,6 +68,18 @@
 
         /* Welcome page */
         .sp-lead { font-size: 1.0625rem; margin: 0; }
+        .sp-welcome, .sp-w-head, .sp-w-body { display: flex; flex-direction: column; gap: 1rem; }
+        /* Larger screens: video on the left with the buttons under it, the words on the right */
+        @media (min-width: 900px) {
+            .sp-container.sp-wide { max-width: 1000px; }
+            .sp-welcome.has-video { display: grid; grid-template-columns: 20rem minmax(0, 1fr); grid-template-rows: auto auto 1fr;
+                column-gap: 2rem; row-gap: 1rem; align-items: start;
+                grid-template-areas: "video head" "video body" "actions body"; }
+            .sp-welcome.has-video .sp-w-head { grid-area: head; }
+            .sp-welcome.has-video .sp-w-body { grid-area: body; }
+            .sp-welcome.has-video .sp-video-wrap { grid-area: video; max-width: none; margin: 0; }
+            .sp-welcome.has-video .sp-w-actions { grid-area: actions; margin-top: 0; }
+        }
         /* Fixed-shape box made with padding, which every browser handles the same way */
         .sp-video-wrap { width: 100%; flex: 0 0 auto; }
         .sp-video-wrap.tall { max-width: 22rem; margin: 0 auto; }
@@ -349,17 +361,19 @@
     function viewWelcome(p) {
         var w = p.welcome || {}, total = 0, mins = 0, h = '';
         p.blocks.forEach(function (b) { total += blockSteps(b, false).length; mins += blockMins(b); });
-        h += '<div><div class="sp-eyebrow">Study Plan</div>' +
+        var yt = youtubeInfo(w.youtube);
+        h += '<div class="sp-welcome' + (yt ? ' has-video' : '') + '">';
+        h += '<div class="sp-w-head"><div><div class="sp-eyebrow">Study Plan</div>' +
              '<h1 style="font-size:1.5rem;font-weight:800;">Welcome to your ' + esc(p.name) + ' plan</h1></div>';
         if (w.lead) h += '<p class="sp-lead">' + esc(w.lead) + '</p>';
-        var yt = youtubeInfo(w.youtube);
+        h += '</div>';
         if (yt) {
             h += '<div class="sp-video-wrap' + (yt.tall ? ' tall' : '') + '"><div class="sp-video"><iframe src="https://www.youtube.com/embed/' + yt.id +
                  '?rel=0&modestbranding=1&playsinline=1" title="Welcome to your ' + esc(p.name) + ' plan" ' +
                  'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
                  'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>';
         }
-        h += '<div class="sp-intro"><strong>How it works</strong><ol>' +
+        h += '<div class="sp-w-body"><div class="sp-intro"><strong>How it works</strong><ol>' +
              '<li>Your plan has ' + p.blocks.length + ' blocks and ' + total + ' steps, about ' + Math.round(mins / 60) + ' hours in all.</li>' +
              '<li>Each block is split into weeks, and each week has a handful of steps.</li>' +
              '<li>Every step sends you to one Paramind tool. Tap <b>How</b> to see where it is, what to do and when to tick it.</li>' +
@@ -371,9 +385,11 @@
             h += '</ul></div>';
         }
         if (p.note) h += '<div class="sp-banner note">' + esc(p.note) + '</div>';
-        h += '<div class="sp-mailrow"><button type="button" class="sp-pill teal" data-act="begin">' +
+        h += '</div>';
+        h += '<div class="sp-mailrow sp-w-actions"><button type="button" class="sp-pill teal" data-act="begin">' +
              (P.welcomed[p.id] ? 'Back to my plan' : 'Start my plan') + '</button>' +
              '<button type="button" class="sp-link" data-act="choose">Choose a different path</button></div>';
+        h += '</div>';
         return h;
     }
 
@@ -501,14 +517,16 @@
 
     function render() {
         if (UI.view === 'loading') return;
-        var p = pathById(P.path);
+        var p = pathById(P.path), wide = false;
         if (UI.view === 'choose' || !isReady(p)) {
             app.innerHTML = (UI.saveError ? '<div class="sp-banner err" role="alert">' + esc(UI.saveError) + '</div>' : '') + viewChoose();
         } else if (UI.view === 'welcome') {
             app.innerHTML = viewWelcome(p);
+            wide = !!app.querySelector('.sp-welcome.has-video');
         } else {
             app.innerHTML = viewPlan(p);
         }
+        app.classList.toggle('sp-wide', wide);
     }
 
     // ==================== EVENTS ====================
