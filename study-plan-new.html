@@ -69,8 +69,9 @@
         /* Welcome page */
         .sp-lead { font-size: 1.0625rem; margin: 0; }
         .sp-video { background: #12303A; border-radius: var(--radius-xl); overflow: hidden; }
-        .sp-video[hidden] { display: none; }
-        .sp-video video { display: block; width: 100%; max-height: 70vh; }
+        .sp-video { aspect-ratio: 16 / 9; }
+        .sp-video.tall { aspect-ratio: 9 / 16; max-width: 22rem; margin: 0 auto; width: 100%; }
+        .sp-video iframe { display: block; width: 100%; height: 100%; border: 0; }
         .sp-tips { margin: 0.5rem 0 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.375rem; }
         .sp-sumlinks { display: flex; flex-wrap: wrap; column-gap: 1rem; }
 
@@ -158,7 +159,7 @@
 </div>
 
 <!-- Study Plan content (data only) -->
-<script src="js/study-plan-data.js?v=9"></script>
+<script src="js/study-plan-data.js?v=10"></script>
 
 <script>
 /* ==================== STUDY PLAN ====================
@@ -332,17 +333,29 @@
         return h;
     }
 
+    // Takes any normal YouTube link (watch, youtu.be, shorts, embed) or a bare video id.
+    // Returns null when there is no usable link, so the page simply shows no video.
+    function youtubeInfo(url) {
+        if (!url) return null;
+        var m = String(url).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/) ||
+                String(url).match(/^([A-Za-z0-9_-]{11})$/);
+        return m ? { id: m[1], tall: /\/shorts\//.test(url) } : null;
+    }
+
     // The welcome page shown between choosing a path and the plan itself.
-    // The video is optional: if its file is not there yet, the box hides itself.
+    // The video is optional: with no YouTube link set for the path, no video box is shown.
     function viewWelcome(p) {
         var w = p.welcome || {}, total = 0, mins = 0, h = '';
         p.blocks.forEach(function (b) { total += blockSteps(b, false).length; mins += blockMins(b); });
         h += '<div><div class="sp-eyebrow">Study Plan</div>' +
              '<h1 style="font-size:1.5rem;font-weight:800;">Welcome to your ' + esc(p.name) + ' plan</h1></div>';
         if (w.lead) h += '<p class="sp-lead">' + esc(w.lead) + '</p>';
-        if (w.video) {
-            h += '<div class="sp-video" id="spVideoBox"><video controls playsinline preload="metadata"' +
-                 (w.poster ? ' poster="' + esc(w.poster) + '"' : '') + ' src="' + esc(w.video) + '"></video></div>';
+        var yt = youtubeInfo(w.youtube);
+        if (yt) {
+            h += '<div class="sp-video' + (yt.tall ? ' tall' : '') + '"><iframe src="https://www.youtube.com/embed/' + yt.id +
+                 '?rel=0&modestbranding=1&playsinline=1" title="Welcome to your ' + esc(p.name) + ' plan" loading="lazy" ' +
+                 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+                 'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
         }
         h += '<div class="sp-intro"><strong>How it works</strong><ol>' +
              '<li>Your plan has ' + p.blocks.length + ' blocks and ' + total + ' steps, about ' + Math.round(mins / 60) + ' hours in all.</li>' +
@@ -542,13 +555,6 @@
             return;
         }
     });
-
-    app.addEventListener('error', function (e) {
-        if (e.target && e.target.tagName === 'VIDEO') {
-            var box = document.getElementById('spVideoBox');
-            if (box) box.hidden = true;
-        }
-    }, true);
 
     app.addEventListener('change', function (e) {
         if (e.target.id === 'spEmailOpt') { UI.emailChoice = !!e.target.checked; return; }

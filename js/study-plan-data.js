@@ -174,8 +174,7 @@ window.STUDY_PLAN = {
      "Aim for three or four steps a week. Twenty minutes after a lecture or a shift is enough.",
      "Use your placements. Debriefing one call a week turns what you saw into something you keep."
     ],
-    "video": "videos/study-plan-y1.mp4",
-    "poster": "videos/study-plan-y1.jpg"
+    "youtube": ""
    },
    "blocks": [
     {
@@ -1173,8 +1172,7 @@ window.STUDY_PLAN = {
      "Keep the ECG steps little and often. Ten minutes twice a week beats an hour once a month.",
      "When a step asks you to say something out loud, say it out loud. It feels odd and it works."
     ],
-    "video": "videos/study-plan-y2.mp4",
-    "poster": "videos/study-plan-y2.jpg"
+    "youtube": ""
    },
    "blocks": [
     {
@@ -2259,8 +2257,7 @@ window.STUDY_PLAN = {
      "Give the human factors and inquest steps proper time. They are the ones that change how you practise.",
      "Do not leave the interview steps until the week before. Start them early and come back to them."
     ],
-    "video": "videos/study-plan-y3.mp4",
-    "poster": "videos/study-plan-y3.jpg"
+    "youtube": ""
    },
    "blocks": [
     {
@@ -3225,8 +3222,7 @@ window.STUDY_PLAN = {
      "Keep sessions short. One or two steps after a shift adds up faster than you would think.",
      "Your training provider’s programme comes first. Use this plan to back it up, and move blocks around to match."
     ],
-    "video": "videos/study-plan-app.mp4",
-    "poster": "videos/study-plan-app.jpg"
+    "youtube": ""
    },
    "blocks": [
     {
@@ -4544,8 +4540,7 @@ window.STUDY_PLAN = {
      "Every checkpoint quiz you pass is saved to your CPD Portfolio, so it doubles as evidence for your preceptorship.",
      "Start with the block that matches what is worrying you most. Nothing is locked."
     ],
-    "video": "videos/study-plan-nqp.mp4",
-    "poster": "videos/study-plan-nqp.jpg"
+    "youtube": ""
    },
    "blocks": [
     {
@@ -5245,8 +5240,7 @@ window.STUDY_PLAN = {
      "Pick the block where you feel least sharp and start there. You do not need to work through them in order.",
      "Export your CPD report when you finish a block. It is ready-made evidence for your renewal."
     ],
-    "video": "videos/study-plan-reg.mp4",
-    "poster": "videos/study-plan-reg.jpg"
+    "youtube": ""
    },
    "blocks": [
     {
