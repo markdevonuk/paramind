@@ -174,7 +174,7 @@ window.STUDY_PLAN = {
      "Aim for three or four steps a week. Twenty minutes after a lecture or a shift is enough.",
      "Use your placements. Debriefing one call a week turns what you saw into something you keep."
     ],
-    "youtube": ""
+    "youtube": "https://youtube.com/shorts/wcKUonY6Ekc"
    },
    "blocks": [
     {
@@ -1172,7 +1172,7 @@ window.STUDY_PLAN = {
      "Keep the ECG steps little and often. Ten minutes twice a week beats an hour once a month.",
      "When a step asks you to say something out loud, say it out loud. It feels odd and it works."
     ],
-    "youtube": ""
+    "youtube": "https://youtube.com/shorts/TTf6DfhZ7bQ"
    },
    "blocks": [
     {
