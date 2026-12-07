@@ -68,10 +68,12 @@
 
         /* Welcome page */
         .sp-lead { font-size: 1.0625rem; margin: 0; }
-        .sp-video { background: #12303A; border-radius: var(--radius-xl); overflow: hidden; }
-        .sp-video { aspect-ratio: 16 / 9; }
-        .sp-video.tall { aspect-ratio: 9 / 16; max-width: 22rem; margin: 0 auto; width: 100%; }
-        .sp-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+        /* Fixed-shape box made with padding, which every browser handles the same way */
+        .sp-video-wrap { width: 100%; flex: 0 0 auto; }
+        .sp-video-wrap.tall { max-width: 22rem; margin: 0 auto; }
+        .sp-video { position: relative; width: 100%; height: 0; padding-top: 56.25%; background: #12303A; border-radius: var(--radius-xl); overflow: hidden; }
+        .sp-video-wrap.tall .sp-video { padding-top: 177.78%; }
+        .sp-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
         .sp-tips { margin: 0.5rem 0 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.375rem; }
         .sp-sumlinks { display: flex; flex-wrap: wrap; column-gap: 1rem; }
 
@@ -352,10 +354,10 @@
         if (w.lead) h += '<p class="sp-lead">' + esc(w.lead) + '</p>';
         var yt = youtubeInfo(w.youtube);
         if (yt) {
-            h += '<div class="sp-video' + (yt.tall ? ' tall' : '') + '"><iframe src="https://www.youtube.com/embed/' + yt.id +
-                 '?rel=0&modestbranding=1&playsinline=1" title="Welcome to your ' + esc(p.name) + ' plan" loading="lazy" ' +
+            h += '<div class="sp-video-wrap' + (yt.tall ? ' tall' : '') + '"><div class="sp-video"><iframe src="https://www.youtube.com/embed/' + yt.id +
+                 '?rel=0&modestbranding=1&playsinline=1" title="Welcome to your ' + esc(p.name) + ' plan" ' +
                  'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
-                 'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+                 'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>';
         }
         h += '<div class="sp-intro"><strong>How it works</strong><ol>' +
              '<li>Your plan has ' + p.blocks.length + ' blocks and ' + total + ' steps, about ' + Math.round(mins / 60) + ' hours in all.</li>' +
