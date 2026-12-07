@@ -4464,6 +4464,1719 @@ window.STUDY_CHECKPOINTS = {
     "why": "A finding that does not fit is a reason to think again."
    }
   ]
+ },
+ "app_start": {
+  "title": "From crew member to student clinician",
+  "path": "Apprenticeship",
+  "stepId": "app_start_w4_check1",
+  "questions": [
+   {
+    "q": "The word part “-pnoea” relates to:",
+    "options": [
+     "The heart",
+     "Breathing",
+     "The blood",
+     "Pain"
+    ],
+    "answer": 1,
+    "why": "As in dyspnoea, difficult breathing, and apnoea, no breathing."
+   },
+   {
+    "q": "The word part “cardi-” relates to:",
+    "options": [
+     "The heart",
+     "The lungs",
+     "The kidneys",
+     "The brain"
+    ],
+    "answer": 0,
+    "why": "As in cardiac and tachycardia."
+   },
+   {
+    "q": "The ending “-aemia” refers to:",
+    "options": [
+     "The skin",
+     "The bones",
+     "The nerves",
+     "The blood"
+    ],
+    "answer": 3,
+    "why": "As in anaemia and hypoglycaemia."
+   },
+   {
+    "q": "The prefix “peri-” means:",
+    "options": [
+     "Inside",
+     "Below",
+     "Around",
+     "Without"
+    ],
+    "answer": 2,
+    "why": "As in pericardium, the sac around the heart."
+   },
+   {
+    "q": "“Unilateral” means:",
+    "options": [
+     "On both sides",
+     "On one side",
+     "In the midline",
+     "At the back"
+    ],
+    "answer": 1,
+    "why": "Unilateral is one side. Bilateral is both."
+   },
+   {
+    "q": "“Superior” describes a position that is:",
+    "options": [
+     "Above",
+     "Below",
+     "Behind",
+     "To the side"
+    ],
+    "answer": 0,
+    "why": "Superior is above. Inferior is below."
+   },
+   {
+    "q": "A patient lying on their back is:",
+    "options": [
+     "Prone",
+     "Lateral",
+     "Upright",
+     "Supine"
+    ],
+    "answer": 3,
+    "why": "Supine is face up. Prone is face down."
+   },
+   {
+    "q": "An “acute” problem is one that:",
+    "options": [
+     "Has lasted for years",
+     "Is mild",
+     "Came on recently or suddenly",
+     "Is inherited"
+    ],
+    "answer": 2,
+    "why": "Acute describes onset and duration, not severity."
+   },
+   {
+    "q": "A “chronic” condition is one that:",
+    "options": [
+     "Is life-threatening",
+     "Is long-standing",
+     "Began today",
+     "Is infectious"
+    ],
+    "answer": 1,
+    "why": "Chronic means long-lasting."
+   },
+   {
+    "q": "What changes most when you move from crewmate to lead clinician?",
+    "options": [
+     "You become responsible for the assessment and the decisions",
+     "You stop carrying equipment",
+     "You stop talking to the patient",
+     "You no longer need to record anything"
+    ],
+    "answer": 0,
+    "why": "The lead clinician owns the clinical reasoning for the patient."
+   },
+   {
+    "q": "What is a dynamic risk assessment?",
+    "options": [
+     "A form completed after the job",
+     "A vehicle check",
+     "A patient’s pain score",
+     "Continually reassessing hazards as the scene changes"
+    ],
+    "answer": 3,
+    "why": "Scenes change, so safety is checked throughout, not once."
+   },
+   {
+    "q": "What does working within your scope of practice mean?",
+    "options": [
+     "Doing whatever a patient asks",
+     "Doing everything a paramedic does",
+     "Only doing what you are trained and authorised to do, and asking when unsure",
+     "Avoiding hands-on care"
+    ],
+    "answer": 2,
+    "why": "Knowing your limits is part of being safe."
+   },
+   {
+    "q": "What is reflective practice?",
+    "options": [
+     "Repeating a skill until it is fast",
+     "Thinking through an experience to learn what to keep and what to change",
+     "Reading a guideline",
+     "Writing a patient record"
+    ],
+    "answer": 1,
+    "why": "Reflection turns experience into learning."
+   },
+   {
+    "q": "Which of these can you take in during the first few seconds with a patient?",
+    "options": [
+     "How they look, how they are breathing and how alert they are",
+     "Their blood sugar",
+     "Their past medical history",
+     "Their temperature"
+    ],
+    "answer": 0,
+    "why": "A first impression needs no equipment."
+   },
+   {
+    "q": "You are unsure about a procedure you have watched many times but never been taught. What should you do?",
+    "options": [
+     "Do it as you have seen it done",
+     "Avoid the patient",
+     "Ask a relative",
+     "Say you have not been taught it and ask"
+    ],
+    "answer": 3,
+    "why": "Having watched something is not the same as being trained to do it."
+   }
+  ]
+ },
+ "app_assess": {
+  "title": "Assessment foundations",
+  "path": "Apprenticeship",
+  "stepId": "app_assess_w5_check1",
+  "questions": [
+   {
+    "q": "On the AVPU scale, what does “A” mean?",
+    "options": [
+     "Agitated",
+     "Alert",
+     "Asleep",
+     "Anxious"
+    ],
+    "answer": 1,
+    "why": "AVPU: Alert, Voice, Pain, Unresponsive."
+   },
+   {
+    "q": "In an adult, a systolic blood pressure below 90 is:",
+    "options": [
+     "Low",
+     "Normal",
+     "High",
+     "Not measurable"
+    ],
+    "answer": 0,
+    "why": "A systolic pressure below 90 is a concerning finding."
+   },
+   {
+    "q": "Which temperature is a fever in an adult?",
+    "options": [
+     "35.5°C",
+     "36.5°C",
+     "37.0°C",
+     "38.0°C or above"
+    ],
+    "answer": 3,
+    "why": "38°C or above is generally taken as a fever."
+   },
+   {
+    "q": "When you feel a pulse, what should you note?",
+    "options": [
+     "Rate only",
+     "Strength only",
+     "Rate, rhythm and strength",
+     "Colour"
+    ],
+    "answer": 2,
+    "why": "All three carry information about the circulation."
+   },
+   {
+    "q": "What do you assess when you look at a patient’s skin?",
+    "options": [
+     "Age",
+     "Colour, temperature and moisture",
+     "Weight",
+     "Allergies"
+    ],
+    "answer": 1,
+    "why": "Pale, cold and clammy skin tells a different story from warm, pink and dry."
+   },
+   {
+    "q": "What does it mean when pupils are described as equal and reactive?",
+    "options": [
+     "They are the same size and both get smaller in light",
+     "They are both large",
+     "They do not move",
+     "They are different colours"
+    ],
+    "answer": 0,
+    "why": "This is the normal finding."
+   },
+   {
+    "q": "How is breathing assessed?",
+    "options": [
+     "By asking the patient",
+     "By pulse oximeter only",
+     "By counting the pulse",
+     "By looking, listening and feeling"
+    ],
+    "answer": 3,
+    "why": "Rate, depth, effort and sounds are all assessed."
+   },
+   {
+    "q": "Before meals, a normal blood sugar is roughly:",
+    "options": [
+     "1 to 3 mmol/L",
+     "10 to 15 mmol/L",
+     "4 to 7 mmol/L",
+     "15 to 20 mmol/L"
+    ],
+    "answer": 2,
+    "why": "Knowing the normal range lets you spot a result that is not."
+   },
+   {
+    "q": "How is pain usually scored?",
+    "options": [
+     "Mild or severe only",
+     "On a scale from 0 to 10",
+     "By heart rate",
+     "By the patient’s age"
+    ],
+    "answer": 1,
+    "why": "A number lets you compare the pain over time."
+   },
+   {
+    "q": "Where does the patient’s temperature fit in the primary survey?",
+    "options": [
+     "Under E, exposure",
+     "Under A, airway",
+     "Under B, breathing",
+     "It is not part of it"
+    ],
+    "answer": 0,
+    "why": "Temperature is checked along with looking over the body."
+   },
+   {
+    "q": "You are taking a history when the patient becomes drowsy and their breathing slows. What should you do?",
+    "options": [
+     "Finish the history",
+     "Fetch the paperwork",
+     "Ask the relatives to leave",
+     "Stop and go back to the primary survey"
+    ],
+    "answer": 3,
+    "why": "A change in the patient always takes you back to ABCDE."
+   },
+   {
+    "q": "What is a secondary survey?",
+    "options": [
+     "A repeat of ABCDE",
+     "A check of the vehicle",
+     "A head-to-toe assessment once the primary survey is complete",
+     "A handover"
+    ],
+    "answer": 2,
+    "why": "It looks for everything the primary survey was not designed to find."
+   },
+   {
+    "q": "Why does the breathing rate matter so much?",
+    "options": [
+     "It is easy to measure",
+     "It is often the earliest sign that a patient is getting worse",
+     "It never changes",
+     "It replaces the pulse"
+    ],
+    "answer": 1,
+    "why": "It is also the vital sign most often estimated instead of counted."
+   },
+   {
+    "q": "A patient is pale and sweaty with a fast, weak pulse. What does this suggest?",
+    "options": [
+     "Poor circulation",
+     "A good recovery",
+     "A skin condition",
+     "Nothing of note"
+    ],
+    "answer": 0,
+    "why": "These signs together suggest the body is struggling to maintain blood flow."
+   },
+   {
+    "q": "An irregular pulse should be counted for:",
+    "options": [
+     "5 seconds",
+     "10 seconds",
+     "15 seconds",
+     "A full minute"
+    ],
+    "answer": 3,
+    "why": "A short count of an irregular pulse gives the wrong rate."
+   }
+  ]
+ },
+ "app_heart": {
+  "title": "Heart and circulation",
+  "path": "Apprenticeship",
+  "stepId": "app_heart_w6_check1",
+  "questions": [
+   {
+    "q": "Where does the right ventricle pump blood?",
+    "options": [
+     "To the body",
+     "To the lungs",
+     "To the left atrium",
+     "To the brain"
+    ],
+    "answer": 1,
+    "why": "Blood leaves the right ventricle through the pulmonary artery to pick up oxygen."
+   },
+   {
+    "q": "Which valve lies between the right atrium and the right ventricle?",
+    "options": [
+     "Tricuspid",
+     "Mitral",
+     "Aortic",
+     "Pulmonary"
+    ],
+    "answer": 0,
+    "why": "The tricuspid valve is on the right and the mitral valve on the left."
+   },
+   {
+    "q": "Which valve does blood pass through as it leaves the left ventricle?",
+    "options": [
+     "Mitral",
+     "Tricuspid",
+     "Pulmonary",
+     "Aortic"
+    ],
+    "answer": 3,
+    "why": "The aortic valve opens into the aorta."
+   },
+   {
+    "q": "What supplies the heart muscle with blood?",
+    "options": [
+     "The pulmonary veins",
+     "The aorta directly",
+     "The coronary arteries",
+     "The venae cavae"
+    ],
+    "answer": 2,
+    "why": "A blocked coronary artery starves heart muscle of oxygen."
+   },
+   {
+    "q": "What is systole?",
+    "options": [
+     "The heart relaxing",
+     "The heart contracting",
+     "The heart filling",
+     "The valves closing"
+    ],
+    "answer": 1,
+    "why": "Systole is contraction and diastole is relaxation."
+   },
+   {
+    "q": "What does the systolic blood pressure measure?",
+    "options": [
+     "The pressure when the heart contracts",
+     "The pressure when the heart relaxes",
+     "The heart rate",
+     "The oxygen level"
+    ],
+    "answer": 0,
+    "why": "The diastolic pressure is the pressure between beats."
+   },
+   {
+    "q": "What is stroke volume?",
+    "options": [
+     "The number of beats a minute",
+     "The pressure in the arteries",
+     "The size of the heart",
+     "The amount of blood pumped with each beat"
+    ],
+    "answer": 3,
+    "why": "Stroke volume times heart rate gives cardiac output."
+   },
+   {
+    "q": "Where is the carotid pulse felt?",
+    "options": [
+     "At the wrist",
+     "In the groin",
+     "In the neck",
+     "Behind the knee"
+    ],
+    "answer": 2,
+    "why": "It is the central pulse checked in an unresponsive patient."
+   },
+   {
+    "q": "What does the PR interval represent?",
+    "options": [
+     "The ventricles relaxing",
+     "The time for the signal to travel from the atria to the ventricles",
+     "The heart rate",
+     "The strength of the beat"
+    ],
+    "answer": 1,
+    "why": "It includes the short delay at the AV node."
+   },
+   {
+    "q": "What is sinus arrhythmia?",
+    "options": [
+     "A sinus rhythm whose rate varies with breathing",
+     "A dangerous rhythm",
+     "A rhythm with no P waves",
+     "A paced rhythm"
+    ],
+    "answer": 0,
+    "why": "It is common and normal, particularly in younger people."
+   },
+   {
+    "q": "How does the pulse feel in atrial fibrillation?",
+    "options": [
+     "Slow and regular",
+     "Fast and regular",
+     "Absent",
+     "Irregular, with no pattern"
+    ],
+    "answer": 3,
+    "why": "The pulse is irregularly irregular."
+   },
+   {
+    "q": "Chest pain that comes on with exertion and settles with rest suggests:",
+    "options": [
+     "A muscle strain",
+     "Indigestion",
+     "Angina",
+     "Anxiety"
+    ],
+    "answer": 2,
+    "why": "The heart muscle is short of oxygen when demand rises."
+   },
+   {
+    "q": "A patient cannot describe their palpitations. What is a useful thing to ask?",
+    "options": [
+     "Ask them to stop talking",
+     "Ask them to tap out the rhythm",
+     "Ask them to hold their breath",
+     "Ask their age again"
+    ],
+    "answer": 1,
+    "why": "Tapping it out shows whether it was fast, slow, regular or irregular."
+   },
+   {
+    "q": "Which vessels return blood to the heart?",
+    "options": [
+     "Veins",
+     "Arteries",
+     "Capillaries",
+     "Arterioles"
+    ],
+    "answer": 0,
+    "why": "Veins return blood and arteries carry it away."
+   },
+   {
+    "q": "A patient has chest pain. Which combination is the most concerning?",
+    "options": [
+     "Pain for two seconds",
+     "Pain when pressing one spot",
+     "Pain after a large meal that eases with a drink",
+     "Pain with breathlessness, sweating and nausea"
+    ],
+    "answer": 3,
+    "why": "Associated symptoms raise the likelihood of a cardiac cause."
+   }
+  ]
+ },
+ "app_breathing": {
+  "title": "Breathing",
+  "path": "Apprenticeship",
+  "stepId": "app_breathing_w6_check1",
+  "questions": [
+   {
+    "q": "Which of these is part of the upper airway?",
+    "options": [
+     "The alveoli",
+     "The larynx",
+     "The bronchioles",
+     "The pleura"
+    ],
+    "answer": 1,
+    "why": "The nose, pharynx and larynx make up the upper airway."
+   },
+   {
+    "q": "Where are the vocal cords?",
+    "options": [
+     "In the larynx",
+     "In the trachea",
+     "In the bronchi",
+     "In the pharynx"
+    ],
+    "answer": 0,
+    "why": "The larynx is the voice box."
+   },
+   {
+    "q": "What is the pleura?",
+    "options": [
+     "A breathing muscle",
+     "A type of airway",
+     "A blood vessel",
+     "The membrane lining the lungs and chest wall"
+    ],
+    "answer": 3,
+    "why": "Its two layers slide over each other as you breathe."
+   },
+   {
+    "q": "How many lobes does the left lung have?",
+    "options": [
+     "One",
+     "Three",
+     "Two",
+     "Four"
+    ],
+    "answer": 2,
+    "why": "The left lung has two lobes, leaving room for the heart."
+   },
+   {
+    "q": "Which part of the brain controls breathing?",
+    "options": [
+     "The cerebellum",
+     "The brainstem",
+     "The frontal lobe",
+     "The occipital lobe"
+    ],
+    "answer": 1,
+    "why": "Breathing is controlled automatically from the brainstem."
+   },
+   {
+    "q": "In a healthy person, what mainly drives the urge to breathe?",
+    "options": [
+     "A rising carbon dioxide level",
+     "A falling blood sugar",
+     "A rising temperature",
+     "A falling heart rate"
+    ],
+    "answer": 0,
+    "why": "The body responds to carbon dioxide before it responds to low oxygen."
+   },
+   {
+    "q": "Where are the intercostal muscles?",
+    "options": [
+     "In the neck",
+     "In the abdomen",
+     "In the back",
+     "Between the ribs"
+    ],
+    "answer": 3,
+    "why": "They lift the rib cage as you breathe in."
+   },
+   {
+    "q": "At rest, breathing out is:",
+    "options": [
+     "Active and effortful",
+     "Impossible without help",
+     "Passive",
+     "Faster than breathing in"
+    ],
+    "answer": 2,
+    "why": "The chest recoils as the breathing muscles relax."
+   },
+   {
+    "q": "What is hypoxia?",
+    "options": [
+     "Too much oxygen",
+     "Too little oxygen reaching the tissues",
+     "A fast breathing rate",
+     "A blocked nose"
+    ],
+    "answer": 1,
+    "why": "It can make a patient confused, agitated or drowsy."
+   },
+   {
+    "q": "What do crackles on breathing suggest?",
+    "options": [
+     "Fluid or secretions in the small airways",
+     "A narrowed upper airway",
+     "A normal chest",
+     "A broken rib"
+    ],
+    "answer": 0,
+    "why": "They can be heard in infection and in heart failure."
+   },
+   {
+    "q": "A patient breathes out slowly through pursed lips. This is often seen in:",
+    "options": [
+     "A broken leg",
+     "A stroke",
+     "A faint",
+     "Long-term lung disease"
+    ],
+    "answer": 3,
+    "why": "It helps keep the small airways open while breathing out."
+   },
+   {
+    "q": "In a child, drawing in of the skin between and below the ribs is called:",
+    "options": [
+     "Wheeze",
+     "Stridor",
+     "Recession",
+     "Cyanosis"
+    ],
+    "answer": 2,
+    "why": "Recession is a sign that a child is working hard to breathe."
+   },
+   {
+    "q": "An adult breathing fewer than 10 times a minute has:",
+    "options": [
+     "Tachypnoea",
+     "Bradypnoea",
+     "A normal rate",
+     "Stridor"
+    ],
+    "answer": 1,
+    "why": "A slow breathing rate can be as worrying as a fast one."
+   },
+   {
+    "q": "What marks out anaphylaxis from a mild allergic reaction?",
+    "options": [
+     "A rapid onset with airway, breathing or circulation problems",
+     "A rash alone",
+     "Sneezing",
+     "Itchy eyes"
+    ],
+    "answer": 0,
+    "why": "Skin changes are common but it is the airway, breathing and circulation that matter."
+   },
+   {
+    "q": "A cough bringing up phlegm, with fever and sharp chest pain on breathing in, suggests:",
+    "options": [
+     "Asthma",
+     "A panic attack",
+     "Heart failure",
+     "A chest infection"
+    ],
+    "answer": 3,
+    "why": "The combination points to infection in the lung."
+   }
+  ]
+ },
+ "app_hist": {
+  "title": "Histories and handover",
+  "path": "Apprenticeship",
+  "stepId": "app_hist_w5_check1",
+  "questions": [
+   {
+    "q": "In SAMPLE, what does the “M” stand for?",
+    "options": [
+     "Mechanism",
+     "Medications",
+     "Mobility",
+     "Mood"
+    ],
+    "answer": 1,
+    "why": "M asks what the patient takes, including anything bought over the counter."
+   },
+   {
+    "q": "In SAMPLE, what does the “P” stand for?",
+    "options": [
+     "Past medical history",
+     "Pain",
+     "Pulse",
+     "Plan"
+    ],
+    "answer": 0,
+    "why": "P covers existing and previous conditions."
+   },
+   {
+    "q": "In SOCRATES, what does the “C” stand for?",
+    "options": [
+     "Cause",
+     "Colour",
+     "Circulation",
+     "Character"
+    ],
+    "answer": 3,
+    "why": "Character asks what the pain feels like."
+   },
+   {
+    "q": "In SOCRATES, what does the final “S” stand for?",
+    "options": [
+     "Site",
+     "Signs",
+     "Severity",
+     "Symptoms"
+    ],
+    "answer": 2,
+    "why": "Severity is usually given as a score out of 10."
+   },
+   {
+    "q": "In a patient record, what does “DH” stand for?",
+    "options": [
+     "Daily habits",
+     "Drug history",
+     "Discharge home",
+     "Diagnosis held"
+    ],
+    "answer": 1,
+    "why": "It lists the patient’s regular and recent medicines."
+   },
+   {
+    "q": "In a patient record, what does “FH” stand for?",
+    "options": [
+     "Family history",
+     "Fall history",
+     "Fluid history",
+     "Final handover"
+    ],
+    "answer": 0,
+    "why": "Some conditions run in families, so it can be relevant."
+   },
+   {
+    "q": "What is a collateral history?",
+    "options": [
+     "A history taken twice",
+     "The patient’s own account",
+     "The hospital’s notes",
+     "Information from someone other than the patient"
+    ],
+    "answer": 3,
+    "why": "Relatives, carers and bystanders often fill important gaps."
+   },
+   {
+    "q": "Why summarise the history back to the patient?",
+    "options": [
+     "To fill time",
+     "To show you were listening only",
+     "To check you have understood it correctly",
+     "To end the conversation"
+    ],
+    "answer": 2,
+    "why": "It gives the patient a chance to correct or add to it."
+   },
+   {
+    "q": "In ATMIST, what does the last “T” stand for?",
+    "options": [
+     "Time",
+     "Treatment given",
+     "Triage",
+     "Transport"
+    ],
+    "answer": 1,
+    "why": "The first T is the time of the incident and the last is treatment."
+   },
+   {
+    "q": "In SBAR, what does the “S” stand for?",
+    "options": [
+     "Situation",
+     "Signs",
+     "Summary",
+     "Symptoms"
+    ],
+    "answer": 0,
+    "why": "A one-line statement of what is happening now."
+   },
+   {
+    "q": "Which is an open question?",
+    "options": [
+     "Is the pain bad?",
+     "Did it start today?",
+     "Do you feel sick?",
+     "How has this been affecting you?"
+    ],
+    "answer": 3,
+    "why": "It cannot be answered with yes or no."
+   },
+   {
+    "q": "A patient with abdominal pain says they fainted when it started. How should this be treated?",
+    "options": [
+     "As unrelated",
+     "As anxiety",
+     "As a red flag",
+     "As normal"
+    ],
+    "answer": 2,
+    "why": "Pain with collapse raises concern about internal bleeding."
+   },
+   {
+    "q": "Why does it matter if something is not written in the record?",
+    "options": [
+     "It does not matter",
+     "There is nothing to show it was done",
+     "It saves time",
+     "It keeps the record short"
+    ],
+    "answer": 1,
+    "why": "The record is the evidence of your care."
+   },
+   {
+    "q": "What makes a pre-alert useful to the receiving hospital?",
+    "options": [
+     "It is short, structured and gives an arrival time",
+     "It is as long as possible",
+     "It includes the patient’s address",
+     "It is given after arrival"
+    ],
+    "answer": 0,
+    "why": "The team needs enough to prepare, quickly."
+   },
+   {
+    "q": "What should a history start with?",
+    "options": [
+     "The past medical history",
+     "The medicines",
+     "The allergies",
+     "The presenting complaint, in the patient’s words"
+    ],
+    "answer": 3,
+    "why": "Why they called today is the starting point for everything else."
+   }
+  ]
+ },
+ "app_reason": {
+  "title": "Reasoning and differentials",
+  "path": "Apprenticeship",
+  "stepId": "app_reason_w5_check1",
+  "questions": [
+   {
+    "q": "Why keep more than one possible cause in mind?",
+    "options": [
+     "To look thorough",
+     "So you do not settle on the wrong one too early",
+     "Because it is required",
+     "To lengthen the record"
+    ],
+    "answer": 1,
+    "why": "Several possibilities keep you open to what the evidence shows."
+   },
+   {
+    "q": "Which causes should be considered first?",
+    "options": [
+     "The most dangerous ones",
+     "The rarest ones",
+     "The ones you saw last week",
+     "The easiest to manage"
+    ],
+    "answer": 0,
+    "why": "Dangerous causes are the ones that cannot be missed."
+   },
+   {
+    "q": "What is availability bias?",
+    "options": [
+     "Using what equipment is to hand",
+     "Choosing the nearest hospital",
+     "Asking whoever is available",
+     "Judging likelihood by what comes to mind most easily"
+    ],
+    "answer": 3,
+    "why": "A recent or memorable case can distort your thinking about the next one."
+   },
+   {
+    "q": "What is the strength of pattern recognition, and its risk?",
+    "options": [
+     "It is slow but always right",
+     "It only works for trauma",
+     "It is fast, but can mislead when a presentation is unusual",
+     "It needs no experience"
+    ],
+    "answer": 2,
+    "why": "Experienced clinicians recognise patterns quickly, which is why unusual cases catch them out."
+   },
+   {
+    "q": "A patient is confused, sweaty and slurring their words. Which quick check comes first?",
+    "options": [
+     "Temperature",
+     "Blood sugar",
+     "Peak flow",
+     "Weight"
+    ],
+    "answer": 1,
+    "why": "A low blood sugar is common, easily found and looks like many other things."
+   },
+   {
+    "q": "A patient is breathless and has one swollen, painful calf. What should be considered?",
+    "options": [
+     "A clot that has travelled to the lung",
+     "Asthma",
+     "A chest infection",
+     "Anxiety"
+    ],
+    "answer": 0,
+    "why": "The leg and the breathlessness may be one problem, not two."
+   },
+   {
+    "q": "Chest pain is reproduced when you press on the chest wall. Does that rule out a cardiac cause?",
+    "options": [
+     "Yes, always",
+     "Yes, in young people",
+     "Yes, if the ECG is normal",
+     "No"
+    ],
+    "answer": 3,
+    "why": "Chest wall tenderness makes a cardiac cause less likely but does not exclude it."
+   },
+   {
+    "q": "Which detail points to a faint more than a seizure?",
+    "options": [
+     "A bitten tongue",
+     "A long period of confusion afterwards",
+     "Feeling hot and sick beforehand, with a quick recovery",
+     "Incontinence"
+    ],
+    "answer": 2,
+    "why": "A warning and a fast recovery are typical of a faint."
+   },
+   {
+    "q": "Why are older patients harder to assess?",
+    "options": [
+     "They always exaggerate",
+     "Serious illness often presents in unusual ways",
+     "They have fewer conditions",
+     "They never have pain"
+    ],
+    "answer": 1,
+    "why": "Confusion, falls and “not right” may be the only signs."
+   },
+   {
+    "q": "What does a sudden onset of symptoms suggest?",
+    "options": [
+     "Something has happened abruptly, such as a blockage, a bleed or a tear",
+     "A long-term condition",
+     "An infection",
+     "Nothing useful"
+    ],
+    "answer": 0,
+    "why": "Speed of onset is one of the most useful clues in a history."
+   },
+   {
+    "q": "What is the best test of your working impression?",
+    "options": [
+     "Whether a colleague agrees",
+     "Whether it is the commonest cause",
+     "Whether the patient agrees",
+     "Whether you have looked for evidence against it"
+    ],
+    "answer": 3,
+    "why": "Looking for what does not fit is how impressions are checked."
+   },
+   {
+    "q": "An older patient has fallen. Why ask what happened just before?",
+    "options": [
+     "To fill the record",
+     "To decide who was at fault",
+     "The fall may have been caused by a medical event",
+     "To check their memory"
+    ],
+    "answer": 2,
+    "why": "A collapse and a trip need very different responses."
+   },
+   {
+    "q": "What is premature closure?",
+    "options": [
+     "Finishing the job early",
+     "Accepting a diagnosis before it has been properly checked",
+     "Closing a wound",
+     "Ending a handover"
+    ],
+    "answer": 1,
+    "why": "It is the commonest thinking error in healthcare."
+   },
+   {
+    "q": "A patient has “indigestion” but is grey and sweating. What should you think?",
+    "options": [
+     "That a cardiac cause must be considered",
+     "That it is indigestion",
+     "That they are anxious",
+     "That it is the heat"
+    ],
+    "answer": 0,
+    "why": "How the patient looks should make you question the label."
+   },
+   {
+    "q": "You have reached a working impression. When should you revisit it?",
+    "options": [
+     "Never",
+     "Only at hospital",
+     "Only if asked",
+     "Whenever new information arrives or the patient changes"
+    ],
+    "answer": 3,
+    "why": "An impression is a working idea, not a conclusion."
+   }
+  ]
+ },
+ "app_clinical": {
+  "title": "Neurological, sepsis and special groups",
+  "path": "Apprenticeship",
+  "stepId": "app_clinical_w6_check1",
+  "questions": [
+   {
+    "q": "A patient passes the FAST test but has sudden loss of balance and double vision. Could this be a stroke?",
+    "options": [
+     "No, FAST is negative",
+     "Yes, some strokes do not show on FAST",
+     "Only if they are over 80",
+     "Only if they have a headache"
+    ],
+    "answer": 1,
+    "why": "Strokes at the back of the brain can affect balance and vision instead."
+   },
+   {
+    "q": "In a suspected stroke, why does the time of onset matter?",
+    "options": [
+     "It decides which hospital treatments are possible",
+     "It is needed for the form",
+     "It tells you the cause",
+     "It does not matter"
+    ],
+    "answer": 0,
+    "why": "Some treatments can only be given within a set time."
+   },
+   {
+    "q": "When does a seizure become a time-critical emergency?",
+    "options": [
+     "After 30 seconds",
+     "After 1 minute",
+     "Never",
+     "When it lasts more than 5 minutes or repeats without recovery"
+    ],
+    "answer": 3,
+    "why": "A prolonged seizure will not usually stop on its own."
+   },
+   {
+    "q": "Which check should always be done after a seizure?",
+    "options": [
+     "Peak flow",
+     "Weight",
+     "Blood sugar",
+     "Shoe size"
+    ],
+    "answer": 2,
+    "why": "A low blood sugar can cause a seizure."
+   },
+   {
+    "q": "Which of these is a sepsis red flag in an adult?",
+    "options": [
+     "A heart rate of 90",
+     "A systolic blood pressure of 90 or below",
+     "A temperature of 37.2°C",
+     "A breathing rate of 16"
+    ],
+    "answer": 1,
+    "why": "A low blood pressure with infection is a red flag."
+   },
+   {
+    "q": "What does a raised lactate tell you in a patient with infection?",
+    "options": [
+     "The tissues are short of oxygen",
+     "The infection is mild",
+     "The patient is dehydrated only",
+     "Nothing"
+    ],
+    "answer": 0,
+    "why": "It suggests the circulation is failing to supply the tissues."
+   },
+   {
+    "q": "An older adult with a serious infection may have:",
+    "options": [
+     "A high fever every time",
+     "A rash every time",
+     "A cough every time",
+     "No fever at all"
+    ],
+    "answer": 3,
+    "why": "New confusion or a fall may be the only sign."
+   },
+   {
+    "q": "How does a young child’s normal breathing rate compare with an adult’s?",
+    "options": [
+     "Slower",
+     "The same",
+     "Faster",
+     "Unmeasurable"
+    ],
+    "answer": 2,
+    "why": "Normal ranges fall as a child grows."
+   },
+   {
+    "q": "A baby is floppy and hard to rouse. This is:",
+    "options": [
+     "Normal after a feed",
+     "A red flag",
+     "A sign of teething",
+     "A sign of a good sleeper"
+    ],
+    "answer": 1,
+    "why": "A floppy, drowsy infant is seriously unwell until proven otherwise."
+   },
+   {
+    "q": "In a child, a capillary refill time of more than 2 seconds suggests:",
+    "options": [
+     "Poor circulation",
+     "A cold room only",
+     "Good hydration",
+     "Nothing"
+    ],
+    "answer": 0,
+    "why": "It is one of the earlier signs in a child who is becoming unwell."
+   },
+   {
+    "q": "Bleeding in later pregnancy is:",
+    "options": [
+     "Normal",
+     "Only a concern with pain",
+     "A sign labour is days away",
+     "Always treated as urgent"
+    ],
+    "answer": 3,
+    "why": "It needs urgent maternity assessment."
+   },
+   {
+    "q": "A woman of childbearing age collapses with lower abdominal pain. What must be considered?",
+    "options": [
+     "Indigestion",
+     "A urine infection",
+     "An ectopic pregnancy",
+     "A strained muscle"
+    ],
+    "answer": 2,
+    "why": "It can bleed heavily and is easily missed if pregnancy is not asked about."
+   },
+   {
+    "q": "Before putting sudden confusion down to a mental health problem, you should:",
+    "options": [
+     "Ask the family’s opinion",
+     "Look for a physical cause",
+     "Wait and see",
+     "Assume intoxication"
+    ],
+    "answer": 1,
+    "why": "Low blood sugar, infection and head injury all change behaviour."
+   },
+   {
+    "q": "An adult’s capacity to make a decision is:",
+    "options": [
+     "Assumed, unless there is reason to doubt it",
+     "Decided by relatives",
+     "Lost with age",
+     "Tested on every patient"
+    ],
+    "answer": 0,
+    "why": "The starting point is always that the person has capacity."
+   },
+   {
+    "q": "You are worried a child or vulnerable adult is at risk of harm. What must you do?",
+    "options": [
+     "Investigate it yourself",
+     "Wait for proof",
+     "Say nothing",
+     "Raise it through the safeguarding route"
+    ],
+    "answer": 3,
+    "why": "The duty is to recognise and refer."
+   }
+  ]
+ },
+ "app_decide": {
+  "title": "Decisions, human factors and major incidents",
+  "path": "Apprenticeship",
+  "stepId": "app_decide_w5_check1",
+  "questions": [
+   {
+    "q": "What does a safe decision to leave a patient at home depend on?",
+    "options": [
+     "The time of day",
+     "Assessment, capacity, support at home and a clear safety net",
+     "How busy the service is",
+     "The patient’s age alone"
+    ],
+    "answer": 1,
+    "why": "All four need to be in place."
+   },
+   {
+    "q": "Which four things must a person be able to do to have capacity for a decision?",
+    "options": [
+     "Understand, retain, weigh up and communicate",
+     "Read, write, sign and date",
+     "Walk, talk, eat and drink",
+     "Agree, consent, comply and thank"
+    ],
+    "answer": 0,
+    "why": "These are the four parts of the capacity test."
+   },
+   {
+    "q": "A patient with capacity makes a choice you think is unwise. What follows?",
+    "options": [
+     "They lack capacity",
+     "You may overrule them",
+     "A relative must decide",
+     "It is still their decision to make"
+    ],
+    "answer": 3,
+    "why": "An unwise decision is not evidence of lacking capacity."
+   },
+   {
+    "q": "What should safety-netting advice include?",
+    "options": [
+     "Reassurance only",
+     "A diagnosis",
+     "What to look for, over what time, and what to do",
+     "The crew’s phone number"
+    ],
+    "answer": 2,
+    "why": "Specific advice can be acted on."
+   },
+   {
+    "q": "What is fixation error?",
+    "options": [
+     "A broken monitor lead",
+     "Holding onto one explanation and missing what does not fit",
+     "A splinting error",
+     "A slow response"
+    ],
+    "answer": 1,
+    "why": "It narrows what you notice."
+   },
+   {
+    "q": "What is a deliberate reset?",
+    "options": [
+     "Stopping to reassess from the start",
+     "Restarting equipment",
+     "Changing shift",
+     "Calling for backup"
+    ],
+    "answer": 0,
+    "why": "It is a planned pause to see the whole picture again."
+   },
+   {
+    "q": "Which is a sign you may be overloaded?",
+    "options": [
+     "Feeling calm",
+     "Asking clear questions",
+     "Noticing small details",
+     "Tunnel vision and missing what people say"
+    ],
+    "answer": 3,
+    "why": "Attention narrows as load rises."
+   },
+   {
+    "q": "Which of these is a human factor?",
+    "options": [
+     "A flat tyre",
+     "A blocked road",
+     "Fatigue",
+     "A faulty radio"
+    ],
+    "answer": 2,
+    "why": "Human factors are about how people perform, including when tired, hungry or stressed."
+   },
+   {
+    "q": "Why report a near miss?",
+    "options": [
+     "To blame someone",
+     "So others can learn before someone is harmed",
+     "Because it is optional",
+     "To protect your record"
+    ],
+    "answer": 1,
+    "why": "A near miss is a warning without the harm."
+   },
+   {
+    "q": "What is a coroner’s inquest for?",
+    "options": [
+     "To establish who died, and when, where and how",
+     "To decide blame",
+     "To award damages",
+     "To discipline staff"
+    ],
+    "answer": 0,
+    "why": "It is a fact-finding process."
+   },
+   {
+    "q": "In Ten Second Triage, a casualty who can walk is:",
+    "options": [
+     "Priority 1",
+     "Priority 2",
+     "Not triaged",
+     "Priority 3"
+    ],
+    "answer": 3,
+    "why": "Walking casualties are the lowest priority at first sort."
+   },
+   {
+    "q": "What does Priority 1 mean?",
+    "options": [
+     "Delayed",
+     "Minor",
+     "Immediate",
+     "Walking"
+    ],
+    "answer": 2,
+    "why": "P1 is immediate, P2 urgent and P3 delayed."
+   },
+   {
+    "q": "In METHANE, what does the first “E” stand for?",
+    "options": [
+     "Emergency services",
+     "Exact location",
+     "Equipment",
+     "Evacuation"
+    ],
+    "answer": 1,
+    "why": "The exact location comes straight after declaring the incident."
+   },
+   {
+    "q": "In METHANE, what does the “A” stand for?",
+    "options": [
+     "Access",
+     "Age",
+     "Airway",
+     "Ambulances"
+    ],
+    "answer": 0,
+    "why": "Access tells others the best routes in and out."
+   },
+   {
+    "q": "What does the first crew at a major incident do?",
+    "options": [
+     "Treat the first casualty fully",
+     "Leave with one patient",
+     "Wait for instructions",
+     "Assess the scene and report"
+    ],
+    "answer": 3,
+    "why": "The first report shapes the whole response."
+   }
+  ]
+ },
+ "app_epa": {
+  "title": "End of programme check",
+  "path": "Apprenticeship",
+  "stepId": "app_epa_w5_check1",
+  "questions": [
+   {
+    "q": "Who regulates paramedics in the UK?",
+    "options": [
+     "NHS England",
+     "The Health and Care Professions Council",
+     "The Royal College",
+     "The Care Quality Commission"
+    ],
+    "answer": 1,
+    "why": "The HCPC keeps the register and sets the standards."
+   },
+   {
+    "q": "Who may use the title “paramedic”?",
+    "options": [
+     "Only someone on the HCPC register",
+     "Anyone working on an ambulance",
+     "Anyone with a first aid certificate",
+     "Any student"
+    ],
+    "answer": 0,
+    "why": "It is a protected title."
+   },
+   {
+    "q": "What should be removed from anything you put in a portfolio?",
+    "options": [
+     "Your reflections",
+     "The date",
+     "Your name",
+     "Anything that could identify a patient"
+    ],
+    "answer": 3,
+    "why": "Portfolio evidence must protect confidentiality."
+   },
+   {
+    "q": "What does a reflective model help you do?",
+    "options": [
+     "Write faster",
+     "Avoid describing what happened",
+     "Work through an experience in steps to reach what you will do differently",
+     "Score your performance"
+    ],
+    "answer": 2,
+    "why": "Structure turns a description into learning."
+   },
+   {
+    "q": "What is the duty of candour?",
+    "options": [
+     "Keeping errors private",
+     "Being open with patients when something goes wrong",
+     "Reporting colleagues to the police",
+     "Completing records"
+    ],
+    "answer": 1,
+    "why": "It is a professional and legal duty."
+   },
+   {
+    "q": "For consent to be valid, it must be:",
+    "options": [
+     "Voluntary, informed and given with capacity",
+     "In writing",
+     "Witnessed by a relative",
+     "Given at hospital"
+    ],
+    "answer": 0,
+    "why": "Consent can be spoken or shown, but all three conditions apply."
+   },
+   {
+    "q": "What does CPD stand for?",
+    "options": [
+     "Clinical practice diploma",
+     "Care plan document",
+     "Certified paramedic duty",
+     "Continuing professional development"
+    ],
+    "answer": 3,
+    "why": "Registrants keep a record of it throughout their careers."
+   },
+   {
+    "q": "You see a colleague do something unsafe. What is your professional duty?",
+    "options": [
+     "To ignore it",
+     "To post about it",
+     "To raise the concern",
+     "To wait for someone else to"
+    ],
+    "answer": 2,
+    "why": "Raising concerns is part of the professional standards."
+   },
+   {
+    "q": "What does the STAR structure stand for?",
+    "options": [
+     "Start, Talk, Act, Review",
+     "Situation, Task, Action, Result",
+     "Scene, Triage, Assess, Report",
+     "Skills, Training, Aims, Results"
+    ],
+    "answer": 1,
+    "why": "It gives an example a clear shape when you talk about your practice."
+   },
+   {
+    "q": "What is the correct order of the primary survey?",
+    "options": [
+     "Airway, Breathing, Circulation, Disability, Exposure",
+     "Breathing, Airway, Circulation, Exposure, Disability",
+     "Circulation, Airway, Breathing, Disability, Exposure",
+     "Airway, Circulation, Breathing, Exposure, Disability"
+    ],
+    "answer": 0,
+    "why": "ABCDE, with catastrophic bleeding dealt with first if present."
+   },
+   {
+    "q": "Which vital sign is often the first to change as an adult deteriorates?",
+    "options": [
+     "Temperature",
+     "Blood pressure",
+     "Pupil size",
+     "Breathing rate"
+    ],
+    "answer": 3,
+    "why": "It is early and sensitive."
+   },
+   {
+    "q": "Where does a normal heartbeat begin?",
+    "options": [
+     "The AV node",
+     "The ventricles",
+     "The SA node",
+     "The bundle branches"
+    ],
+    "answer": 2,
+    "why": "The sinoatrial node is the heart’s pacemaker."
+   },
+   {
+    "q": "An irregularly irregular rhythm with no P waves is:",
+    "options": [
+     "Sinus tachycardia",
+     "Atrial fibrillation",
+     "Heart block",
+     "Sinus arrhythmia"
+    ],
+    "answer": 1,
+    "why": "The atria are not contracting in an organised way."
+   },
+   {
+    "q": "Where does gas exchange happen?",
+    "options": [
+     "In the alveoli",
+     "In the trachea",
+     "In the bronchi",
+     "In the larynx"
+    ],
+    "answer": 0,
+    "why": "The alveoli are where air meets blood."
+   },
+   {
+    "q": "A harsh, high-pitched noise on breathing in is:",
+    "options": [
+     "Wheeze",
+     "Crackles",
+     "Snoring",
+     "Stridor"
+    ],
+    "answer": 3,
+    "why": "It signals narrowing of the upper airway."
+   },
+   {
+    "q": "In SOCRATES, what does the “O” stand for?",
+    "options": [
+     "Observations",
+     "Outcome",
+     "Onset",
+     "Oxygen"
+    ],
+    "answer": 2,
+    "why": "When it started and what the patient was doing."
+   },
+   {
+    "q": "In SBAR, what does the “B” stand for?",
+    "options": [
+     "Breathing",
+     "Background",
+     "Blood pressure",
+     "Brief"
+    ],
+    "answer": 1,
+    "why": "The relevant history behind the situation."
+   },
+   {
+    "q": "What is a differential diagnosis?",
+    "options": [
+     "A list of possible causes",
+     "The final diagnosis",
+     "A second opinion",
+     "The handover"
+    ],
+    "answer": 0,
+    "why": "It keeps your thinking open."
+   },
+   {
+    "q": "What is anchoring?",
+    "options": [
+     "Using a checklist",
+     "Asking for advice",
+     "Repeating observations",
+     "Fixing on your first impression"
+    ],
+    "answer": 3,
+    "why": "First impressions should be tested."
+   },
+   {
+    "q": "What does FAST screen for?",
+    "options": [
+     "Sepsis",
+     "A heart attack",
+     "Stroke",
+     "A seizure"
+    ],
+    "answer": 2,
+    "why": "Face, Arm, Speech, Time."
+   },
+   {
+    "q": "What is sepsis?",
+    "options": [
+     "Any infection",
+     "A life-threatening reaction to infection that damages the organs",
+     "A fever",
+     "A rash"
+    ],
+    "answer": 1,
+    "why": "It is the response to infection that does the harm."
+   },
+   {
+    "q": "In a sick child, a low blood pressure is:",
+    "options": [
+     "A late sign",
+     "An early sign",
+     "Normal",
+     "Reassuring"
+    ],
+    "answer": 0,
+    "why": "Children compensate for a long time first."
+   },
+   {
+    "q": "Why avoid lying a heavily pregnant patient flat on her back?",
+    "options": [
+     "It causes heartburn",
+     "It is against policy",
+     "It delays labour",
+     "The womb can press on major blood vessels"
+    ],
+    "answer": 3,
+    "why": "This can lower the blood pressure."
+   },
+   {
+    "q": "A patient with capacity declines hospital. What should the record show?",
+    "options": [
+     "Only the refusal",
+     "The crew’s opinion",
+     "The capacity assessment, the advice given and the safety net",
+     "Nothing"
+    ],
+    "answer": 2,
+    "why": "It shows the decision was informed."
+   },
+   {
+    "q": "What is safety netting?",
+    "options": [
+     "A handover",
+     "Telling a patient what to watch for and what to do if things get worse",
+     "A capacity test",
+     "A referral form"
+    ],
+    "answer": 1,
+    "why": "It is the plan for a patient who is not going to hospital."
+   },
+   {
+    "q": "What is a just culture?",
+    "options": [
+     "Honest reporting and learning, with reckless behaviour still addressed",
+     "No accountability",
+     "Blame for every mistake",
+     "Reporting by managers only"
+    ],
+    "answer": 0,
+    "why": "It makes people willing to report."
+   },
+   {
+    "q": "What is the aim of triage at a major incident?",
+    "options": [
+     "To treat the first casualty",
+     "To record names",
+     "To clear the road",
+     "To do the most for the most"
+    ],
+    "answer": 3,
+    "why": "Casualties are sorted so the most people can be helped."
+   },
+   {
+    "q": "What is METHANE used for?",
+    "options": [
+     "A pain assessment",
+     "A patient handover",
+     "A major incident report",
+     "A capacity assessment"
+    ],
+    "answer": 2,
+    "why": "It structures the first report from the scene."
+   },
+   {
+    "q": "A patient lacks capacity for a decision. How do you act?",
+    "options": [
+     "As the family says",
+     "In their best interests",
+     "As is quickest",
+     "By doing nothing"
+    ],
+    "answer": 1,
+    "why": "Using the least restrictive option available."
+   },
+   {
+    "q": "What does reflecting on a call involve?",
+    "options": [
+     "Thinking through what happened, why, and what you would do next time",
+     "Writing the patient record",
+     "Describing the job to a friend",
+     "Listing the equipment used"
+    ],
+    "answer": 0,
+    "why": "The value is in what you take forward."
+   }
+  ]
  }
 };
 

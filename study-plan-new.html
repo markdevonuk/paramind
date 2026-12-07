@@ -41,6 +41,7 @@
 
         .sp-banner { border-radius: var(--radius-lg); padding: 0.75rem 1rem; font-size: 0.875rem; }
         .sp-banner.test { background: #12303A; color: #fff; }
+        .sp-banner.note { background: #FFEFC9; color: #5C3A00; border: 1px solid #EBCB7A; }
         .sp-banner.err { background: #FDECEC; color: #8A1F1F; border: 1px solid #F2B8B8; }
 
         /* Choose path */
@@ -140,7 +141,7 @@
 </div>
 
 <!-- Study Plan content (data only) -->
-<script src="js/study-plan-data.js?v=5"></script>
+<script src="js/study-plan-data.js?v=6"></script>
 
 <script>
 /* ==================== STUDY PLAN ====================
@@ -341,8 +342,9 @@
         var pct = total ? Math.round(done / total * 100) : 0;
         var h = '';
 
-        h += '<div class="sp-banner test"><strong>Test version.</strong> Year 1, Year 2 and Year 3 are ready, and every block ends with a checkpoint quiz. The Year 2 and Year 3 quiz questions are still being checked.</div>';
+        h += '<div class="sp-banner test"><strong>Test version.</strong> Year 1, Year 2, Year 3 and Apprenticeship are ready, and every block ends with a checkpoint quiz. Quiz questions outside Year 1 are still being checked.</div>';
         if (UI.saveError) h += '<div class="sp-banner err" role="alert">' + esc(UI.saveError) + '</div>';
+        if (p.note) h += '<div class="sp-banner note">' + esc(p.note) + '</div>';
 
         h += '<div class="sp-summary">' +
              '<div class="sp-ring" role="img" aria-label="' + pct + ' percent complete">' +

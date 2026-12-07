@@ -3186,8 +3186,1311 @@ window.STUDY_PLAN = {
    "id": "app",
    "badge": "A",
    "name": "Apprenticeship",
-   "tag": "Mapped to the apprenticeship standard",
-   "blocks": []
+   "tag": "For apprentices already working on the road",
+   "blocks": [
+    {
+     "id": "app_start",
+     "title": "From crew member to student clinician",
+     "when": "Suggested: about 4 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · Seeing the job differently",
+       "steps": [
+        {
+         "id": "app_start_w1_place1",
+         "tool": "On Placement",
+         "text": "The job in your head",
+         "mins": 15,
+         "where": "Learn › On Placement › First year",
+         "href": "placement-year-1.html"
+        },
+        {
+         "id": "app_start_w1_place2",
+         "tool": "On Placement",
+         "text": "Reading the scene",
+         "mins": 15,
+         "where": "Learn › On Placement › First year",
+         "href": "placement-year-1.html"
+        },
+        {
+         "id": "app_start_w1_ready1",
+         "tool": "Readiness Score",
+         "text": "Take your baseline at Student Paramedic level and note the score",
+         "mins": 10
+        },
+        {
+         "id": "app_start_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Medical Terminology deck: two sessions",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Taking the lead",
+       "steps": [
+        {
+         "id": "app_start_w2_place3",
+         "tool": "On Placement",
+         "text": "Your first impression",
+         "mins": 15,
+         "where": "Learn › On Placement › First year",
+         "href": "placement-year-1.html"
+        },
+        {
+         "id": "app_start_w2_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 2 incidents at Student level, thinking as the lead clinician",
+         "mins": 50,
+         "target": true
+        },
+        {
+         "id": "app_start_w2_chat1",
+         "tool": "Chat",
+         "text": "Ask about something you have seen done on the road but never had explained",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Building the habit",
+       "steps": [
+        {
+         "id": "app_start_w3_fc2",
+         "tool": "Flash Cards",
+         "text": "Medical Terminology deck: finish a session with 80% or more",
+         "mins": 20,
+         "target": true
+        },
+        {
+         "id": "app_start_w3_fc3",
+         "tool": "Flash Cards",
+         "text": "Professional Practice deck: first session",
+         "mins": 15
+        },
+        {
+         "id": "app_start_w3_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call from your own shifts, concentrating on what you were thinking",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Prove it",
+       "steps": [
+        {
+         "id": "app_start_w4_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 2 more incidents at Student level",
+         "mins": 50,
+         "target": true
+        },
+        {
+         "id": "app_start_w4_check1",
+         "quiz": "app_start",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on terminology, the scene and your new role",
+         "mins": 15
+        },
+        {
+         "id": "app_start_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "app_assess",
+     "title": "Assessment foundations",
+     "when": "Suggested: about 5 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · The primary survey",
+       "steps": [
+        {
+         "id": "app_assess_w1_place1",
+         "tool": "On Placement",
+         "text": "ABCDE — but actually",
+         "mins": 15,
+         "where": "Learn › On Placement › First year",
+         "href": "placement-year-1.html"
+        },
+        {
+         "id": "app_assess_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Assessment Frameworks deck: two sessions",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "app_assess_w1_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 2 incidents, saying your primary survey out loud",
+         "mins": 50,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Vital signs",
+       "steps": [
+        {
+         "id": "app_assess_w2_place2",
+         "tool": "On Placement",
+         "text": "The vital signs story",
+         "mins": 15,
+         "where": "Learn › On Placement › First year",
+         "href": "placement-year-1.html"
+        },
+        {
+         "id": "app_assess_w2_fc2",
+         "tool": "Flash Cards",
+         "text": "Clinical Signs & Symptoms deck: two sessions",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "app_assess_w2_ap1",
+         "tool": "A&P Connections",
+         "text": "Pick two questions about why vital signs change",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · When it does not fit",
+       "steps": [
+        {
+         "id": "app_assess_w3_place3",
+         "tool": "On Placement",
+         "text": "When ABCDE breaks",
+         "mins": 15,
+         "where": "Learn › On Placement › Second year",
+         "href": "placement-year-2.html"
+        },
+        {
+         "id": "app_assess_w3_osce1",
+         "tool": "OSCE Practice",
+         "text": "One system of your choice in Study Mode: Examination section",
+         "mins": 30
+        },
+        {
+         "id": "app_assess_w3_diff1",
+         "tool": "Differentials",
+         "text": "Enter a patient like one from a recent shift, with no patient details, and read the guidance",
+         "mins": 15
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Practise",
+       "steps": [
+        {
+         "id": "app_assess_w4_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 3 incidents from different categories",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "app_assess_w4_fc3",
+         "tool": "Flash Cards",
+         "text": "Assessment Frameworks deck: finish a session with 80% or more",
+         "mins": 20,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · Prove it",
+       "steps": [
+        {
+         "id": "app_assess_w5_scen3",
+         "tool": "Scenarios",
+         "text": "Complete 2 incidents and give your reasoning with each working impression",
+         "mins": 50,
+         "target": true
+        },
+        {
+         "id": "app_assess_w5_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call where the observations told the story",
+         "mins": 20
+        },
+        {
+         "id": "app_assess_w5_check1",
+         "quiz": "app_assess",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on assessment and vital signs",
+         "mins": 15
+        },
+        {
+         "id": "app_assess_w5_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "app_heart",
+     "title": "Heart and circulation",
+     "when": "Suggested: about 6 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · Learn the pump",
+       "steps": [
+        {
+         "id": "app_heart_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Cardiovascular A&P deck: first session, then two more",
+         "mins": 40,
+         "target": true
+        },
+        {
+         "id": "app_heart_w1_ap1",
+         "tool": "A&P Connections",
+         "text": "Pick three questions about the heart and circulation",
+         "mins": 20
+        },
+        {
+         "id": "app_heart_w1_ecg1",
+         "tool": "ECG Tool",
+         "text": "Normal sinus rhythm: monitor, 12-lead and Heart view, then How to read it",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Learn the rhythms",
+       "steps": [
+        {
+         "id": "app_heart_w2_ecg2",
+         "tool": "ECG Tool",
+         "text": "Assess sinus bradycardia, sinus tachycardia and sinus arrhythmia",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "app_heart_w2_fc2",
+         "tool": "Flash Cards",
+         "text": "ECG Features deck: first session",
+         "mins": 15
+        },
+        {
+         "id": "app_heart_w2_fc3",
+         "tool": "Flash Cards",
+         "text": "Cardiovascular A&P deck: a session on the cards you missed",
+         "mins": 15
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Learn the history",
+       "steps": [
+        {
+         "id": "app_heart_w3_ht1",
+         "tool": "History Taking",
+         "text": "Chest pain, including red flags and pitfalls",
+         "mins": 25
+        },
+        {
+         "id": "app_heart_w3_ht2",
+         "tool": "History Taking",
+         "text": "Palpitations",
+         "mins": 20
+        },
+        {
+         "id": "app_heart_w3_ht3",
+         "tool": "History Taking",
+         "text": "Fall or collapse",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Practise",
+       "steps": [
+        {
+         "id": "app_heart_w4_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 cardiac incidents",
+         "mins": 70,
+         "target": true
+        },
+        {
+         "id": "app_heart_w4_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve the easy case “Chest pain”",
+         "mins": 10
+        },
+        {
+         "id": "app_heart_w4_osce1",
+         "tool": "OSCE Practice",
+         "text": "Cardiovascular in Study Mode: History Taking and Examination sections",
+         "mins": 30
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · Practise harder",
+       "steps": [
+        {
+         "id": "app_heart_w5_ecg3",
+         "tool": "ECG Tool",
+         "text": "Assess atrial fibrillation and atrial flutter",
+         "mins": 25,
+         "target": true
+        },
+        {
+         "id": "app_heart_w5_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 cardiovascular cases, Introduction level",
+         "mins": 45,
+         "target": true
+        },
+        {
+         "id": "app_heart_w5_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 3 more cardiac incidents",
+         "mins": 70,
+         "target": true
+        },
+        {
+         "id": "app_heart_w5_diff1",
+         "tool": "Differentials",
+         "text": "Chest pain with three different sets of vital signs",
+         "mins": 15
+        }
+       ]
+      },
+      {
+       "title": "Week 6 · Prove it",
+       "steps": [
+        {
+         "id": "app_heart_w6_fc4",
+         "tool": "Flash Cards",
+         "text": "Cardiovascular A&P deck: finish a session with 80% or more",
+         "mins": 20,
+         "target": true
+        },
+        {
+         "id": "app_heart_w6_check1",
+         "quiz": "app_heart",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on heart and circulation",
+         "mins": 15
+        },
+        {
+         "id": "app_heart_w6_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one cardiac call from your shifts",
+         "mins": 20
+        },
+        {
+         "id": "app_heart_w6_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "app_breathing",
+     "title": "Breathing",
+     "when": "Suggested: about 6 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · Learn the lungs",
+       "steps": [
+        {
+         "id": "app_breathing_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Respiratory A&P deck: first session, then two more",
+         "mins": 45,
+         "target": true
+        },
+        {
+         "id": "app_breathing_w1_ap1",
+         "tool": "A&P Connections",
+         "text": "Pick three questions about breathing",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Learn the signs",
+       "steps": [
+        {
+         "id": "app_breathing_w2_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve the easy case “Difficulty in breathing”, listening to the breath sounds",
+         "mins": 15
+        },
+        {
+         "id": "app_breathing_w2_osce1",
+         "tool": "OSCE Practice",
+         "text": "Respiratory in Study Mode: Examination section",
+         "mins": 30
+        },
+        {
+         "id": "app_breathing_w2_fc2",
+         "tool": "Flash Cards",
+         "text": "Clinical Signs & Symptoms deck: one session",
+         "mins": 15
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Learn the history",
+       "steps": [
+        {
+         "id": "app_breathing_w3_ht1",
+         "tool": "History Taking",
+         "text": "Breathing difficulty",
+         "mins": 25
+        },
+        {
+         "id": "app_breathing_w3_ht2",
+         "tool": "History Taking",
+         "text": "Allergic reaction",
+         "mins": 20
+        },
+        {
+         "id": "app_breathing_w3_chat1",
+         "tool": "Chat",
+         "text": "Ask about two causes of breathlessness you mix up",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Practise",
+       "steps": [
+        {
+         "id": "app_breathing_w4_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 respiratory incidents",
+         "mins": 70,
+         "target": true
+        },
+        {
+         "id": "app_breathing_w4_diff1",
+         "tool": "Differentials",
+         "text": "Breathlessness with three different sets of vital signs",
+         "mins": 15
+        },
+        {
+         "id": "app_breathing_w4_clue2",
+         "tool": "Clue Hunt",
+         "text": "Solve the easy cases “Cough and breathlessness” and “Worsening breathlessness”",
+         "mins": 20,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · Practise harder",
+       "steps": [
+        {
+         "id": "app_breathing_w5_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 respiratory cases, Introduction level",
+         "mins": 45,
+         "target": true
+        },
+        {
+         "id": "app_breathing_w5_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 3 more respiratory incidents",
+         "mins": 70,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 6 · Prove it",
+       "steps": [
+        {
+         "id": "app_breathing_w6_fc3",
+         "tool": "Flash Cards",
+         "text": "Respiratory A&P deck: finish a session with 80% or more",
+         "mins": 20,
+         "target": true
+        },
+        {
+         "id": "app_breathing_w6_check1",
+         "quiz": "app_breathing",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on breathing",
+         "mins": 15
+        },
+        {
+         "id": "app_breathing_w6_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call with a breathless patient",
+         "mins": 20
+        },
+        {
+         "id": "app_breathing_w6_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "app_hist",
+     "title": "Histories and handover",
+     "when": "Suggested: about 5 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · The questions",
+       "steps": [
+        {
+         "id": "app_hist_w1_place1",
+         "tool": "On Placement",
+         "text": "SAMPLE done properly",
+         "mins": 15,
+         "where": "Learn › On Placement › First year",
+         "href": "placement-year-1.html"
+        },
+        {
+         "id": "app_hist_w1_place2",
+         "tool": "On Placement",
+         "text": "SOCRATES — the pain conversation",
+         "mins": 15,
+         "where": "Learn › On Placement › Second year",
+         "href": "placement-year-2.html"
+        },
+        {
+         "id": "app_hist_w1_ht1",
+         "tool": "History Taking",
+         "text": "Medical model",
+         "mins": 20
+        },
+        {
+         "id": "app_hist_w1_ht2",
+         "tool": "History Taking",
+         "text": "SOCRATES",
+         "mins": 15
+        },
+        {
+         "id": "app_hist_w1_ht3",
+         "tool": "History Taking",
+         "text": "Review of systems",
+         "mins": 15
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Everyday presentations",
+       "steps": [
+        {
+         "id": "app_hist_w2_ht4",
+         "tool": "History Taking",
+         "text": "Abdominal pain",
+         "mins": 25
+        },
+        {
+         "id": "app_hist_w2_ht5",
+         "tool": "History Taking",
+         "text": "Back pain",
+         "mins": 20
+        },
+        {
+         "id": "app_hist_w2_ht6",
+         "tool": "History Taking",
+         "text": "Headache",
+         "mins": 20
+        },
+        {
+         "id": "app_hist_w2_place3",
+         "tool": "On Placement",
+         "text": "Talking to patients",
+         "mins": 15,
+         "where": "Learn › On Placement › First year",
+         "href": "placement-year-1.html"
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · The record",
+       "steps": [
+        {
+         "id": "app_hist_w3_epcr1",
+         "tool": "ePCR Practice",
+         "text": "Role-play one call, then compare the record with your own notes",
+         "mins": 30
+        },
+        {
+         "id": "app_hist_w3_epcr2",
+         "tool": "ePCR Practice",
+         "text": "A second role-play, using the tips from the first",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "app_hist_w3_ht7",
+         "tool": "History Taking",
+         "text": "Abdominal pain: the section on how to document",
+         "mins": 15
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · The handover",
+       "steps": [
+        {
+         "id": "app_hist_w4_place4",
+         "tool": "On Placement",
+         "text": "ATMIST — pre-alert and handover",
+         "mins": 15,
+         "where": "Learn › On Placement › Second year",
+         "href": "placement-year-2.html"
+        },
+        {
+         "id": "app_hist_w4_atmist1",
+         "tool": "ATMIST/SBAR",
+         "text": "Build 3 pre-alerts from scenarios you have done",
+         "mins": 40,
+         "target": true
+        },
+        {
+         "id": "app_hist_w4_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 incidents through to Handover",
+         "mins": 75,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · Prove it",
+       "steps": [
+        {
+         "id": "app_hist_w5_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 3 abdominal incidents",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "app_hist_w5_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one handover you gave or heard on shift",
+         "mins": 20
+        },
+        {
+         "id": "app_hist_w5_check1",
+         "quiz": "app_hist",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on history, records and handover",
+         "mins": 15
+        },
+        {
+         "id": "app_hist_w5_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "app_reason",
+     "title": "Reasoning and differentials",
+     "when": "Suggested: about 5 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · Pattern recognition",
+       "steps": [
+        {
+         "id": "app_reason_w1_place1",
+         "tool": "On Placement",
+         "text": "Spot the pattern",
+         "mins": 15,
+         "where": "Learn › On Placement › Second year",
+         "href": "placement-year-2.html"
+        },
+        {
+         "id": "app_reason_w1_place2",
+         "tool": "On Placement",
+         "text": "The differential mindset",
+         "mins": 15,
+         "where": "Learn › On Placement › Second year",
+         "href": "placement-year-2.html"
+        },
+        {
+         "id": "app_reason_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Things That Catch Paramedics Out deck: first session",
+         "mins": 15
+        },
+        {
+         "id": "app_reason_w1_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve 3 easy cases",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · The differential mindset",
+       "steps": [
+        {
+         "id": "app_reason_w2_diff1",
+         "tool": "Differentials",
+         "text": "Chest pain with three different sets of vital signs",
+         "mins": 15
+        },
+        {
+         "id": "app_reason_w2_diff2",
+         "tool": "Differentials",
+         "text": "Breathlessness with three different sets of vital signs",
+         "mins": 15
+        },
+        {
+         "id": "app_reason_w2_diff3",
+         "tool": "Differentials",
+         "text": "Collapse with three different sets of vital signs",
+         "mins": 15
+        },
+        {
+         "id": "app_reason_w2_clue2",
+         "tool": "Clue Hunt",
+         "text": "Solve easy cases until you have done all 10",
+         "mins": 60,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Practise",
+       "steps": [
+        {
+         "id": "app_reason_w3_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 4 incidents from four categories, writing down three possible causes before your working impression",
+         "mins": 100,
+         "target": true
+        },
+        {
+         "id": "app_reason_w3_clue3",
+         "tool": "Clue Hunt",
+         "text": "Solve 3 intermediate cases",
+         "mins": 35,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Practise harder",
+       "steps": [
+        {
+         "id": "app_reason_w4_clue4",
+         "tool": "Clue Hunt",
+         "text": "Solve 3 more intermediate cases",
+         "mins": 35,
+         "target": true
+        },
+        {
+         "id": "app_reason_w4_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 2 cases from any category, Introduction level",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "app_reason_w4_fc2",
+         "tool": "Flash Cards",
+         "text": "Things That Catch Paramedics Out deck: two more sessions",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · Prove it",
+       "steps": [
+        {
+         "id": "app_reason_w5_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 3 incidents you have not done before",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "app_reason_w5_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call where your first impression was wrong",
+         "mins": 20
+        },
+        {
+         "id": "app_reason_w5_check1",
+         "quiz": "app_reason",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on reasoning and thinking traps",
+         "mins": 15
+        },
+        {
+         "id": "app_reason_w5_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "app_clinical",
+     "title": "Neurological, sepsis and special groups",
+     "when": "Suggested: about 6 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · The nervous system",
+       "steps": [
+        {
+         "id": "app_clinical_w1_ht1",
+         "tool": "History Taking",
+         "text": "Stroke symptoms",
+         "mins": 25
+        },
+        {
+         "id": "app_clinical_w1_ht2",
+         "tool": "History Taking",
+         "text": "Seizure",
+         "mins": 20
+        },
+        {
+         "id": "app_clinical_w1_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 neurological incidents",
+         "mins": 75,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Sepsis",
+       "steps": [
+        {
+         "id": "app_clinical_w2_place1",
+         "tool": "On Placement",
+         "text": "Red flags and safety netting",
+         "mins": 15,
+         "where": "Learn › On Placement › Second year",
+         "href": "placement-year-2.html"
+        },
+        {
+         "id": "app_clinical_w2_ht3",
+         "tool": "History Taking",
+         "text": "Generally unwell older adult",
+         "mins": 25
+        },
+        {
+         "id": "app_clinical_w2_bloods1",
+         "tool": "Understanding Bloods",
+         "text": "Lactate and White Cell Count",
+         "mins": 20
+        },
+        {
+         "id": "app_clinical_w2_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 sepsis and infection cases, Introduction level",
+         "mins": 45,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Children",
+       "steps": [
+        {
+         "id": "app_clinical_w3_ht4",
+         "tool": "History Taking",
+         "text": "Unwell child",
+         "mins": 25
+        },
+        {
+         "id": "app_clinical_w3_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 3 paediatric incidents",
+         "mins": 75,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Pregnancy",
+       "steps": [
+        {
+         "id": "app_clinical_w4_ht5",
+         "tool": "History Taking",
+         "text": "Pregnancy problems",
+         "mins": 25
+        },
+        {
+         "id": "app_clinical_w4_scen3",
+         "tool": "Scenarios",
+         "text": "Complete 3 obstetric incidents",
+         "mins": 75,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · Mental health",
+       "steps": [
+        {
+         "id": "app_clinical_w5_ht6",
+         "tool": "History Taking",
+         "text": "Mental health crisis",
+         "mins": 25
+        },
+        {
+         "id": "app_clinical_w5_place2",
+         "tool": "On Placement",
+         "text": "The reluctant patient",
+         "mins": 15,
+         "where": "Learn › On Placement › Second year",
+         "href": "placement-year-2.html"
+        },
+        {
+         "id": "app_clinical_w5_scen4",
+         "tool": "Scenarios",
+         "text": "Complete 2 mental health incidents",
+         "mins": 50,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 6 · Prove it",
+       "steps": [
+        {
+         "id": "app_clinical_w6_sa2",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 neurological cases, Introduction level",
+         "mins": 45,
+         "target": true
+        },
+        {
+         "id": "app_clinical_w6_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call from this block’s patient groups",
+         "mins": 20
+        },
+        {
+         "id": "app_clinical_w6_check1",
+         "quiz": "app_clinical",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on neurological patients, sepsis and special groups",
+         "mins": 15
+        },
+        {
+         "id": "app_clinical_w6_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "app_decide",
+     "title": "Decisions, human factors and major incidents",
+     "when": "Suggested: about 5 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · Owning the decision",
+       "steps": [
+        {
+         "id": "app_decide_w1_place1",
+         "tool": "On Placement",
+         "text": "Becoming the decision-maker",
+         "mins": 10,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "app_decide_w1_place2",
+         "tool": "On Placement",
+         "text": "Stay or go",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "app_decide_w1_place3",
+         "tool": "On Placement",
+         "text": "What am I missing?",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "app_decide_w1_place4",
+         "tool": "On Placement",
+         "text": "Fixation error",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Practise",
+       "steps": [
+        {
+         "id": "app_decide_w2_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 4 incidents at NQP level, deciding stay or go before you read the feedback",
+         "mins": 100,
+         "target": true
+        },
+        {
+         "id": "app_decide_w2_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve 3 hard cases",
+         "mins": 45,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Human factors",
+       "steps": [
+        {
+         "id": "app_decide_w3_place5",
+         "tool": "On Placement",
+         "text": "Cognitive overload",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "app_decide_w3_place6",
+         "tool": "On Placement",
+         "text": "The deliberate reset",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "app_decide_w3_place7",
+         "tool": "On Placement",
+         "text": "Human factors on the road",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "app_decide_w3_inquest1",
+         "tool": "Lessons from Inquests",
+         "text": "Work through this month’s case and save your reflection",
+         "mins": 30
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Major incidents",
+       "steps": [
+        {
+         "id": "app_decide_w4_mi1",
+         "tool": "Major Incident Training",
+         "text": "Ten Second Triage in Guided mode: complete 2 incidents",
+         "mins": 30
+        },
+        {
+         "id": "app_decide_w4_mi2",
+         "tool": "Major Incident Training",
+         "text": "Ten Second Triage in Hard Mode: complete 2 incidents",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "app_decide_w4_mi3",
+         "tool": "Major Incident Training",
+         "text": "MITT in Guided mode: one incident",
+         "mins": 25
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · Prove it",
+       "steps": [
+        {
+         "id": "app_decide_w5_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 3 more incidents at NQP level",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "app_decide_w5_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one decision you would make differently now",
+         "mins": 20
+        },
+        {
+         "id": "app_decide_w5_check1",
+         "quiz": "app_decide",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on decisions, human factors and major incidents",
+         "mins": 15
+        },
+        {
+         "id": "app_decide_w5_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "app_epa",
+     "title": "Evidence and end-point assessment",
+     "when": "Suggested: about 5 weeks",
+     "weeks": [
+      {
+       "title": "Week 1 · Law, ethics and your record",
+       "steps": [
+        {
+         "id": "app_epa_w1_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Open your Activity Log and Certificates and note what you have for each area of practice",
+         "mins": 15
+        },
+        {
+         "id": "app_epa_w1_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 law, ethics and professional practice cases, Introduction level",
+         "mins": 45,
+         "target": true
+        },
+        {
+         "id": "app_epa_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Professional Practice deck: finish a session with 80% or more",
+         "mins": 20,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Advanced cases",
+       "steps": [
+        {
+         "id": "app_epa_w2_sa2",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 law, ethics and professional practice cases, Advanced level",
+         "mins": 50,
+         "target": true
+        },
+        {
+         "id": "app_epa_w2_sa3",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 Advanced cases from the clinical category you find hardest",
+         "mins": 50,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Talking through your practice",
+       "steps": [
+        {
+         "id": "app_epa_w3_interview1",
+         "tool": "Interview Prep",
+         "text": "Take the tour, then NHS Trust Interview, Competency: answer 5 questions out loud",
+         "mins": 30
+        },
+        {
+         "id": "app_epa_w3_interview2",
+         "tool": "Interview Prep",
+         "text": "NHS Trust Interview, Clinical: answer 5 questions out loud",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "app_epa_w3_osce1",
+         "tool": "OSCE Practice",
+         "text": "One system of your choice in Examiner Mode, marking yourself",
+         "mins": 40
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Pulling it together",
+       "steps": [
+        {
+         "id": "app_epa_w4_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief 2 calls you could talk about as examples of your practice",
+         "mins": 40,
+         "target": true
+        },
+        {
+         "id": "app_epa_w4_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 incidents at NQP level",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "app_epa_w4_ready1",
+         "tool": "Readiness Score",
+         "text": "Retake and compare with your baseline",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · End of programme check",
+       "steps": [
+        {
+         "id": "app_epa_w5_check1",
+         "quiz": "app_epa",
+         "tool": "Checkpoint quiz",
+         "text": "End of programme: 30 questions across all nine blocks",
+         "mins": 25
+        },
+        {
+         "id": "app_epa_w5_debrief2",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief the call that has shaped you most as a clinician",
+         "mins": 20
+        },
+        {
+         "id": "app_epa_w5_cpd2",
+         "tool": "CPD Portfolio",
+         "text": "Export your CPD report for your portfolio",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "This path is Paramind’s own suggested order of study. It has not been mapped to the apprenticeship standard, so follow your training provider’s programme first."
   },
   {
    "id": "nqp",
