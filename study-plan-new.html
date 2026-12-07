@@ -92,6 +92,7 @@
         .sp-chip { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; border-radius: var(--radius-full); padding: 0.1875rem 0.5rem; white-space: nowrap; }
         .sp-chip.now { background: #1F7383; color: #fff; }
         .sp-chip.tgt { background: #E4F5E6; color: #1E5E27; }
+        .sp-chip.adv { background: #12303A; color: #fff; }
         .sp-chip.soon { background: #E6E3F7; color: #3F2F8C; }
         .sp-bar { height: 6px; background: #D5E3E7; }
         .sp-bar i { display: block; height: 100%; background: #2E8B3A; transition: width 0.3s; }
@@ -141,7 +142,7 @@
 </div>
 
 <!-- Study Plan content (data only) -->
-<script src="js/study-plan-data.js?v=7"></script>
+<script src="js/study-plan-data.js?v=8"></script>
 
 <script>
 /* ==================== STUDY PLAN ====================
@@ -291,6 +292,7 @@
              '<span class="what">' + esc(s.text) + '</span>' +
              '<span class="meta">' + s.mins + ' min' +
              (s.target ? '<span class="sp-chip tgt">Target</span>' : '') +
+             (s.adv ? '<span class="sp-chip adv">Advanced</span>' : '') +
              (soon ? '<span class="sp-chip soon">Coming soon</span>' : '') +
              (s.quiz ? '<span>' + (on ? 'Passed' : 'Ticks itself when you pass') + '</span>' : '') + '</span></label>';
         h += '<button type="button" class="sp-how" data-act="help" data-id="' + esc(s.id) + '" aria-expanded="' + open + '">How</button>';
@@ -298,6 +300,7 @@
             h += '<div class="sp-howp">' +
                  '<div><b>Where to find it</b>' + esc(s.where || tool.where || '') + '</div>' +
                  '<div><b>What to do</b>' + esc(tool.how || '') + '</div>' +
+                 (s.adv ? '<div><b>Set the level</b>Choose Advanced on the level switch, or tap Go deeper where the tool has that button.</div>' : '') +
                  '<div><b>Tick it when</b>' + esc(tool.done || '') + '</div>' +
                  (href && !soon ? '<a class="sp-pill teal" href="' + esc(href) + '">' + esc(openLabel(s)) + '</a>' : '') +
                  '</div>';
@@ -342,7 +345,7 @@
         var pct = total ? Math.round(done / total * 100) : 0;
         var h = '';
 
-        h += '<div class="sp-banner test"><strong>Test version.</strong> Year 1, Year 2, Year 3, Apprenticeship and NQP are ready, and every block ends with a checkpoint quiz. Quiz questions outside Year 1 are still being checked.</div>';
+        h += '<div class="sp-banner test"><strong>Test version.</strong> All six paths are ready, and every block ends with a checkpoint quiz. Quiz questions outside Year 1 are still being checked.</div>';
         if (UI.saveError) h += '<div class="sp-banner err" role="alert">' + esc(UI.saveError) + '</div>';
         if (p.note) h += '<div class="sp-banner note">' + esc(p.note) + '</div>';
 

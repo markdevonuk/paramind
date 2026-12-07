@@ -7374,6 +7374,1547 @@ window.STUDY_CHECKPOINTS = {
     "why": "Your wellbeing is part of your fitness to practise."
    }
   ]
+ },
+ "reg_cardiac": {
+  "title": "Cardiac: beyond the basics",
+  "path": "Registered paramedic",
+  "stepId": "reg_cardiac_w4_check1",
+  "questions": [
+   {
+    "q": "ST depression in V1 to V3 with tall R waves should make you think of:",
+    "options": [
+     "A normal variant",
+     "A posterior infarct",
+     "Pericarditis",
+     "A paced rhythm"
+    ],
+    "answer": 1,
+    "why": "These are the mirror image of ST elevation in the posterior wall."
+   },
+   {
+    "q": "An inferior STEMI pattern should prompt you to consider involvement of the:",
+    "options": [
+     "Right ventricle",
+     "Left atrium",
+     "Aortic valve",
+     "Pericardium"
+    ],
+    "answer": 0,
+    "why": "The right ventricle often shares the blood supply of the inferior wall."
+   },
+   {
+    "q": "ST elevation in aVR with widespread ST depression elsewhere suggests:",
+    "options": [
+     "A benign pattern",
+     "Hyperkalaemia",
+     "A lead placement error only",
+     "Severe ischaemia from left main or multi-vessel disease"
+    ],
+    "answer": 3,
+    "why": "It is a high-risk pattern that is easy to overlook."
+   },
+   {
+    "q": "What are the Sgarbossa criteria used for?",
+    "options": [
+     "Grading heart failure",
+     "Diagnosing atrial fibrillation",
+     "Recognising an infarct when left bundle branch block is present",
+     "Measuring the QT interval"
+    ],
+    "answer": 2,
+    "why": "Left bundle branch block hides the usual signs, so separate criteria are needed."
+   },
+   {
+    "q": "A patient is now pain-free, with biphasic or deeply inverted T waves in V2 and V3. This pattern warns of:",
+    "options": [
+     "Pericarditis",
+     "A critical narrowing in a major coronary artery",
+     "A normal recovery",
+     "Low potassium"
+    ],
+    "answer": 1,
+    "why": "It is a warning pattern seen between episodes of pain."
+   },
+   {
+    "q": "As potassium rises, in what order do ECG changes typically appear?",
+    "options": [
+     "Peaked T waves, then flattened P waves and a long PR, then a wide QRS",
+     "Wide QRS, then peaked T waves, then short PR",
+     "ST elevation, then Q waves",
+     "Delta waves, then short PR"
+    ],
+    "answer": 0,
+    "why": "Recognising the early changes matters because the later ones are close to arrest."
+   },
+   {
+    "q": "Why is Mobitz type II more concerning than Mobitz type I?",
+    "options": [
+     "It is faster",
+     "It is always painful",
+     "It only occurs in athletes",
+     "The block is lower in the conducting system and can progress to complete heart block"
+    ],
+    "answer": 3,
+    "why": "It can deteriorate suddenly."
+   },
+   {
+    "q": "A very fast, irregular, broad-complex tachycardia in a patient with known WPW suggests:",
+    "options": [
+     "Sinus tachycardia",
+     "Ventricular fibrillation",
+     "Atrial fibrillation conducted down the extra pathway",
+     "Atrial flutter with block"
+    ],
+    "answer": 2,
+    "why": "It is a dangerous combination that is easily mistaken for something else."
+   },
+   {
+    "q": "Which of these can lengthen the QT interval?",
+    "options": [
+     "A high blood sugar",
+     "Certain medicines and low potassium or magnesium",
+     "A fever",
+     "Exercise"
+    ],
+    "answer": 1,
+    "why": "A long QT raises the risk of torsades de pointes."
+   },
+   {
+    "q": "A troponin taken soon after the onset of pain is normal. This means:",
+    "options": [
+     "A heart attack is not excluded",
+     "A heart attack is excluded",
+     "The sample was faulty",
+     "The pain is muscular"
+    ],
+    "answer": 0,
+    "why": "Troponin takes time to rise after heart muscle is injured."
+   },
+   {
+    "q": "Breathlessness that wakes a patient at night and eases on sitting up suggests:",
+    "options": [
+     "Asthma",
+     "Anxiety",
+     "A chest infection",
+     "Heart failure"
+    ],
+    "answer": 3,
+    "why": "Breathlessness lying flat and waking breathless at night are classic features."
+   },
+   {
+    "q": "Which finding supports aortic dissection?",
+    "options": [
+     "A normal ECG",
+     "Pain on swallowing",
+     "A marked difference in blood pressure between the arms",
+     "Wheeze"
+    ],
+    "answer": 2,
+    "why": "A pressure or pulse difference between the arms is a recognised sign."
+   },
+   {
+    "q": "What is the commonest ECG finding in a pulmonary embolism?",
+    "options": [
+     "Complete heart block",
+     "Sinus tachycardia",
+     "ST elevation in all leads",
+     "A delta wave"
+    ],
+    "answer": 1,
+    "why": "The textbook pattern is uncommon. A fast sinus rhythm is the usual finding."
+   },
+   {
+    "q": "Widespread, saddle-shaped ST elevation with pain that eases on sitting forward suggests:",
+    "options": [
+     "Pericarditis",
+     "An inferior infarct",
+     "Hyperkalaemia",
+     "Bundle branch block"
+    ],
+    "answer": 0,
+    "why": "The ST elevation does not follow a single coronary territory."
+   },
+   {
+    "q": "Which combination suggests cardiogenic shock?",
+    "options": [
+     "Warm skin and a bounding pulse",
+     "A fever and a rash",
+     "A slow pulse and high blood pressure",
+     "Low blood pressure, cold clammy skin and signs of a failing heart"
+    ],
+    "answer": 3,
+    "why": "The pump is failing, so perfusion falls despite adequate volume."
+   }
+  ]
+ },
+ "reg_resp": {
+  "title": "Respiratory: beyond the basics",
+  "path": "Registered paramedic",
+  "stepId": "reg_resp_w4_check1",
+  "questions": [
+   {
+    "q": "Type 1 respiratory failure is:",
+    "options": [
+     "High oxygen with high carbon dioxide",
+     "Low oxygen with a normal or low carbon dioxide",
+     "Low oxygen with high carbon dioxide",
+     "Normal oxygen with high carbon dioxide"
+    ],
+    "answer": 1,
+    "why": "Type 1 is a failure of oxygenation."
+   },
+   {
+    "q": "Type 2 respiratory failure is:",
+    "options": [
+     "Low oxygen with a high carbon dioxide",
+     "Low oxygen with a low carbon dioxide",
+     "High oxygen with a low carbon dioxide",
+     "Normal gases"
+    ],
+    "answer": 0,
+    "why": "Type 2 is a failure of ventilation, so carbon dioxide builds up."
+   },
+   {
+    "q": "A low pH with a high PaCO₂ is:",
+    "options": [
+     "Metabolic acidosis",
+     "Metabolic alkalosis",
+     "Respiratory alkalosis",
+     "Respiratory acidosis"
+    ],
+    "answer": 3,
+    "why": "Carbon dioxide is retained and the blood becomes acidic."
+   },
+   {
+    "q": "A low pH with a low bicarbonate is:",
+    "options": [
+     "Respiratory acidosis",
+     "Respiratory alkalosis",
+     "Metabolic acidosis",
+     "Metabolic alkalosis"
+    ],
+    "answer": 2,
+    "why": "The problem is metabolic, not in the lungs."
+   },
+   {
+    "q": "A patient with a metabolic acidosis is breathing fast and deeply. Why?",
+    "options": [
+     "They are anxious",
+     "The body is blowing off carbon dioxide to compensate",
+     "They are in pain",
+     "The airway is blocked"
+    ],
+    "answer": 1,
+    "why": "Fast breathing with normal saturations can be compensation, not a lung problem."
+   },
+   {
+    "q": "Deep, sighing breathing in a drowsy patient with a high blood sugar is called:",
+    "options": [
+     "Kussmaul breathing",
+     "Cheyne-Stokes breathing",
+     "Agonal breathing",
+     "Stridor"
+    ],
+    "answer": 0,
+    "why": "It is the breathing pattern of a severe metabolic acidosis."
+   },
+   {
+    "q": "Which set of findings suggests a tension pneumothorax?",
+    "options": [
+     "Wheeze and a cough",
+     "A fever and crackles",
+     "Pain on swallowing",
+     "Severe distress, absent breath sounds on one side and a falling blood pressure"
+    ],
+    "answer": 3,
+    "why": "Tracheal deviation is a late sign and should not be waited for."
+   },
+   {
+    "q": "When can a pulse oximeter read falsely normal?",
+    "options": [
+     "In bright light",
+     "In anaemia only",
+     "In carbon monoxide poisoning",
+     "After exercise"
+    ],
+    "answer": 2,
+    "why": "It cannot tell oxygen from carbon monoxide on haemoglobin."
+   },
+   {
+    "q": "When is a pulse oximeter reading unreliable?",
+    "options": [
+     "When the patient is talking",
+     "When the fingers are cold and poorly perfused",
+     "When the patient is sitting up",
+     "When the room is quiet"
+    ],
+    "answer": 1,
+    "why": "A poor trace gives a number that cannot be trusted."
+   },
+   {
+    "q": "In a pulmonary embolism, the affected lung is:",
+    "options": [
+     "Ventilated but not perfused",
+     "Perfused but not ventilated",
+     "Neither",
+     "Collapsed"
+    ],
+    "answer": 0,
+    "why": "Air reaches the alveoli but blood does not."
+   },
+   {
+    "q": "Why does hyperventilation cause tingling in the hands and around the mouth?",
+    "options": [
+     "Low oxygen",
+     "High potassium",
+     "Low blood sugar",
+     "A low carbon dioxide makes the blood more alkaline"
+    ],
+    "answer": 3,
+    "why": "The symptom is real and has a physiological cause, but other causes must be excluded first."
+   },
+   {
+    "q": "An older patient is wheezy, with swollen ankles and a history of heart disease. The wheeze may be due to:",
+    "options": [
+     "Asthma only",
+     "An allergy",
+     "Fluid in the lungs from heart failure",
+     "A foreign body"
+    ],
+    "answer": 2,
+    "why": "Not all wheeze is airway disease."
+   },
+   {
+    "q": "On a capnography trace, a sloping “shark fin” shape suggests:",
+    "options": [
+     "A normal airway",
+     "Narrowed lower airways",
+     "A cardiac arrest",
+     "Hyperventilation"
+    ],
+    "answer": 1,
+    "why": "Air is leaving the lungs slowly and unevenly."
+   },
+   {
+    "q": "An exhausted patient with severe asthma becomes quiet with a falling breathing rate. This is:",
+    "options": [
+     "A sign of impending respiratory arrest",
+     "An improvement",
+     "Normal tiredness",
+     "A response to rest"
+    ],
+    "answer": 0,
+    "why": "Tiring is a danger sign, not a recovery."
+   },
+   {
+    "q": "Which is a recognised risk factor for a pulmonary embolism?",
+    "options": [
+     "A low-salt diet",
+     "Recent exercise",
+     "Hay fever",
+     "Recent surgery or immobility"
+    ],
+    "answer": 3,
+    "why": "Others include pregnancy, cancer and a previous clot."
+   }
+  ]
+ },
+ "reg_neuro": {
+  "title": "Neurological",
+  "path": "Registered paramedic",
+  "stepId": "reg_neuro_w4_check1",
+  "questions": [
+   {
+    "q": "Which symptoms suggest a stroke at the back of the brain?",
+    "options": [
+     "Arm weakness and facial droop only",
+     "Dizziness, double vision, slurred speech and unsteadiness",
+     "Chest pain",
+     "A rash"
+    ],
+    "answer": 1,
+    "why": "These strokes are often missed because FAST can be negative."
+   },
+   {
+    "q": "What is the main limitation of the FAST test?",
+    "options": [
+     "It misses strokes that do not affect the face, arm or speech",
+     "It takes too long",
+     "It needs equipment",
+     "It only works in older people"
+    ],
+    "answer": 0,
+    "why": "A negative FAST does not exclude a stroke."
+   },
+   {
+    "q": "Which of these can mimic a stroke?",
+    "options": [
+     "A sprained ankle",
+     "A cold",
+     "Indigestion",
+     "Low blood sugar, seizure, migraine and infection"
+    ],
+    "answer": 3,
+    "why": "Considering the mimics is part of every stroke assessment."
+   },
+   {
+    "q": "What is Todd’s paresis?",
+    "options": [
+     "Weakness before a seizure",
+     "A type of stroke",
+     "Temporary weakness after a seizure",
+     "A spinal injury"
+    ],
+    "answer": 2,
+    "why": "It can look like a stroke and resolves with time."
+   },
+   {
+    "q": "Which three signs together suggest rising pressure inside the skull?",
+    "options": [
+     "Fever, rash and neck stiffness",
+     "High blood pressure, a slow pulse and irregular breathing",
+     "Low blood pressure, a fast pulse and fever",
+     "Wheeze, cough and fever"
+    ],
+    "answer": 1,
+    "why": "This is a late and serious sign."
+   },
+   {
+    "q": "After a head injury a patient is briefly knocked out, recovers, then deteriorates. This “lucid interval” suggests:",
+    "options": [
+     "A bleed between the skull and its lining",
+     "A simple concussion",
+     "A faint",
+     "Migraine"
+    ],
+    "answer": 0,
+    "why": "An arterial bleed can build up after an apparent recovery."
+   },
+   {
+    "q": "An older patient on blood-thinning medicine becomes gradually confused two weeks after a minor fall. What should be considered?",
+    "options": [
+     "Dementia",
+     "A urine infection only",
+     "Dehydration",
+     "A slow bleed over the surface of the brain"
+    ],
+    "answer": 3,
+    "why": "A subdural bleed can develop over days or weeks after a trivial injury."
+   },
+   {
+    "q": "A patient cannot wrinkle their forehead on the same side as a facial droop. This suggests:",
+    "options": [
+     "A stroke",
+     "A migraine",
+     "A problem with the facial nerve itself",
+     "A dental problem"
+    ],
+    "answer": 2,
+    "why": "A stroke usually spares the forehead, but a full assessment is still needed."
+   },
+   {
+    "q": "How does delirium differ from dementia?",
+    "options": [
+     "It is permanent",
+     "It comes on quickly and fluctuates",
+     "It only affects memory",
+     "It never has a cause"
+    ],
+    "answer": 1,
+    "why": "Delirium is acute and usually has a treatable cause."
+   },
+   {
+    "q": "Back pain with loss of bladder control and numbness around the saddle area suggests:",
+    "options": [
+     "Cauda equina syndrome",
+     "A muscle strain",
+     "Sciatica",
+     "A kidney stone"
+    ],
+    "answer": 0,
+    "why": "It is an emergency."
+   },
+   {
+    "q": "A patient with cancer has new back pain and leg weakness. What must be considered?",
+    "options": [
+     "A pulled muscle",
+     "Arthritis",
+     "A urine infection",
+     "Compression of the spinal cord"
+    ],
+    "answer": 3,
+    "why": "It is an emergency, because function lost may not return."
+   },
+   {
+    "q": "A sudden, severe headache with neck stiffness suggests:",
+    "options": [
+     "Tension headache",
+     "Sinusitis",
+     "Bleeding around the brain",
+     "Dehydration"
+    ],
+    "answer": 2,
+    "why": "A thunderclap headache is a bleed until proven otherwise."
+   },
+   {
+    "q": "Fever, headache, neck stiffness and a non-blanching rash suggest:",
+    "options": [
+     "Migraine",
+     "Meningococcal disease",
+     "A stroke",
+     "Heat exhaustion"
+    ],
+    "answer": 1,
+    "why": "This is time-critical."
+   },
+   {
+    "q": "In the Glasgow Coma Scale, which part best predicts outcome?",
+    "options": [
+     "The motor score",
+     "The eye score",
+     "The verbal score",
+     "None of them"
+    ],
+    "answer": 0,
+    "why": "The motor response carries the most information."
+   },
+   {
+    "q": "When does a seizure become status epilepticus?",
+    "options": [
+     "After 1 minute",
+     "After 30 seconds",
+     "Only after an hour",
+     "When it lasts over 5 minutes or recurs without recovery"
+    ],
+    "answer": 3,
+    "why": "It will not usually stop on its own."
+   }
+  ]
+ },
+ "reg_sepsis": {
+  "title": "Sepsis and infection",
+  "path": "Registered paramedic",
+  "stepId": "reg_sepsis_w4_check1",
+  "questions": [
+   {
+    "q": "How is sepsis defined?",
+    "options": [
+     "Any infection with a fever",
+     "Life-threatening organ dysfunction caused by the body’s response to infection",
+     "A positive blood test",
+     "A rash with infection"
+    ],
+    "answer": 1,
+    "why": "The harm comes from the response, not only the organism."
+   },
+   {
+    "q": "In a patient with suspected infection, a NEWS2 score of 5 or more should make you:",
+    "options": [
+     "Think sepsis",
+     "Feel reassured",
+     "Stop monitoring",
+     "Assume a viral illness"
+    ],
+    "answer": 0,
+    "why": "The score is a prompt to look for sepsis."
+   },
+   {
+    "q": "A lactate above 2 mmol/L in a patient with infection is:",
+    "options": [
+     "Normal",
+     "Reassuring",
+     "A sign of dehydration only",
+     "A red flag"
+    ],
+    "answer": 3,
+    "why": "It indicates the tissues are short of oxygen."
+   },
+   {
+    "q": "What defines septic shock?",
+    "options": [
+     "A high temperature",
+     "A fast pulse alone",
+     "Low blood pressure that persists, with a raised lactate",
+     "A rash"
+    ],
+    "answer": 2,
+    "why": "It carries a much higher risk of death."
+   },
+   {
+    "q": "A patient with severe sepsis may have a white cell count that is:",
+    "options": [
+     "Always high",
+     "High or low",
+     "Always normal",
+     "Unmeasurable"
+    ],
+    "answer": 1,
+    "why": "A low count can signal an overwhelmed immune system."
+   },
+   {
+    "q": "A patient on chemotherapy has a temperature of 38°C and feels well. This is:",
+    "options": [
+     "An emergency",
+     "Expected",
+     "Minor",
+     "Reassuring"
+    ],
+    "answer": 0,
+    "why": "With few white cells, infection can progress very fast."
+   },
+   {
+    "q": "Why might a patient on long-term steroids have a serious infection without a fever?",
+    "options": [
+     "They cannot get infections",
+     "They always have a fever",
+     "Steroids cure infection",
+     "The medicine blunts the body’s usual response"
+    ],
+    "answer": 3,
+    "why": "The usual warning signs may be missing."
+   },
+   {
+    "q": "For how long after giving birth does a woman remain at higher risk of sepsis?",
+    "options": [
+     "24 hours",
+     "One week",
+     "About six weeks",
+     "One year"
+    ],
+    "answer": 2,
+    "why": "Infection in or after pregnancy can deteriorate quickly."
+   },
+   {
+    "q": "A patient has severe pain that seems out of proportion to a small area of red skin. What should be considered?",
+    "options": [
+     "A bruise",
+     "A deep, spreading soft tissue infection",
+     "An insect bite",
+     "Sunburn"
+    ],
+    "answer": 1,
+    "why": "Pain out of proportion is the warning sign."
+   },
+   {
+    "q": "A catheterised older adult is newly confused. Which source of infection is likely?",
+    "options": [
+     "The urinary tract",
+     "The ear",
+     "The teeth",
+     "The skin of the hand"
+    ],
+    "answer": 0,
+    "why": "Catheters are a common source of serious infection."
+   },
+   {
+    "q": "A negative base excess on a blood gas indicates:",
+    "options": [
+     "Too much oxygen",
+     "A respiratory alkalosis",
+     "Dehydration",
+     "A metabolic acidosis"
+    ],
+    "answer": 3,
+    "why": "It shows a shortage of base in the blood."
+   },
+   {
+    "q": "Which of these may be the only sign of sepsis in an older adult?",
+    "options": [
+     "A high fever",
+     "A cough",
+     "New confusion or a fall",
+     "A rash"
+    ],
+    "answer": 2,
+    "why": "Older adults often present without the classic signs."
+   },
+   {
+    "q": "In sepsis, the temperature may be:",
+    "options": [
+     "Only high",
+     "High, normal or low",
+     "Only low",
+     "Unaffected"
+    ],
+    "answer": 1,
+    "why": "A low temperature is a worrying sign."
+   },
+   {
+    "q": "Which skin finding is a red flag for sepsis?",
+    "options": [
+     "Mottled or ashen skin",
+     "A tan",
+     "Dry skin",
+     "Freckles"
+    ],
+    "answer": 0,
+    "why": "It reflects poor blood flow to the skin."
+   },
+   {
+    "q": "Why are repeated observations important in suspected sepsis?",
+    "options": [
+     "They fill time",
+     "They are required once only",
+     "They replace the history",
+     "The trend shows deterioration before a single set does"
+    ],
+    "answer": 3,
+    "why": "Sepsis is a moving picture."
+   }
+  ]
+ },
+ "reg_trauma": {
+  "title": "Trauma",
+  "path": "Registered paramedic",
+  "stepId": "reg_trauma_w4_check1",
+  "questions": [
+   {
+    "q": "In an adult losing blood, which sign appears before the blood pressure falls?",
+    "options": [
+     "A slow pulse",
+     "A rising heart rate",
+     "A fever",
+     "Dilated pupils"
+    ],
+    "answer": 1,
+    "why": "Blood pressure is maintained until a large volume has been lost."
+   },
+   {
+    "q": "Where can large amounts of blood be lost without being seen?",
+    "options": [
+     "The chest, abdomen, pelvis and long bones",
+     "The scalp only",
+     "The hands",
+     "The face"
+    ],
+    "answer": 0,
+    "why": "“On the floor and four more” is the reminder."
+   },
+   {
+    "q": "Why can an older trauma patient look deceptively stable?",
+    "options": [
+     "They feel no pain",
+     "They bleed less",
+     "They heal faster",
+     "Their medicines and physiology can stop the heart rate rising"
+    ],
+    "answer": 3,
+    "why": "A normal pulse does not rule out significant bleeding."
+   },
+   {
+    "q": "What is a flail chest?",
+    "options": [
+     "A single rib fracture",
+     "A collapsed lung",
+     "A segment of chest wall that moves the opposite way on breathing",
+     "A bruised sternum"
+    ],
+    "answer": 2,
+    "why": "Several ribs broken in more than one place leave a free segment."
+   },
+   {
+    "q": "Low blood pressure, distended neck veins and muffled heart sounds suggest:",
+    "options": [
+     "A tension pneumothorax",
+     "Cardiac tamponade",
+     "A flail chest",
+     "Hypothermia"
+    ],
+    "answer": 1,
+    "why": "Blood around the heart stops it filling."
+   },
+   {
+    "q": "After a spinal injury a patient has low blood pressure, a slow pulse and warm skin. This suggests:",
+    "options": [
+     "Neurogenic shock",
+     "Blood loss",
+     "Sepsis",
+     "A faint"
+    ],
+    "answer": 0,
+    "why": "Loss of nerve supply to the vessels and heart gives this pattern."
+   },
+   {
+    "q": "Severe pain in a limb, worse when the muscles are passively stretched, suggests:",
+    "options": [
+     "A bruise",
+     "A sprain",
+     "Cramp",
+     "Compartment syndrome"
+    ],
+    "answer": 3,
+    "why": "Pain out of proportion is the earliest sign."
+   },
+   {
+    "q": "What is the “lethal triad” in major trauma?",
+    "options": [
+     "Pain, fear and blood loss",
+     "Shock, sepsis and stroke",
+     "Hypothermia, acidosis and impaired clotting",
+     "Hypoxia, fever and infection"
+    ],
+    "answer": 2,
+    "why": "Each one makes the others worse."
+   },
+   {
+    "q": "Which of these is a red flag after a head injury?",
+    "options": [
+     "A mild headache",
+     "A falling conscious level or repeated vomiting",
+     "Feeling tired",
+     "A small bruise"
+    ],
+    "answer": 1,
+    "why": "They suggest injury inside the skull."
+   },
+   {
+    "q": "Why is a pelvic fracture so dangerous?",
+    "options": [
+     "It can bleed heavily and invisibly",
+     "It affects walking",
+     "It is always open",
+     "It damages the spine"
+    ],
+    "answer": 0,
+    "why": "The pelvis has a rich blood supply."
+   },
+   {
+    "q": "An older person has a low-energy fall from standing. How should the mechanism be regarded?",
+    "options": [
+     "As trivial",
+     "As irrelevant",
+     "As never serious",
+     "As capable of causing serious injury"
+    ],
+    "answer": 3,
+    "why": "Falls from standing cause much of the major trauma in older adults."
+   },
+   {
+    "q": "In a trauma patient, what is dealt with before the airway?",
+    "options": [
+     "Pain",
+     "The history",
+     "Catastrophic external bleeding",
+     "The temperature"
+    ],
+    "answer": 2,
+    "why": "It kills fastest."
+   },
+   {
+    "q": "Which are the reversible causes most associated with traumatic cardiac arrest?",
+    "options": [
+     "Hyperkalaemia and toxins",
+     "Blood loss, lack of oxygen, tension pneumothorax and tamponade",
+     "Hypothermia and infection",
+     "Stroke and seizure"
+    ],
+    "answer": 1,
+    "why": "They guide the priorities in a traumatic arrest."
+   },
+   {
+    "q": "What does the mechanism of injury give you?",
+    "options": [
+     "A prediction of the injuries to look for",
+     "The diagnosis",
+     "The patient’s history",
+     "A pain score"
+    ],
+    "answer": 0,
+    "why": "It directs the assessment."
+   },
+   {
+    "q": "In a tension pneumothorax, tracheal deviation is:",
+    "options": [
+     "The first sign",
+     "Always present",
+     "A sign of improvement",
+     "A late sign"
+    ],
+    "answer": 3,
+    "why": "Waiting for it means waiting too long."
+   }
+  ]
+ },
+ "reg_law": {
+  "title": "Law, ethics and professional practice",
+  "path": "Registered paramedic",
+  "stepId": "reg_law_w4_check1",
+  "questions": [
+   {
+    "q": "Before deciding a person lacks capacity, the Mental Capacity Act requires you to:",
+    "options": [
+     "Ask the family to decide",
+     "Take all practicable steps to help them make the decision",
+     "Wait 24 hours",
+     "Complete a form"
+    ],
+    "answer": 1,
+    "why": "Support to decide comes before any conclusion that they cannot."
+   },
+   {
+    "q": "The capacity test asks whether there is an impairment of the mind or brain, and whether:",
+    "options": [
+     "It makes the person unable to make this decision at this time",
+     "The person is over 65",
+     "The family agrees",
+     "The decision is sensible"
+    ],
+    "answer": 0,
+    "why": "Both parts are needed, and the inability must be caused by the impairment."
+   },
+   {
+    "q": "For an advance decision to refuse life-sustaining treatment to be valid, it must be:",
+    "options": [
+     "Spoken to a relative",
+     "Kept at the GP surgery",
+     "Less than a year old",
+     "In writing, signed and witnessed, and state that it applies even if life is at risk"
+    ],
+    "answer": 3,
+    "why": "It must also apply to the situation in front of you."
+   },
+   {
+    "q": "Who can make health decisions for an adult who lacks capacity?",
+    "options": [
+     "Any next of kin",
+     "The eldest child",
+     "Someone holding a registered health and welfare lasting power of attorney",
+     "A neighbour"
+    ],
+    "answer": 2,
+    "why": "Next of kin have no automatic legal authority to consent."
+   },
+   {
+    "q": "What does a DNACPR decision cover?",
+    "options": [
+     "All treatment",
+     "Cardiopulmonary resuscitation only",
+     "Admission to hospital",
+     "Pain relief"
+    ],
+    "answer": 1,
+    "why": "It does not mean other care is withheld."
+   },
+   {
+    "q": "What is a ReSPECT form?",
+    "options": [
+     "A summary of recommendations for a person’s care in a future emergency",
+     "A complaint form",
+     "A consent form for surgery",
+     "A discharge letter"
+    ],
+    "answer": 0,
+    "why": "It records what matters to the person and what is recommended."
+   },
+   {
+    "q": "A 15-year-old understands a proposed treatment and its risks. Their ability to consent is known as:",
+    "options": [
+     "Parental responsibility",
+     "Best interests",
+     "Implied consent",
+     "Gillick competence"
+    ],
+    "answer": 3,
+    "why": "It is judged for the particular decision."
+   },
+   {
+    "q": "In a negligence claim, the standard of care is judged against:",
+    "options": [
+     "The best clinician in the country",
+     "The patient’s expectations",
+     "A responsible body of practitioners in the same field",
+     "The outcome"
+    ],
+    "answer": 2,
+    "why": "The question is whether the care was reasonable, not whether it was perfect."
+   },
+   {
+    "q": "What power does section 136 of the Mental Health Act give, and to whom?",
+    "options": [
+     "Paramedics may detain a patient",
+     "Police may take a person to a place of safety",
+     "Relatives may detain a patient",
+     "GPs may detain at home"
+    ],
+    "answer": 1,
+    "why": "Paramedics have no power of detention under the Act."
+   },
+   {
+    "q": "When may confidential information be shared without consent?",
+    "options": [
+     "Where there is a risk of serious harm or a legal requirement",
+     "When it is convenient",
+     "When a relative asks",
+     "Never"
+    ],
+    "answer": 0,
+    "why": "The exceptions are specific and should be recorded."
+   },
+   {
+    "q": "What can the HCPC do if a registrant’s fitness to practise is impaired?",
+    "options": [
+     "Nothing",
+     "Issue a fine only",
+     "Refer to the employer only",
+     "Impose conditions, suspend or remove them from the register"
+    ],
+    "answer": 3,
+    "why": "Its purpose is to protect the public."
+   },
+   {
+    "q": "What does the duty of candour require after an incident that caused harm?",
+    "options": [
+     "Silence until an investigation ends",
+     "A report to the police",
+     "Telling the patient, apologising and explaining what will happen next",
+     "A written warning"
+    ],
+    "answer": 2,
+    "why": "An apology is not an admission of liability."
+   },
+   {
+    "q": "An adult with capacity refuses treatment that would save their life. What is the legal position?",
+    "options": [
+     "You may treat anyway",
+     "Their refusal must be respected",
+     "The family decides",
+     "A doctor may overrule"
+    ],
+    "answer": 1,
+    "why": "A capacitous refusal is binding, even when the consequence is death."
+   },
+   {
+    "q": "A patient record is best described as:",
+    "options": [
+     "A legal document",
+     "A private note",
+     "A summary for the crew",
+     "Optional"
+    ],
+    "answer": 0,
+    "why": "It may be used as evidence."
+   },
+   {
+    "q": "You have a safeguarding concern but the adult, who has capacity, does not want it raised. What should guide you?",
+    "options": [
+     "Do nothing",
+     "Tell the neighbours",
+     "Ignore their view",
+     "Respect their wishes unless others are at risk or a serious crime is involved, and seek advice"
+    ],
+    "answer": 3,
+    "why": "Adult safeguarding balances protection with the person’s right to choose."
+   }
+  ]
+ },
+ "reg_human": {
+  "title": "Human factors and decision-making",
+  "path": "Registered paramedic",
+  "stepId": "reg_human_w4_check1",
+  "questions": [
+   {
+    "q": "What does the “Swiss cheese” model show?",
+    "options": [
+     "That one person causes each error",
+     "That harm happens when gaps in several defences line up",
+     "That errors are random",
+     "That equipment is to blame"
+    ],
+    "answer": 1,
+    "why": "Each layer of defence has holes, and harm passes through when they align."
+   },
+   {
+    "q": "What is a latent failure?",
+    "options": [
+     "A weakness built into the system that lies hidden until events expose it",
+     "An error made on scene",
+     "A broken monitor",
+     "A late response"
+    ],
+    "answer": 0,
+    "why": "Rotas, equipment design and training gaps are examples."
+   },
+   {
+    "q": "What is normalisation of deviance?",
+    "options": [
+     "Following the rules",
+     "Reporting errors",
+     "Auditing practice",
+     "Shortcuts becoming accepted because nothing has gone wrong yet"
+    ],
+    "answer": 3,
+    "why": "Each uneventful shortcut makes the next one feel safe."
+   },
+   {
+    "q": "What are the three levels of situational awareness?",
+    "options": [
+     "Look, listen, feel",
+     "Assess, treat, transport",
+     "Notice, understand, think ahead",
+     "Stop, start, continue"
+    ],
+    "answer": 2,
+    "why": "Losing any one of them leaves you reacting, not anticipating."
+   },
+   {
+    "q": "What is automation bias?",
+    "options": [
+     "Distrusting equipment",
+     "Trusting a machine’s output over your own assessment",
+     "Preferring manual methods",
+     "Forgetting to charge devices"
+    ],
+    "answer": 1,
+    "why": "A printed interpretation is an opinion, not a finding."
+   },
+   {
+    "q": "How does stress affect performance?",
+    "options": [
+     "Some arousal helps, but too much makes performance fall",
+     "More is always better",
+     "It has no effect",
+     "It only affects novices"
+    ],
+    "answer": 0,
+    "why": "Performance peaks at moderate arousal and then declines."
+   },
+   {
+    "q": "What does a “sterile” period during a critical task mean?",
+    "options": [
+     "Wearing gloves",
+     "Cleaning equipment",
+     "Working alone",
+     "No conversation unrelated to the task"
+    ],
+    "answer": 3,
+    "why": "It protects attention when the risk is highest."
+   },
+   {
+    "q": "What does the “Safety-II” approach add to learning?",
+    "options": [
+     "More blame",
+     "Fewer reports",
+     "Studying why things usually go right, not only why they go wrong",
+     "More rules"
+    ],
+    "answer": 2,
+    "why": "Most of the time people adapt successfully, and that is worth understanding."
+   },
+   {
+    "q": "Why should the team leader avoid hands-on tasks where possible?",
+    "options": [
+     "It is beneath them",
+     "To keep the overview that nobody else has",
+     "To save energy",
+     "To avoid blame"
+    ],
+    "answer": 1,
+    "why": "Once the leader is task-focused, nobody is watching the whole scene."
+   },
+   {
+    "q": "What is a shared mental model?",
+    "options": [
+     "Everyone holding the same understanding of the situation and the plan",
+     "A training manikin",
+     "A written protocol",
+     "A debrief form"
+    ],
+    "answer": 0,
+    "why": "It is built by saying the plan out loud."
+   },
+   {
+    "q": "What is the PACE structure used for?",
+    "options": [
+     "Triage",
+     "Pain scoring",
+     "Handover",
+     "Escalating a concern: probe, alert, challenge, emergency"
+    ],
+    "answer": 3,
+    "why": "It gives the words for each level of speaking up."
+   },
+   {
+    "q": "What is the effect of fatigue on decision-making?",
+    "options": [
+     "It improves caution",
+     "It has no effect",
+     "It impairs judgement in a way comparable to alcohol",
+     "It only affects reaction time"
+    ],
+    "answer": 2,
+    "why": "The tired clinician is often the last to notice."
+   },
+   {
+    "q": "When investigating an incident, what should the main question be?",
+    "options": [
+     "Who is to blame?",
+     "What in the system allowed this to happen?",
+     "Who reported it?",
+     "How can it be kept quiet?"
+    ],
+    "answer": 1,
+    "why": "Replacing the person rarely removes the risk."
+   },
+   {
+    "q": "What is a cognitive forcing strategy?",
+    "options": [
+     "A deliberate prompt to consider other possibilities",
+     "Working faster",
+     "Following a hunch",
+     "Ignoring guidelines"
+    ],
+    "answer": 0,
+    "why": "“What else could this be?” is the simplest example."
+   },
+   {
+    "q": "Why are checklists most valuable in rare, high-risk situations?",
+    "options": [
+     "They are quick to write",
+     "They impress observers",
+     "They replace teamwork",
+     "Memory is least reliable when stress is high and the task is unfamiliar"
+    ],
+    "answer": 3,
+    "why": "They take the load off memory at the worst moment."
+   }
+  ]
+ },
+ "reg_promo": {
+  "title": "End of path check",
+  "path": "Registered paramedic",
+  "stepId": "reg_promo_w4_check1",
+  "questions": [
+   {
+    "q": "What is clinical governance?",
+    "options": [
+     "A disciplinary process",
+     "The framework through which an organisation is accountable for the quality and safety of its care",
+     "A staffing rota",
+     "A budget"
+    ],
+    "answer": 1,
+    "why": "It covers audit, risk, education, effectiveness and patient involvement."
+   },
+   {
+    "q": "What is the purpose of a clinical audit?",
+    "options": [
+     "To compare practice against a standard and improve it",
+     "To find fault",
+     "To count calls",
+     "To set pay"
+    ],
+    "answer": 0,
+    "why": "The cycle ends with re-audit to check the change worked."
+   },
+   {
+    "q": "What three things does evidence-based practice combine?",
+    "options": [
+     "Opinion, habit and tradition",
+     "Cost, speed and convenience",
+     "Policy, audit and targets",
+     "Best evidence, clinical expertise and the patient’s values"
+    ],
+    "answer": 3,
+    "why": "Evidence alone does not make a decision."
+   },
+   {
+    "q": "Which sits highest in the usual hierarchy of evidence?",
+    "options": [
+     "A case report",
+     "Expert opinion",
+     "A systematic review of good-quality trials",
+     "A single observational study"
+    ],
+    "answer": 2,
+    "why": "It combines the results of many studies."
+   },
+   {
+    "q": "What makes feedback to a student most useful?",
+    "options": [
+     "Being general and delayed",
+     "Being specific, timely and focused on what they did",
+     "Being given in public",
+     "Being only positive"
+    ],
+    "answer": 1,
+    "why": "Feedback a learner can act on is specific."
+   },
+   {
+    "q": "What makes a change in practice more likely to succeed?",
+    "options": [
+     "Explaining why and involving the people affected",
+     "Announcing it by email",
+     "Imposing it quickly",
+     "Keeping the reasons private"
+    ],
+    "answer": 0,
+    "why": "People support what they have helped to shape."
+   },
+   {
+    "q": "What does a PDSA cycle stand for?",
+    "options": [
+     "Prepare, Deliver, Sign, Archive",
+     "Problem, Decision, Solution, Action",
+     "Patient, Diagnosis, Scene, Assessment",
+     "Plan, Do, Study, Act"
+    ],
+    "answer": 3,
+    "why": "It is a way of testing a change on a small scale."
+   },
+   {
+    "q": "When you delegate a task, what do you remain responsible for?",
+    "options": [
+     "Nothing",
+     "Only the paperwork",
+     "The decision to delegate and appropriate supervision",
+     "The other person’s registration"
+    ],
+    "answer": 2,
+    "why": "Delegation does not transfer your accountability for the decision."
+   },
+   {
+    "q": "What should the focus of an incident investigation be?",
+    "options": [
+     "The individual",
+     "The system that allowed it",
+     "The reporter",
+     "The cost"
+    ],
+    "answer": 1,
+    "why": "System causes are where lasting improvement comes from."
+   },
+   {
+    "q": "What does the STAR structure stand for?",
+    "options": [
+     "Situation, Task, Action, Result",
+     "Start, Talk, Act, Review",
+     "Scene, Triage, Assess, Report",
+     "Skills, Training, Aims, Results"
+    ],
+    "answer": 0,
+    "why": "It gives an interview example a clear shape."
+   },
+   {
+    "q": "ST depression in V1 to V3 with tall R waves suggests:",
+    "options": [
+     "Pericarditis",
+     "A normal variant",
+     "Hyperkalaemia",
+     "A posterior infarct"
+    ],
+    "answer": 3,
+    "why": "It is the mirror image of posterior ST elevation."
+   },
+   {
+    "q": "A normal early troponin means:",
+    "options": [
+     "The heart is fine",
+     "The pain is muscular",
+     "A heart attack is not excluded",
+     "No further assessment is needed"
+    ],
+    "answer": 2,
+    "why": "It takes time to rise."
+   },
+   {
+    "q": "A low pH with a high PaCO₂ is:",
+    "options": [
+     "Metabolic acidosis",
+     "Respiratory acidosis",
+     "Respiratory alkalosis",
+     "Metabolic alkalosis"
+    ],
+    "answer": 1,
+    "why": "Carbon dioxide is being retained."
+   },
+   {
+    "q": "A pulse oximeter can read falsely normal in:",
+    "options": [
+     "Carbon monoxide poisoning",
+     "Bright light",
+     "Fever",
+     "Dehydration"
+    ],
+    "answer": 0,
+    "why": "It cannot distinguish carbon monoxide from oxygen."
+   },
+   {
+    "q": "Dizziness, double vision and unsteadiness with a negative FAST may still be:",
+    "options": [
+     "An ear infection only",
+     "Anxiety",
+     "Dehydration",
+     "A stroke at the back of the brain"
+    ],
+    "answer": 3,
+    "why": "FAST misses many of these."
+   },
+   {
+    "q": "High blood pressure, a slow pulse and irregular breathing after a head injury suggest:",
+    "options": [
+     "Blood loss",
+     "Sepsis",
+     "Rising pressure inside the skull",
+     "A faint"
+    ],
+    "answer": 2,
+    "why": "It is a late sign."
+   },
+   {
+    "q": "How is sepsis defined?",
+    "options": [
+     "Any infection",
+     "Life-threatening organ dysfunction caused by the response to infection",
+     "A fever",
+     "A rash"
+    ],
+    "answer": 1,
+    "why": "The response does the damage."
+   },
+   {
+    "q": "A patient on chemotherapy with a fever is:",
+    "options": [
+     "An emergency",
+     "Expected",
+     "Low risk",
+     "Reassuring"
+    ],
+    "answer": 0,
+    "why": "Infection can progress very quickly."
+   },
+   {
+    "q": "Which sign appears before blood pressure falls in a bleeding adult?",
+    "options": [
+     "A slow pulse",
+     "A fever",
+     "Dilated pupils",
+     "A rising heart rate"
+    ],
+    "answer": 3,
+    "why": "Blood pressure is a late sign."
+   },
+   {
+    "q": "Low blood pressure, a slow pulse and warm skin after a spinal injury suggest:",
+    "options": [
+     "Blood loss",
+     "Sepsis",
+     "Neurogenic shock",
+     "Tamponade"
+    ],
+    "answer": 2,
+    "why": "The pattern differs from bleeding."
+   },
+   {
+    "q": "A DNACPR decision covers:",
+    "options": [
+     "All treatment",
+     "CPR only",
+     "Hospital admission",
+     "Pain relief"
+    ],
+    "answer": 1,
+    "why": "Other care continues."
+   },
+   {
+    "q": "Who can consent on behalf of an adult who lacks capacity?",
+    "options": [
+     "Someone with a registered health and welfare lasting power of attorney",
+     "Any relative",
+     "A friend",
+     "A neighbour"
+    ],
+    "answer": 0,
+    "why": "Next of kin have no automatic authority."
+   },
+   {
+    "q": "An adult with capacity refuses life-saving treatment. You must:",
+    "options": [
+     "Treat anyway",
+     "Ask the family",
+     "Call the police",
+     "Respect the refusal"
+    ],
+    "answer": 3,
+    "why": "A capacitous refusal is binding."
+   },
+   {
+    "q": "Who holds the power under section 136 of the Mental Health Act?",
+    "options": [
+     "Paramedics",
+     "GPs",
+     "The police",
+     "Relatives"
+    ],
+    "answer": 2,
+    "why": "It allows removal to a place of safety."
+   },
+   {
+    "q": "What does the Swiss cheese model describe?",
+    "options": [
+     "Individual blame",
+     "Gaps in several defences lining up",
+     "Random error",
+     "Equipment failure"
+    ],
+    "answer": 1,
+    "why": "Harm needs several layers to fail."
+   },
+   {
+    "q": "What is normalisation of deviance?",
+    "options": [
+     "Shortcuts becoming accepted because nothing has gone wrong yet",
+     "Following protocol",
+     "Reporting incidents",
+     "Auditing practice"
+    ],
+    "answer": 0,
+    "why": "It is how risk builds unnoticed."
+   },
+   {
+    "q": "What is automation bias?",
+    "options": [
+     "Distrusting machines",
+     "Preferring manual methods",
+     "Avoiding technology",
+     "Trusting a machine’s output over your own assessment"
+    ],
+    "answer": 3,
+    "why": "The machine’s reading is one piece of information."
+   },
+   {
+    "q": "What should a registrant’s CPD record show?",
+    "options": [
+     "Courses only",
+     "Mandatory training only",
+     "A mix of learning and how it has benefited practice and service users",
+     "Hours worked"
+    ],
+    "answer": 2,
+    "why": "The HCPC looks for variety and effect."
+   },
+   {
+    "q": "What does a mentor owe a struggling student first?",
+    "options": [
+     "A fail",
+     "An honest, early conversation and a clear plan",
+     "Silence until the final report",
+     "A referral to the regulator"
+    ],
+    "answer": 1,
+    "why": "Early, specific feedback gives the student a chance to improve."
+   },
+   {
+    "q": "What is the best evidence of leadership in an interview?",
+    "options": [
+     "A specific example of what you did and what changed",
+     "A statement that you are a leader",
+     "A list of courses",
+     "Your length of service"
+    ],
+    "answer": 0,
+    "why": "Panels score what you did, not what you say you are."
+   }
+  ]
  }
 };
 

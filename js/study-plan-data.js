@@ -5188,7 +5188,866 @@ window.STUDY_PLAN = {
    "badge": "R",
    "name": "Registered paramedic",
    "tag": "Advanced level, built around your CPD",
-   "blocks": []
+   "blocks": [
+    {
+     "id": "reg_cardiac",
+     "title": "Cardiac: beyond the basics",
+     "when": "Suggested: about 4 weeks, around 90 minutes a week",
+     "weeks": [
+      {
+       "title": "Week 1 · Sharpen the basics",
+       "steps": [
+        {
+         "id": "reg_cardiac_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Things That Catch Paramedics Out deck: one session, using Go deeper on any card you miss",
+         "mins": 25,
+         "adv": true
+        },
+        {
+         "id": "reg_cardiac_w1_ap1",
+         "tool": "A&P Connections",
+         "text": "Advanced level: pick three questions about the heart and circulation",
+         "mins": 25,
+         "adv": true
+        },
+        {
+         "id": "reg_cardiac_w1_ecg1",
+         "tool": "ECG Tool",
+         "text": "The four heart blocks, using Go deeper on each",
+         "mins": 40,
+         "adv": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Harder rhythms",
+       "steps": [
+        {
+         "id": "reg_cardiac_w2_ecg2",
+         "tool": "ECG Tool",
+         "text": "Both bundle branch blocks, WPW and Long QT Syndrome, using Go deeper on each",
+         "mins": 40,
+         "adv": true
+        },
+        {
+         "id": "reg_cardiac_w2_ecg3",
+         "tool": "ECG Tool",
+         "text": "ST-Elevation (STEMI Pattern) and Hyperkalaemia Pattern: the 12-lead and the real-world examples",
+         "mins": 30
+        },
+        {
+         "id": "reg_cardiac_w2_bloods1",
+         "tool": "Understanding Bloods",
+         "text": "Potassium and Troponin, using Go deeper",
+         "mins": 20,
+         "adv": true
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Reasoning under pressure",
+       "steps": [
+        {
+         "id": "reg_cardiac_w3_diff1",
+         "tool": "Differentials",
+         "text": "Advanced level: chest pain with three different sets of vital signs",
+         "mins": 20,
+         "adv": true
+        },
+        {
+         "id": "reg_cardiac_w3_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve the hard cases “Indigestion and feeling unwell” and “Back pain, collapsed”",
+         "mins": 25,
+         "target": true
+        },
+        {
+         "id": "reg_cardiac_w3_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 cardiovascular cases, Advanced level",
+         "mins": 50,
+         "target": true,
+         "adv": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Reflect and evidence",
+       "steps": [
+        {
+         "id": "reg_cardiac_w4_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 2 cardiac incidents at Paramedic level",
+         "mins": 50,
+         "target": true
+        },
+        {
+         "id": "reg_cardiac_w4_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one recent cardiac call",
+         "mins": 20
+        },
+        {
+         "id": "reg_cardiac_w4_check1",
+         "quiz": "reg_cardiac",
+         "tool": "Checkpoint quiz",
+         "text": "15 Advanced questions on cardiac presentations and ECGs",
+         "mins": 15
+        },
+        {
+         "id": "reg_cardiac_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reg_resp",
+     "title": "Respiratory: beyond the basics",
+     "when": "Suggested: about 4 weeks, around 90 minutes a week",
+     "weeks": [
+      {
+       "title": "Week 1 · Gas exchange and blood gases",
+       "steps": [
+        {
+         "id": "reg_resp_w1_ap1",
+         "tool": "A&P Connections",
+         "text": "Advanced level: pick three questions about breathing",
+         "mins": 25,
+         "adv": true
+        },
+        {
+         "id": "reg_resp_w1_bloods1",
+         "tool": "Understanding Bloods",
+         "text": "Blood Gases group: PaO₂, PaCO₂ and Bicarbonate, using Go deeper",
+         "mins": 30,
+         "adv": true
+        },
+        {
+         "id": "reg_resp_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Respiratory A&P deck: one session, using Go deeper on any card you miss",
+         "mins": 25,
+         "adv": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Reasoning",
+       "steps": [
+        {
+         "id": "reg_resp_w2_diff1",
+         "tool": "Differentials",
+         "text": "Advanced level: breathlessness with three different sets of vital signs",
+         "mins": 20,
+         "adv": true
+        },
+        {
+         "id": "reg_resp_w2_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve the hard case “COPD, struggling to breathe” and the intermediate case “Sudden breathlessness”",
+         "mins": 25,
+         "target": true
+        },
+        {
+         "id": "reg_resp_w2_drugs1",
+         "tool": "Understanding Drugs",
+         "text": "Respiratory group",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Practise",
+       "steps": [
+        {
+         "id": "reg_resp_w3_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 respiratory cases, Advanced level",
+         "mins": 50,
+         "target": true,
+         "adv": true
+        },
+        {
+         "id": "reg_resp_w3_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 respiratory incidents at Paramedic level",
+         "mins": 75,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Reflect and evidence",
+       "steps": [
+        {
+         "id": "reg_resp_w4_clue2",
+         "tool": "Clue Hunt",
+         "text": "Solve the intermediate case “Can’t breathe, hands tingling”",
+         "mins": 10
+        },
+        {
+         "id": "reg_resp_w4_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one recent call with a breathless patient",
+         "mins": 20
+        },
+        {
+         "id": "reg_resp_w4_check1",
+         "quiz": "reg_resp",
+         "tool": "Checkpoint quiz",
+         "text": "15 Advanced questions on respiratory presentations and blood gases",
+         "mins": 15
+        },
+        {
+         "id": "reg_resp_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reg_neuro",
+     "title": "Neurological",
+     "when": "Suggested: about 4 weeks, around 90 minutes a week",
+     "weeks": [
+      {
+       "title": "Week 1 · Stroke, seizure and the mimics",
+       "steps": [
+        {
+         "id": "reg_neuro_w1_ap1",
+         "tool": "A&P Connections",
+         "text": "Advanced level: pick three questions about the nervous system",
+         "mins": 25,
+         "adv": true
+        },
+        {
+         "id": "reg_neuro_w1_ht1",
+         "tool": "History Taking",
+         "text": "Stroke symptoms: red flags and pitfalls",
+         "mins": 20
+        },
+        {
+         "id": "reg_neuro_w1_ht2",
+         "tool": "History Taking",
+         "text": "Seizure: red flags and pitfalls",
+         "mins": 15
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Reasoning",
+       "steps": [
+        {
+         "id": "reg_neuro_w2_diff1",
+         "tool": "Differentials",
+         "text": "Advanced level: sudden confusion with three different sets of vital signs",
+         "mins": 20,
+         "adv": true
+        },
+        {
+         "id": "reg_neuro_w2_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve the hard cases “Possible stroke”, “Severe headache” and “Face drooping”",
+         "mins": 40,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Practise",
+       "steps": [
+        {
+         "id": "reg_neuro_w3_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 neurological cases, Advanced level",
+         "mins": 50,
+         "target": true,
+         "adv": true
+        },
+        {
+         "id": "reg_neuro_w3_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 neurological incidents at Paramedic level",
+         "mins": 75,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Reflect and evidence",
+       "steps": [
+        {
+         "id": "reg_neuro_w4_clue2",
+         "tool": "Clue Hunt",
+         "text": "Solve the hard case “Drunk male, hard to wake”",
+         "mins": 15
+        },
+        {
+         "id": "reg_neuro_w4_osce1",
+         "tool": "OSCE Practice",
+         "text": "Neurological in Examiner Mode, marking yourself",
+         "mins": 40
+        },
+        {
+         "id": "reg_neuro_w4_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one recent call with a neurological patient",
+         "mins": 20
+        },
+        {
+         "id": "reg_neuro_w4_check1",
+         "quiz": "reg_neuro",
+         "tool": "Checkpoint quiz",
+         "text": "15 Advanced questions on neurological presentations",
+         "mins": 15
+        },
+        {
+         "id": "reg_neuro_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reg_sepsis",
+     "title": "Sepsis and infection",
+     "when": "Suggested: about 4 weeks, around 90 minutes a week",
+     "weeks": [
+      {
+       "title": "Week 1 · The markers",
+       "steps": [
+        {
+         "id": "reg_sepsis_w1_bloods1",
+         "tool": "Understanding Bloods",
+         "text": "Lactate, White Cell Count and CRP, using Go deeper",
+         "mins": 30,
+         "adv": true
+        },
+        {
+         "id": "reg_sepsis_w1_bloods2",
+         "tool": "Understanding Bloods",
+         "text": "Blood Gases group: Lactate and Base Excess, using Go deeper",
+         "mins": 20,
+         "adv": true
+        },
+        {
+         "id": "reg_sepsis_w1_ht1",
+         "tool": "History Taking",
+         "text": "Generally unwell older adult: red flags and pitfalls",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Reasoning",
+       "steps": [
+        {
+         "id": "reg_sepsis_w2_diff1",
+         "tool": "Differentials",
+         "text": "Advanced level: a generally unwell older adult with three different sets of vital signs",
+         "mins": 20,
+         "adv": true
+        },
+        {
+         "id": "reg_sepsis_w2_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve the hard case “Not herself, off her legs” and the easy case “Confused and shaking”",
+         "mins": 25,
+         "target": true
+        },
+        {
+         "id": "reg_sepsis_w2_drugs1",
+         "tool": "Understanding Drugs",
+         "text": "Antibiotics group",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Practise",
+       "steps": [
+        {
+         "id": "reg_sepsis_w3_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 sepsis and infection cases, Advanced level",
+         "mins": 50,
+         "target": true,
+         "adv": true
+        },
+        {
+         "id": "reg_sepsis_w3_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 2 incidents at Paramedic level, noting every red flag",
+         "mins": 50,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Reflect and evidence",
+       "steps": [
+        {
+         "id": "reg_sepsis_w4_bloods3",
+         "tool": "Understanding Bloods",
+         "text": "Test Yourself: complete 2 quizzes",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "reg_sepsis_w4_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one recent call where infection was the cause",
+         "mins": 20
+        },
+        {
+         "id": "reg_sepsis_w4_check1",
+         "quiz": "reg_sepsis",
+         "tool": "Checkpoint quiz",
+         "text": "15 Advanced questions on sepsis and infection",
+         "mins": 15
+        },
+        {
+         "id": "reg_sepsis_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reg_trauma",
+     "title": "Trauma",
+     "when": "Suggested: about 4 weeks, around 90 minutes a week",
+     "weeks": [
+      {
+       "title": "Week 1 · Anatomy and mechanism",
+       "steps": [
+        {
+         "id": "reg_trauma_w1_bones1",
+         "tool": "Understanding Bones",
+         "text": "Fracture Finder: complete 5 patients",
+         "mins": 25,
+         "target": true
+        },
+        {
+         "id": "reg_trauma_w1_bones2",
+         "tool": "Understanding Bones",
+         "text": "Use Go deeper on five landmarks you rarely think about",
+         "mins": 25,
+         "adv": true
+        },
+        {
+         "id": "reg_trauma_w1_ht1",
+         "tool": "History Taking",
+         "text": "Trauma: red flags and pitfalls",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Practise",
+       "steps": [
+        {
+         "id": "reg_trauma_w2_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 trauma incidents at Paramedic level",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "reg_trauma_w2_atmist1",
+         "tool": "ATMIST/SBAR",
+         "text": "Build a trauma pre-alert from one of them and say it out loud",
+         "mins": 15
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Triage and harder cases",
+       "steps": [
+        {
+         "id": "reg_trauma_w3_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 trauma cases, Advanced level",
+         "mins": 50,
+         "target": true,
+         "adv": true
+        },
+        {
+         "id": "reg_trauma_w3_mi1",
+         "tool": "Major Incident Training",
+         "text": "Ten Second Triage in Hard Mode: complete 2 incidents",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "reg_trauma_w3_mi2",
+         "tool": "Major Incident Training",
+         "text": "MITT in Hard Mode: complete 2 incidents",
+         "mins": 40,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Reflect and evidence",
+       "steps": [
+        {
+         "id": "reg_trauma_w4_arrest1",
+         "tool": "Cardiac Arrest Simulator",
+         "text": "Traumatic Cardiac Arrest: one scenario",
+         "mins": 25
+        },
+        {
+         "id": "reg_trauma_w4_ht2",
+         "tool": "History Taking",
+         "text": "Bleeding: red flags and pitfalls",
+         "mins": 15
+        },
+        {
+         "id": "reg_trauma_w4_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one recent trauma call",
+         "mins": 20
+        },
+        {
+         "id": "reg_trauma_w4_check1",
+         "quiz": "reg_trauma",
+         "tool": "Checkpoint quiz",
+         "text": "15 Advanced questions on trauma",
+         "mins": 15
+        },
+        {
+         "id": "reg_trauma_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reg_law",
+     "title": "Law, ethics and professional practice",
+     "when": "Suggested: about 4 weeks, around 90 minutes a week",
+     "weeks": [
+      {
+       "title": "Week 1 · The framework",
+       "steps": [
+        {
+         "id": "reg_law_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Professional Practice deck: two sessions, using Go deeper on any card you miss",
+         "mins": 30,
+         "target": true,
+         "adv": true
+        },
+        {
+         "id": "reg_law_w1_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 law, ethics and professional practice cases, Introduction level",
+         "mins": 45,
+         "target": true
+        },
+        {
+         "id": "reg_law_w1_chat1",
+         "tool": "Chat",
+         "text": "Advanced level: ask about a professional dilemma you have faced, with no patient details",
+         "mins": 15,
+         "adv": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Advanced cases",
+       "steps": [
+        {
+         "id": "reg_law_w2_sa2",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 law, ethics and professional practice cases, Advanced level",
+         "mins": 50,
+         "target": true,
+         "adv": true
+        },
+        {
+         "id": "reg_law_w2_inquest1",
+         "tool": "Lessons from Inquests",
+         "text": "Work through this month’s case and save your reflection",
+         "mins": 30
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Records and refusals",
+       "steps": [
+        {
+         "id": "reg_law_w3_sa3",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 more law, ethics and professional practice cases, Advanced level",
+         "mins": 50,
+         "target": true,
+         "adv": true
+        },
+        {
+         "id": "reg_law_w3_epcr1",
+         "tool": "ePCR Practice",
+         "text": "Role-play a refusal of care, and check the record shows the capacity assessment",
+         "mins": 30
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Reflect and evidence",
+       "steps": [
+        {
+         "id": "reg_law_w4_inquest2",
+         "tool": "Lessons from Inquests",
+         "text": "Work through another case: an earlier one, or next month’s when it is released",
+         "mins": 30
+        },
+        {
+         "id": "reg_law_w4_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call that raised a legal or ethical question",
+         "mins": 20
+        },
+        {
+         "id": "reg_law_w4_check1",
+         "quiz": "reg_law",
+         "tool": "Checkpoint quiz",
+         "text": "15 Advanced questions on law, ethics and professional practice",
+         "mins": 15
+        },
+        {
+         "id": "reg_law_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reg_human",
+     "title": "Human factors and decision-making",
+     "when": "Suggested: about 4 weeks, around 90 minutes a week",
+     "weeks": [
+      {
+       "title": "Week 1 · How we go wrong",
+       "steps": [
+        {
+         "id": "reg_human_w1_place1",
+         "tool": "On Placement",
+         "text": "Fixation error",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "reg_human_w1_place2",
+         "tool": "On Placement",
+         "text": "Cognitive overload",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "reg_human_w1_place3",
+         "tool": "On Placement",
+         "text": "The deliberate reset",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "reg_human_w1_place4",
+         "tool": "On Placement",
+         "text": "Human factors on the road",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Practise the reset",
+       "steps": [
+        {
+         "id": "reg_human_w2_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 incidents at Paramedic level, pausing once in each for a deliberate reset",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "reg_human_w2_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve 2 hard cases you have not done yet",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Learn from others",
+       "steps": [
+        {
+         "id": "reg_human_w3_inquest1",
+         "tool": "Lessons from Inquests",
+         "text": "Work through this month’s case, looking for the human factors",
+         "mins": 30
+        },
+        {
+         "id": "reg_human_w3_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call where you felt overloaded",
+         "mins": 20
+        },
+        {
+         "id": "reg_human_w3_debrief2",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call where the team worked well, and why",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Reflect and evidence",
+       "steps": [
+        {
+         "id": "reg_human_w4_fc1",
+         "tool": "Flash Cards",
+         "text": "Things That Catch Paramedics Out deck: finish a session with 80% or more",
+         "mins": 20,
+         "target": true
+        },
+        {
+         "id": "reg_human_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Read back your debriefs and note two things you now do differently",
+         "mins": 15
+        },
+        {
+         "id": "reg_human_w4_check1",
+         "quiz": "reg_human",
+         "tool": "Checkpoint quiz",
+         "text": "15 Advanced questions on human factors and decision-making",
+         "mins": 15
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reg_promo",
+     "title": "Preparing for promotion",
+     "when": "Suggested: about 4 weeks, around 90 minutes a week",
+     "weeks": [
+      {
+       "title": "Week 1 · Your evidence",
+       "steps": [
+        {
+         "id": "reg_promo_w1_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Open your Activity Log and Certificates and note where your record is thin",
+         "mins": 15
+        },
+        {
+         "id": "reg_promo_w1_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief 2 calls that show you leading or teaching",
+         "mins": 40,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Interview practice",
+       "steps": [
+        {
+         "id": "reg_promo_w2_interview1",
+         "tool": "Interview Prep",
+         "text": "Take the tour, then Promotion & Progression, Leadership & Management: answer 5 questions",
+         "mins": 30
+        },
+        {
+         "id": "reg_promo_w2_interview2",
+         "tool": "Interview Prep",
+         "text": "Promotion & Progression, Clinical Governance: answer 5 questions",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Under pressure",
+       "steps": [
+        {
+         "id": "reg_promo_w3_interview3",
+         "tool": "Interview Prep",
+         "text": "Promotion & Progression, Mentoring & Education: answer 5 questions",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "reg_promo_w3_interview4",
+         "tool": "Interview Prep",
+         "text": "Promotion & Progression, Patient Safety & Quality in Hot Seat Mode: answer 5 questions",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "reg_promo_w3_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 Advanced cases from the category you find hardest",
+         "mins": 50,
+         "target": true,
+         "adv": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · End of path check",
+       "steps": [
+        {
+         "id": "reg_promo_w4_check1",
+         "quiz": "reg_promo",
+         "tool": "Checkpoint quiz",
+         "text": "End of path: 30 questions across all eight blocks",
+         "mins": 25
+        },
+        {
+         "id": "reg_promo_w4_debrief2",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief the call you would use to show who you are as a clinician",
+         "mins": 20
+        },
+        {
+         "id": "reg_promo_w4_cpd2",
+         "tool": "CPD Portfolio",
+         "text": "Export your CPD report for your portfolio",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 };
