@@ -2257,7 +2257,7 @@ window.STUDY_PLAN = {
      "Give the human factors and inquest steps proper time. They are the ones that change how you practise.",
      "Do not leave the interview steps until the week before. Start them early and come back to them."
     ],
-    "youtube": ""
+    "youtube": "https://youtube.com/shorts/TBSIxLYJ9yQ"
    },
    "blocks": [
     {
@@ -3222,7 +3222,7 @@ window.STUDY_PLAN = {
      "Keep sessions short. One or two steps after a shift adds up faster than you would think.",
      "Your training provider’s programme comes first. Use this plan to back it up, and move blocks around to match."
     ],
-    "youtube": ""
+    "youtube": "https://youtube.com/shorts/e9RuSATzpSo"
    },
    "blocks": [
     {
@@ -4540,7 +4540,7 @@ window.STUDY_PLAN = {
      "Every checkpoint quiz you pass is saved to your CPD Portfolio, so it doubles as evidence for your preceptorship.",
      "Start with the block that matches what is worrying you most. Nothing is locked."
     ],
-    "youtube": ""
+    "youtube": "https://youtube.com/shorts/kBgL_rgA_-s"
    },
    "blocks": [
     {
@@ -5240,7 +5240,7 @@ window.STUDY_PLAN = {
      "Pick the block where you feel least sharp and start there. You do not need to work through them in order.",
      "Export your CPD report when you finish a block. It is ready-made evidence for your renewal."
     ],
-    "youtube": ""
+    "youtube": "https://youtube.com/shorts/8IqUPcugLq8"
    },
    "blocks": [
     {
