@@ -66,6 +66,14 @@
         .sp-intro { background: #fff; border: 1px solid #D5E3E7; border-radius: var(--radius-xl); padding: 0.875rem 1rem; font-size: 0.875rem; }
         .sp-intro ol { margin: 0.5rem 0 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.25rem; }
 
+        /* Email choice */
+        .sp-check { display: flex; align-items: flex-start; gap: 0.75rem; background: #fff; border: 1px solid #D5E3E7; border-radius: var(--radius-xl); padding: 0.875rem 1rem; margin: 0; cursor: pointer; }
+        .sp-check input { flex: none; width: 24px; height: 24px; margin: 0.125rem 0 0; accent-color: #1F7383; }
+        .sp-check span span { display: block; font-size: 0.875rem; color: #4A6670; }
+        .sp-mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 0.625rem; }
+        .sp-mailfoot { text-align: center; }
+        .sp-mailfoot .sp-link { padding: 0; min-height: 44px; }
+
         /* Next step */
         .sp-next { background: #1F7383; color: #fff; border-radius: var(--radius-xl); padding: 1rem; display: flex; flex-direction: column; gap: 0.375rem; }
         .sp-next .sp-eyebrow { color: #C9F0F6; }
@@ -165,9 +173,9 @@
     var CHECKPOINT_PAGE = 'study-checkpoint-new.html';
 
     // P = what is saved to the account.  UI = what is only on screen.
-    var P  = { path: null, now: {}, ticks: {}, introHidden: false };
-    var UI = { view: 'loading', open: null, help: null, saveError: '' };
-    var docRef = null;
+    var P  = { path: null, now: {}, ticks: {}, introHidden: false, emails: undefined, startedAt: null, summary: null };
+    var UI = { view: 'loading', open: null, help: null, saveError: '', emailChoice: true };
+    var docRef = null, userRef = null;
 
     // ==================== HELPERS ====================
     function esc(s) {
@@ -238,11 +246,58 @@
             render();
         });
     }
+    // A small summary of where the member is, saved with their progress.
+    // The Study Plan emails are written from it (see functions/index.js).
+    function buildSummary(p) {
+        var total = 0, next = [], recent = {}, blockName = '', cutoff = Date.now() - 14 * 24 * 60 * 60 * 1000;
+        orderedBlocks(p).forEach(function (b) {
+            blockSteps(b, false).forEach(function (s) {
+                total++;
+                var t = P.ticks[s.id];
+                if (!t) {
+                    if (next.length < 6) next.push({ id: s.id, tool: s.tool, text: s.text, mins: s.mins });
+                    if (!blockName) blockName = b.title;
+                    return;
+                }
+                var ms = (t === true) ? Date.now() : (typeof t.toMillis === 'function' ? t.toMillis() : 0);
+                if (ms >= cutoff) recent[s.id] = s.mins;
+            });
+        });
+        return { pathId: p.id, pathName: p.name, total: total, blockName: blockName, next: next, recent: recent };
+    }
+    function summaryKey(sm) {
+        if (!sm) return '';
+        return JSON.stringify([sm.pathId, sm.pathName, sm.total, sm.blockName,
+            (sm.next || []).map(function (n) { return n.id + '|' + n.text + '|' + n.mins; })]);
+    }
+    // Adds the current summary to something that is about to be saved.
+    function withSummary(patch) {
+        var p = pathById(P.path);
+        if (isReady(p)) { P.summary = buildSummary(p); patch.summary = P.summary; }
+        return patch;
+    }
     function saveTick(stepId, on) {
         var t = {};
         t[stepId] = on ? firebase.firestore.FieldValue.serverTimestamp()
                        : firebase.firestore.FieldValue.delete();
-        save({ ticks: t });
+        save(withSummary({ ticks: t }));
+    }
+    // Turn the Study Plan emails on or off. The choice is kept in two places:
+    // with the member's progress, and as studyPlanEmails on their user
+    // document so the daily email job can find who has opted in.
+    function setEmails(on) {
+        P.emails = !!on;
+        var patch = { emails: P.emails };
+        if (P.emails && !P.startedAt) {
+            P.startedAt = true;
+            patch.startedAt = firebase.firestore.FieldValue.serverTimestamp();
+        }
+        save(withSummary(patch));
+        if (userRef) {
+            userRef.update({ studyPlanEmails: P.emails }).catch(function (err) {
+                console.warn('Study Plan: could not save email choice', err);
+            });
+        }
     }
 
     // ==================== VIEWS ====================
@@ -262,6 +317,9 @@
                  '</button>';
         });
         h += '</div>';
+        h += '<label class="sp-check" for="spEmailOpt"><input type="checkbox" id="spEmailOpt"' + (UI.emailChoice ? ' checked' : '') + '>' +
+             '<span><strong>Email me a weekly note and my milestones</strong>' +
+             '<span>A short note from Mark each Sunday with your progress and next steps. You can turn it off at any time.</span></span></label>';
         h += '<p class="sp-note">Every university teaches in a different order, so nothing is locked. Do the blocks in the order your course does.</p>';
         return h;
     }
@@ -366,11 +424,24 @@
                  '<button type="button" class="sp-link" data-act="intro">Got it, hide this</button></div>';
         }
 
+        if (P.emails === undefined) {
+            h += '<div class="sp-intro"><strong>Would you like a weekly note from Mark?</strong>' +
+                 '<p style="margin:0.375rem 0 0;">A short email each Sunday with your progress and next steps, plus a note when you reach a milestone. You can turn it off at any time.</p>' +
+                 '<div class="sp-mailrow"><button type="button" class="sp-pill teal" data-act="mail" data-id="on">Yes please</button>' +
+                 '<button type="button" class="sp-link" data-act="mail" data-id="off">No thanks</button></div></div>';
+        }
+
         h += nextCard(p);
 
         h += '<div class="sp-blocks">';
         orderedBlocks(p).forEach(function (b, i) { h += blockCard(p, b, i); });
         h += '</div>';
+
+        if (P.emails !== undefined) {
+            h += '<p class="sp-note sp-mailfoot">Weekly emails from Mark are <strong>' + (P.emails ? 'on' : 'off') + '</strong>. ' +
+                 '<button type="button" class="sp-link" data-act="mail" data-id="' + (P.emails ? 'off' : 'on') + '">' +
+                 (P.emails ? 'Turn them off' : 'Turn them on') + '</button></p>';
+        }
         return h;
     }
 
@@ -394,18 +465,21 @@
         if (act === 'route') {
             if (!isReady(pathById(id))) return;
             P.path = id; UI.view = 'plan'; UI.open = null; UI.help = null;
-            save({ path: id });
+            save(withSummary({ path: id }));
+            // The tick box on this screen: apply it when it differs from what is saved
+            if (P.emails !== UI.emailChoice) setEmails(UI.emailChoice);
             render(); window.scrollTo(0, 0);
             return;
         }
-        if (act === 'choose') { UI.view = 'choose'; render(); window.scrollTo(0, 0); return; }
+        if (act === 'choose') { UI.emailChoice = (P.emails !== false); UI.view = 'choose'; render(); window.scrollTo(0, 0); return; }
+        if (act === 'mail')   { setEmails(id === 'on'); render(); return; }
         if (act === 'intro')  { P.introHidden = true; save({ introHidden: true }); render(); return; }
         if (act === 'open')   { UI.open = (UI.open === id ? null : id); render(); return; }
         if (act === 'help')   { UI.help = (UI.help === id ? null : id); render(); return; }
         if (act === 'now' && p) {
             P.now[p.id] = id; UI.open = id;
             var n = {}; n[p.id] = id;
-            save({ now: n });
+            save(withSummary({ now: n }));
             render(); window.scrollTo(0, 0);
             return;
         }
@@ -419,6 +493,7 @@
     });
 
     app.addEventListener('change', function (e) {
+        if (e.target.id === 'spEmailOpt') { UI.emailChoice = !!e.target.checked; return; }
         var id = e.target.getAttribute && e.target.getAttribute('data-step');
         if (!id) return;
         if (e.target.checked) { P.ticks[id] = true; } else { delete P.ticks[id]; }
@@ -431,7 +506,8 @@
     // load their saved plan. pro-guard.js deals with anyone who is not
     // signed in or not Pro, so this page never needs to redirect.
     function start(user) {
-        docRef = firebase.firestore().collection('users').doc(user.uid).collection('studyPlan').doc('state');
+        userRef = firebase.firestore().collection('users').doc(user.uid);
+        docRef = userRef.collection('studyPlan').doc('state');
         docRef.get().then(function (doc) {
             if (doc.exists) {
                 var d = doc.data() || {};
@@ -439,12 +515,22 @@
                 P.now         = d.now || {};
                 P.ticks       = d.ticks || {};
                 P.introHidden = !!d.introHidden;
+                P.emails      = (typeof d.emails === 'boolean') ? d.emails : undefined;
+                P.startedAt   = d.startedAt || null;
+                P.summary     = d.summary || null;
             }
         }).catch(function (err) {
             console.warn('Study Plan: could not load saved progress', err);
             UI.saveError = 'Your saved progress could not be loaded. You can still look around, but ticks made on this visit may not be kept.';
         }).then(function () {
-            UI.view = isReady(pathById(P.path)) ? 'plan' : 'choose';
+            var p = pathById(P.path);
+            UI.view = isReady(p) ? 'plan' : 'choose';
+            UI.emailChoice = (P.emails !== false);
+            // Keep the saved summary in step with the plan (for example after a
+            // checkpoint is passed on the quiz page, or the plan content changes).
+            if (isReady(p) && !UI.saveError && summaryKey(buildSummary(p)) !== summaryKey(P.summary)) {
+                save(withSummary({}));
+            }
             render();
         });
     }

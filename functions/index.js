@@ -6492,3 +6492,487 @@ exports.generateConsultationTips = onRequest(
     }
   }
 );
+
+// ============================================
+// STUDY PLAN EMAILS
+// ============================================
+// Encouragement and milestone emails for members who have started a Study
+// Plan (study-plan.html) AND left the "Email me" box ticked.
+//
+// Nothing here changes any other function in this file.
+//
+// MASTER SWITCH: config/studyPlanEmails { enabled: true|false }, set from
+// admin-study-emails.html. Missing document = OFF. While it is OFF, or while
+// a template has not been saved yet, no email is sent.
+//
+// WHO: users with studyPlanEmails === true on their user document (written by
+// the Study Plan page) who still have Pro access.
+//
+// PROGRESS comes from users/{uid}/studyPlan/state, written by the Study Plan
+// page: path, ticks{stepId: timestamp}, summary{...}, lastCheckpoint{...}.
+// This code writes only the "mail" field of that document (what has been
+// sent), plus emails:false when a member unsubscribes.
+//
+// TEMPLATES (emailTemplates/, edited in admin-study-emails.html):
+//   studyWelcome     - straight after they opt in
+//   studyDay3        - 3 to 6 days after starting, if nothing is ticked
+//   studyWeekly      - Sunday 9am, if they ticked a step in the last 7 days
+//   studyWeeklyQuiet - Sunday 9am, if they did not (two Sundays at most)
+//   studyComeBack    - the Sunday after two quiet ones, then silence
+//   studyFirstStep   - first step ticked
+//   studyCheckpoint  - a checkpoint quiz passed
+//   studyHalfway     - half the path ticked
+//   studyComplete    - every step on the path ticked
+// At most one email per member per day (the welcome is the only exception).
+
+const { onDocumentWritten } = require("firebase-functions/v2/firestore");
+
+const STUDY_PLAN_URL = "https://paramind.co.uk/study-plan-new.html";
+const STUDY_UNSUBSCRIBE_URL = "https://europe-west2-paramind-64b8e.cloudfunctions.net/studyPlanUnsubscribe";
+const STUDY_EMAIL_FROM = "Mark at Paramind <hello@paramind.co.uk>";
+const STUDY_STATE_PATH = "users/{userId}/studyPlan/state";
+
+function studyStateRef(uid) {
+  return db.collection("users").doc(uid).collection("studyPlan").doc("state");
+}
+
+async function isStudyPlanEmailsEnabled() {
+  const snap = await db.collection("config").doc("studyPlanEmails").get();
+  return snap.exists && snap.data().enabled === true;
+}
+
+/** Is it Sunday in the UK right now? */
+function isUkSunday(date) {
+  return date.toLocaleDateString("en-GB", { weekday: "long", timeZone: "Europe/London" }) === "Sunday";
+}
+
+/**
+ * Work out the numbers an email needs from a member's Study Plan state.
+ * Returns null if the state is not usable (no path, or the summary belongs
+ * to a different path than the one chosen).
+ */
+function studyFacts(state, now) {
+  const path = state && state.path;
+  const summary = state && state.summary;
+  if (!path || !summary || summary.pathId !== path) return null;
+
+  const ticks = state.ticks || {};
+  const recent = summary.recent || {};
+  const weekAgo = now.getTime() - 7 * 24 * 60 * 60 * 1000;
+  let done = 0, stepsThisWeek = 0, minutesThisWeek = 0;
+  for (const id of Object.keys(ticks)) {
+    if (id.indexOf(path + "_") !== 0) continue;
+    done++;
+    const when = toDateOrNull(ticks[id]);
+    if (when && when.getTime() >= weekAgo) {
+      stepsThisWeek++;
+      minutesThisWeek += Number(recent[id]) || 0;
+    }
+  }
+  const total = Number(summary.total) || 0;
+  if (total <= 0) return null;
+  if (done > total) done = total;
+  const next = (Array.isArray(summary.next) ? summary.next : [])
+    .filter((s) => s && s.id && !ticks[s.id]).slice(0, 3);
+
+  return {
+    path: path,
+    pathName: String(summary.pathName || ""),
+    blockName: String(summary.blockName || ""),
+    done: done,
+    total: total,
+    percent: Math.floor((done / total) * 100),
+    stepsThisWeek: stepsThisWeek,
+    minutesThisWeek: minutesThisWeek,
+    next: next,
+  };
+}
+
+/**
+ * Which celebration, if any, is this member due? Returns
+ * { key, updates, extra } or null. "updates" are the mail.* fields to set so
+ * the same celebration is never sent twice.
+ */
+function studyCelebrationDue(state, facts) {
+  const mail = state.mail || {};
+  const p = facts.path;
+  const completeSent = !!(mail.complete && mail.complete[p]);
+  const halfwaySent = !!(mail.halfway && mail.halfway[p]);
+
+  if (facts.done >= facts.total && !completeSent) {
+    return {
+      key: "studyComplete",
+      updates: { [`mail.complete.${p}`]: true, [`mail.halfway.${p}`]: true, "mail.firstStep": true },
+      extra: {},
+    };
+  }
+  const lc = state.lastCheckpoint;
+  if (lc && typeof lc.block === "string" && lc.block.indexOf(p + "_") === 0 &&
+      !(mail.checkpoints && mail.checkpoints[lc.block])) {
+    return {
+      key: "studyCheckpoint",
+      updates: { [`mail.checkpoints.${lc.block}`]: true, "mail.firstStep": true },
+      extra: { quizName: String(lc.name || ""), quizScore: `${Number(lc.score) || 0} of ${Number(lc.total) || 0}` },
+    };
+  }
+  if (facts.percent >= 50 && facts.done < facts.total && !halfwaySent) {
+    return {
+      key: "studyHalfway",
+      updates: { [`mail.halfway.${p}`]: true, "mail.firstStep": true },
+      extra: {},
+    };
+  }
+  if (facts.done >= 1 && !mail.firstStep) {
+    return { key: "studyFirstStep", updates: { "mail.firstStep": true }, extra: {} };
+  }
+  return null;
+}
+
+/**
+ * Claim the right to send one email, inside a transaction, so two runs at the
+ * same moment can never both send it. "stillDue(mail)" is re-checked against
+ * the latest copy of the document. Returns the member's unsubscribe key if the
+ * claim succeeded, or null if the email should not be sent.
+ */
+async function claimStudyEmail(ref, today, allowSecondToday, stillDue, updates) {
+  return db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    if (!snap.exists) return null;
+    const state = snap.data();
+    if (state.emails !== true) return null;
+    const mail = state.mail || {};
+    if (!allowSecondToday && mail.lastSentDate === today) return null;
+    if (!stillDue(mail)) return null;
+    const key = mail.key || require("crypto").randomBytes(24).toString("hex");
+    tx.update(ref, Object.assign({}, updates, { "mail.key": key, "mail.lastSentDate": today }));
+    return key;
+  });
+}
+
+function studyNextStepsHtml(next) {
+  if (!next.length) return "<p>You have no steps left on this path.</p>";
+  return "<ul>" + next.map((s) =>
+    `<li><strong>${escapeEmailHtml(s.tool || "")}:</strong> ${escapeEmailHtml(s.text || "")}` +
+    (s.mins ? ` (about ${Number(s.mins)} min)` : "") + "</li>").join("") + "</ul>";
+}
+
+function studyPlanButtonHtml() {
+  return `<p style="margin:24px 0;"><a href="${STUDY_PLAN_URL}" style="display:inline-block;background:#1F7383;color:#ffffff;` +
+    `font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:999px;">Open my Study Plan</a></p>`;
+}
+
+/** Same shell as the other Paramind emails, with a working unsubscribe link. */
+function wrapStudyEmailHtml(bodyHtml, subject, unsubscribeLink) {
+  const safeSubject = String(subject || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${safeSubject}</title>
+</head>
+<body style="margin:0;padding:0;font-family:'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#212529;background:#f5f5f5;">
+<div style="max-width:600px;margin:0 auto;background:#ffffff;padding:30px;">
+${bodyHtml}
+<hr style="border:none;border-top:1px solid #e0e0e0;margin:40px 0 20px;">
+<p style="font-size:12px;color:#888;text-align:center;margin:0;line-height:1.4;">
+Paramind &middot; UK Paramedic Education<br>
+You are getting this because you asked for Study Plan emails.<br>
+<a href="https://paramind.co.uk" style="color:#888;text-decoration:underline;">paramind.co.uk</a> &middot;
+<a href="${unsubscribeLink}" style="color:#888;text-decoration:underline;">Stop Study Plan emails</a>
+</p>
+</div>
+</body>
+</html>`;
+}
+
+/**
+ * Fill in a saved template and send it. Returns true if sent. Never throws.
+ * The claim (see claimStudyEmail) must already have succeeded.
+ */
+async function sendStudyEmail(uid, userData, templateKey, facts, extra, unsubKey, templateCache) {
+  const email = String(userData.email || "").trim();
+  try {
+    const firstName = String(userData.firstName || "").trim();
+    let template = templateCache[templateKey];
+    if (template === undefined) {
+      const snap = await db.collection("emailTemplates").doc(templateKey).get();
+      template = snap.exists ? snap.data() : null;
+      templateCache[templateKey] = template;
+    }
+    if (!template || !template.subject || !template.htmlBody) {
+      console.warn(`[study] ${templateKey} template not saved yet; skipping ${uid}`);
+      return false;
+    }
+
+    const values = {
+      firstName: firstName,
+      pathName: facts.pathName,
+      blockName: facts.blockName,
+      stepsDone: String(facts.done),
+      stepsTotal: String(facts.total),
+      percent: String(facts.percent),
+      stepsThisWeek: String(facts.stepsThisWeek),
+      minutesThisWeek: String(facts.minutesThisWeek),
+      quizName: String((extra && extra.quizName) || ""),
+      quizScore: String((extra && extra.quizScore) || ""),
+    };
+    let subject = String(template.subject);
+    let body = String(template.htmlBody);
+    // The two block tokens usually sit in a paragraph of their own
+    body = body.replace(/<p>\s*\{nextSteps\}\s*<\/p>/g, "{nextSteps}").replace(/<p>\s*\{planButton\}\s*<\/p>/g, "{planButton}");
+    for (const k of Object.keys(values)) {
+      const token = new RegExp("\\{" + k + "\\}", "g");
+      subject = subject.replace(token, () => values[k]);
+      body = body.replace(token, () => escapeEmailHtml(values[k]));
+    }
+    // "1 steps" reads badly: tidy the singular
+    subject = subject.replace(/\b1 steps\b/g, "1 step");
+    body = body.replace(/\b1 steps\b/g, "1 step");
+    body = body.replace(/\{nextSteps\}/g, () => studyNextStepsHtml(facts.next))
+               .replace(/\{planButton\}/g, () => studyPlanButtonHtml());
+
+    const unsubscribeLink = `${STUDY_UNSUBSCRIBE_URL}?u=${encodeURIComponent(uid)}&k=${encodeURIComponent(unsubKey)}`;
+    const fullBody = `<p>Dear ${escapeEmailHtml(firstName)},</p>` + body;
+
+    const client = new postmark.ServerClient(process.env.POSTMARK_API_TOKEN);
+    const result = await client.sendEmail({
+      From: STUDY_EMAIL_FROM,
+      To: email,
+      ReplyTo: EMAIL_REPLY_TO,
+      Subject: subject,
+      HtmlBody: wrapStudyEmailHtml(fullBody, subject, unsubscribeLink),
+      TextBody: htmlToText(fullBody) + `\n\nStop Study Plan emails: ${unsubscribeLink}`,
+      MessageStream: "outbound",
+    });
+
+    await db.collection("emailSendLog").add({
+      type: templateKey,
+      subject: subject,
+      totalRecipients: 1,
+      sent: 1,
+      failed: 0,
+      errors: [],
+      userId: uid,
+      recipientEmail: email,
+      postmarkMessageId: result.MessageID || null,
+      sentAt: admin.firestore.FieldValue.serverTimestamp(),
+    });
+    console.log(`[study] Sent ${templateKey} to ${email} (${uid})`);
+    return true;
+  } catch (err) {
+    console.error(`[study] Failed to send ${templateKey} to ${uid}:`, err.message || err);
+    try {
+      await db.collection("emailSendLog").add({
+        type: templateKey,
+        totalRecipients: 1,
+        sent: 0,
+        failed: 1,
+        errors: [{ email: email, code: -1, message: String(err.message || err) }],
+        userId: uid,
+        sentAt: admin.firestore.FieldValue.serverTimestamp(),
+      });
+    } catch (logErr) {
+      console.error("[study] Failed to write audit log:", logErr.message);
+    }
+    return false;
+  }
+}
+
+/** May this member be emailed at all? Returns a reason string if not. */
+function studyEmailBlocked(userData, state) {
+  if (!state || state.emails !== true) return "not opted in";
+  if (!userData || userData.studyPlanEmails !== true) return "not opted in";
+  if (!userHasProAccess(userData)) return "no Pro access";
+  if (!String(userData.firstName || "").trim() || !String(userData.email || "").trim()) return "missing firstName or email";
+  return "";
+}
+
+/**
+ * Welcome first, then any celebration that is due. Used by both the
+ * on-progress trigger and the daily job. Returns the template key sent, or "".
+ */
+async function sendStudyWelcomeOrCelebration(uid, userData, state, facts, today, templateCache) {
+  const ref = studyStateRef(uid);
+  const mail = state.mail || {};
+  if (!mail.welcome) {
+    const key = await claimStudyEmail(ref, today, true, (m) => !m.welcome, { "mail.welcome": true });
+    if (!key) return "";
+    return (await sendStudyEmail(uid, userData, "studyWelcome", facts, {}, key, templateCache)) ? "studyWelcome" : "";
+  }
+  const due = studyCelebrationDue(state, facts);
+  if (!due) return "";
+  const key = await claimStudyEmail(ref, today, false, (m) => {
+    const again = studyCelebrationDue(Object.assign({}, state, { mail: m }), facts);
+    return !!again && again.key === due.key;
+  }, due.updates);
+  if (!key) return "";
+  return (await sendStudyEmail(uid, userData, due.key, facts, due.extra, key, templateCache)) ? due.key : "";
+}
+
+/**
+ * Runs whenever a member's Study Plan progress is saved. Sends the welcome,
+ * or a celebration, straight away. Ignores saves that only changed "mail"
+ * (those are this code's own writes).
+ */
+exports.studyPlanOnProgress = onDocumentWritten(
+  { document: STUDY_STATE_PATH, secrets: ["POSTMARK_API_TOKEN"], retry: false },
+  async (event) => {
+    try {
+      const after = event.data.after.exists ? event.data.after.data() : null;
+      if (!after || after.emails !== true || !after.path) return;
+      const before = event.data.before.exists ? event.data.before.data() : {};
+      const fingerprint = (s) => JSON.stringify([
+        s.path || "", s.emails === true, Object.keys(s.ticks || {}).length,
+        s.lastCheckpoint ? String(s.lastCheckpoint.block || "") + "|" + String(s.lastCheckpoint.score || "") : "",
+        s.summary ? String(s.summary.pathId || "") : "",
+      ]);
+      if (fingerprint(before) === fingerprint(after)) return;
+
+      if (!(await isStudyPlanEmailsEnabled())) return;
+      const uid = event.params.userId;
+      const userSnap = await db.collection("users").doc(uid).get();
+      if (!userSnap.exists) return;
+      const userData = userSnap.data();
+      if (studyEmailBlocked(userData, after)) return;
+
+      const now = new Date();
+      const facts = studyFacts(after, now);
+      if (!facts) return;
+      await sendStudyWelcomeOrCelebration(uid, userData, after, facts, ukDateOf(now), {});
+    } catch (err) {
+      console.error("[study] studyPlanOnProgress error:", err);
+    }
+  }
+);
+
+/**
+ * Every day at 9am UK time: catches up any welcome or celebration that was
+ * held back, sends the day-3 nudge, and on Sundays sends the weekly email.
+ */
+exports.studyPlanEmailsDaily = onSchedule(
+  {
+    schedule: "0 9 * * *",
+    timeZone: "Europe/London",
+    secrets: ["POSTMARK_API_TOKEN"],
+    retryCount: 0,
+    timeoutSeconds: 540,
+  },
+  async () => {
+    try {
+      if (!(await isStudyPlanEmailsEnabled())) {
+        console.log("[study] studyPlanEmailsDaily: switched off");
+        return;
+      }
+      const now = new Date();
+      const today = ukDateOf(now);
+      const sunday = isUkSunday(now);
+      const snap = await db.collection("users").where("studyPlanEmails", "==", true).get();
+      const templateCache = {};
+      let sent = 0;
+
+      for (const d of snap.docs) {
+        try {
+          const uid = d.id;
+          const userData = d.data();
+          const ref = studyStateRef(uid);
+          const stateSnap = await ref.get();
+          if (!stateSnap.exists) continue;
+          const state = stateSnap.data();
+          if (studyEmailBlocked(userData, state)) continue;
+          const facts = studyFacts(state, now);
+          if (!facts) continue;
+          const mail = state.mail || {};
+
+          // 1. Welcome or celebration
+          if (await sendStudyWelcomeOrCelebration(uid, userData, state, facts, today, templateCache)) { sent++; continue; }
+          if (!mail.welcome) continue;          // welcome could not be sent yet; nothing else until it has
+          if (mail.lastSentDate === today) continue;
+
+          if (facts.done >= facts.total) continue; // path finished: no nudges or weekly notes
+
+          const startedAt = toDateOrNull(state.startedAt);
+          const daysIn = startedAt ? daysBetweenUkDates(ukDateOf(startedAt), today) : 0;
+
+          // 2. Day-3 nudge: started 3 to 6 days ago and nothing ticked
+          if (daysIn >= 3 && daysIn <= 6 && facts.done === 0 && !mail.day3) {
+            const key = await claimStudyEmail(ref, today, false, (m) => !m.day3, { "mail.day3": true });
+            if (key && await sendStudyEmail(uid, userData, "studyDay3", facts, {}, key, templateCache)) sent++;
+            continue;
+          }
+
+          // 3. Weekly email, Sundays only, once they are at least 6 days in
+          if (!sunday || daysIn < 6 || mail.lastWeekly === today) continue;
+          let weeklyKey = "", updates = { "mail.lastWeekly": today };
+          if (facts.stepsThisWeek > 0) {
+            weeklyKey = "studyWeekly";
+            updates["mail.quietCount"] = 0;
+            updates["mail.comeBack"] = false;
+          } else if ((Number(mail.quietCount) || 0) < 2) {
+            weeklyKey = "studyWeeklyQuiet";
+            updates["mail.quietCount"] = (Number(mail.quietCount) || 0) + 1;
+          } else if (!mail.comeBack) {
+            weeklyKey = "studyComeBack";
+            updates["mail.comeBack"] = true;
+          }
+          if (!weeklyKey) continue;
+          const key = await claimStudyEmail(ref, today, false, (m) => m.lastWeekly !== today, updates);
+          if (key && await sendStudyEmail(uid, userData, weeklyKey, facts, {}, key, templateCache)) sent++;
+        } catch (memberErr) {
+          console.error(`[study] studyPlanEmailsDaily: ${d.id} failed:`, memberErr.message || memberErr);
+        }
+      }
+      console.log(`[study] studyPlanEmailsDaily: checked ${snap.size}, sent ${sent}`);
+    } catch (err) {
+      console.error("[study] studyPlanEmailsDaily error:", err);
+    }
+  }
+);
+
+/**
+ * The "Stop Study Plan emails" link in every email.
+ * GET shows a confirm button (so a mail scanner opening the link changes
+ * nothing); POST turns the emails off.
+ */
+exports.studyPlanUnsubscribe = onRequest(
+  { memory: "128MiB", maxInstances: 3 },
+  async (req, res) => {
+    const page = (title, inner) => `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex">
+<title>${title} | Paramind</title></head>
+<body style="margin:0;font-family:'Helvetica Neue',Arial,sans-serif;background:#f5f5f5;color:#12303A;">
+<div style="max-width:480px;margin:48px auto;background:#fff;border-radius:16px;padding:28px;text-align:center;line-height:1.5;">
+<h1 style="font-size:22px;margin:0 0 12px;">${title}</h1>${inner}
+<p style="margin:24px 0 0;"><a href="${STUDY_PLAN_URL}" style="color:#1F7383;font-weight:bold;">Back to my Study Plan</a></p>
+</div></body></html>`;
+    try {
+      const src = req.method === "POST" ? (req.body || {}) : (req.query || {});
+      const uid = String(src.u || "");
+      const key = String(src.k || "");
+      if (!/^[A-Za-z0-9]{1,128}$/.test(uid) || !/^[a-f0-9]{48}$/.test(key)) {
+        return res.status(400).send(page("This link is not valid", "<p>Please use the link from your most recent Study Plan email.</p>"));
+      }
+      const ref = studyStateRef(uid);
+      const snap = await ref.get();
+      const state = snap.exists ? snap.data() : null;
+      if (!state || !state.mail || state.mail.key !== key) {
+        return res.status(400).send(page("This link is not valid", "<p>Please use the link from your most recent Study Plan email.</p>"));
+      }
+      if (req.method === "POST") {
+        await ref.update({ emails: false });
+        await db.collection("users").doc(uid).update({ studyPlanEmails: false });
+        console.log(`[study] ${uid} unsubscribed from Study Plan emails`);
+        return res.status(200).send(page("Study Plan emails are off", "<p>You will not get any more Study Plan emails. Your plan and your ticks are untouched.</p><p>You can turn the emails back on from your Study Plan at any time.</p>"));
+      }
+      return res.status(200).send(page("Stop Study Plan emails?",
+        `<p>This turns off the weekly note and the milestone emails. Your plan and your ticks stay as they are.</p>
+<form method="POST" action="${STUDY_UNSUBSCRIBE_URL}">
+<input type="hidden" name="u" value="${uid}"><input type="hidden" name="k" value="${key}">
+<button type="submit" style="background:#1F7383;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-size:16px;font-weight:bold;cursor:pointer;">Yes, stop these emails</button>
+</form>`));
+    } catch (err) {
+      console.error("[study] studyPlanUnsubscribe error:", err);
+      return res.status(500).send(page("Something went wrong", "<p>Please try the link again in a few minutes.</p>"));
+    }
+  }
+);
