@@ -2923,6 +2923,1547 @@ window.STUDY_CHECKPOINTS = {
     "why": "A patient left at home needs to know exactly when to call back."
    }
   ]
+ },
+ "y3_missing": {
+  "title": "What am I missing?",
+  "path": "Year 3",
+  "stepId": "y3_missing_w4_check1",
+  "questions": [
+   {
+    "q": "What is fixation error?",
+    "options": [
+     "Forgetting the patient’s name",
+     "Locking onto one explanation and missing evidence against it",
+     "Taking too long on scene",
+     "Using the wrong form"
+    ],
+    "answer": 1,
+    "why": "Once fixed on one answer, it becomes hard to see anything that does not fit."
+   },
+   {
+    "q": "Which habit best protects against fixation?",
+    "options": [
+     "Asking “what else could this be?” at set points",
+     "Working faster",
+     "Trusting the first handover",
+     "Skipping the history"
+    ],
+    "answer": 0,
+    "why": "A deliberate pause to consider other causes is the simplest defence."
+   },
+   {
+    "q": "An older patient with diabetes reports indigestion, tiredness and feeling “not right”. Which cause must not be missed?",
+    "options": [
+     "A cold",
+     "A pulled muscle",
+     "Hay fever",
+     "A heart attack without typical chest pain"
+    ],
+    "answer": 3,
+    "why": "A heart attack can present quietly, particularly in older patients and those with diabetes."
+   },
+   {
+    "q": "A patient with COPD suddenly gets much worse, with reduced breath sounds on one side. What should be considered?",
+    "options": [
+     "A normal flare-up",
+     "Anxiety",
+     "A collapsed lung",
+     "A cold"
+    ],
+    "answer": 2,
+    "why": "A sudden change that is one-sided is not a typical flare-up."
+   },
+   {
+    "q": "An older adult is “not herself” and “off her legs”, with a low temperature. What should be considered?",
+    "options": [
+     "Normal ageing",
+     "Sepsis, which can present with a low temperature",
+     "Tiredness",
+     "Low mood"
+    ],
+    "answer": 1,
+    "why": "Sepsis in older adults often shows as a change in behaviour or mobility, and the temperature may be low."
+   },
+   {
+    "q": "A man who smells of alcohol is hard to wake after a fall. What must not be assumed?",
+    "options": [
+     "That it is only the alcohol",
+     "That he fell",
+     "That he needs assessing",
+     "That he has a name"
+    ],
+    "answer": 0,
+    "why": "A head injury and a low blood sugar both look like intoxication."
+   },
+   {
+    "q": "Several people in one household have headaches and nausea on a cold evening. What should be considered?",
+    "options": [
+     "Food poisoning only",
+     "Migraine",
+     "Stress",
+     "Carbon monoxide"
+    ],
+    "answer": 3,
+    "why": "Similar symptoms in several people in one building should raise the question."
+   },
+   {
+    "q": "A patient’s face droops on one side, and they cannot wrinkle their forehead on that side either. This pattern is more typical of:",
+    "options": [
+     "A stroke",
+     "A migraine",
+     "A facial nerve palsy",
+     "A dental abscess"
+    ],
+    "answer": 2,
+    "why": "In a stroke the forehead is usually spared. This does not replace a full stroke assessment."
+   },
+   {
+    "q": "A patient has a sudden, severe headache during exertion and then collapses. Which cause must be considered?",
+    "options": [
+     "A tension headache",
+     "Bleeding around the brain",
+     "Dehydration",
+     "Sinusitis"
+    ],
+    "answer": 1,
+    "why": "A sudden severe headache with collapse is a bleed until proven otherwise."
+   },
+   {
+    "q": "A runner collapses at the finish line, is very hot and is confused. What does the confusion suggest?",
+    "options": [
+     "Heat stroke, which is an emergency",
+     "Simple tiredness",
+     "Low mood",
+     "A sprain"
+    ],
+    "answer": 0,
+    "why": "Confusion separates heat stroke from simpler heat exhaustion."
+   },
+   {
+    "q": "What is “satisfaction of search”?",
+    "options": [
+     "Finishing a call on time",
+     "Enjoying an assessment",
+     "Searching a property",
+     "Stopping looking once you have found one problem"
+    ],
+    "answer": 3,
+    "why": "The first finding is not always the only one, or the most important."
+   },
+   {
+    "q": "What is diagnostic momentum?",
+    "options": [
+     "Making a diagnosis quickly",
+     "A fast pulse",
+     "A label being passed on and accepted without being questioned",
+     "A patient’s recovery"
+    ],
+    "answer": 2,
+    "why": "Each person who repeats a label makes it harder to challenge."
+   },
+   {
+    "q": "You are told a patient is “just anxious”. What should you do?",
+    "options": [
+     "Accept it",
+     "Assess the patient yourself",
+     "Leave",
+     "Tell the patient to relax"
+    ],
+    "answer": 1,
+    "why": "A handover is information, not a conclusion."
+   },
+   {
+    "q": "A patient with chest pain has an ECG that looks normal. This means:",
+    "options": [
+     "A heart attack is not ruled out",
+     "The heart is definitely fine",
+     "The pain is muscular",
+     "No further assessment is needed"
+    ],
+    "answer": 0,
+    "why": "A single normal ECG does not exclude a cardiac cause."
+   },
+   {
+    "q": "A patient labelled as a possible stroke has a low blood sugar. What does this show?",
+    "options": [
+     "The meter is faulty",
+     "Strokes cause low blood sugar",
+     "Nothing useful",
+     "Why the mimics are checked before the label is accepted"
+    ],
+    "answer": 3,
+    "why": "A low blood sugar can produce the same signs as a stroke."
+   }
+  ]
+ },
+ "y3_staygo": {
+  "title": "Stay or go",
+  "path": "Year 3",
+  "stepId": "y3_staygo_w5_check1",
+  "questions": [
+   {
+    "q": "What matters most when deciding a patient can safely stay at home?",
+    "options": [
+     "How busy the hospital is",
+     "The risks have been assessed and there is a clear plan if things get worse",
+     "The time of day",
+     "How far away the hospital is"
+    ],
+    "answer": 1,
+    "why": "A safe decision rests on assessment, capacity, support and a safety net."
+   },
+   {
+    "q": "How should clinical guidelines be used?",
+    "options": [
+     "To support your judgement, with any departure from them justified and recorded",
+     "As rules with no exceptions",
+     "Only when you are unsure",
+     "Only by senior staff"
+    ],
+    "answer": 0,
+    "why": "Guidelines inform decisions. They do not make them for you."
+   },
+   {
+    "q": "What is JRCALC?",
+    "options": [
+     "A hospital department",
+     "A triage tool",
+     "A type of ECG",
+     "The UK ambulance services’ clinical practice guidelines"
+    ],
+    "answer": 3,
+    "why": "JRCALC and your trust’s guidelines are the source for clinical management."
+   },
+   {
+    "q": "A patient with capacity declines to go to hospital. What must be recorded?",
+    "options": [
+     "Only that they refused",
+     "Nothing",
+     "The capacity assessment, the advice given and the safety-net plan",
+     "Their favourite hospital"
+    ],
+    "answer": 2,
+    "why": "The record should show the decision was informed and what the patient was told."
+   },
+   {
+    "q": "A patient looks well overall but has one red flag. What does that mean for your decision?",
+    "options": [
+     "Ignore it if everything else is normal",
+     "A single red flag can outweigh an otherwise reassuring picture",
+     "Red flags only matter in pairs",
+     "It makes no difference"
+    ],
+    "answer": 1,
+    "why": "Red flags exist because they predict serious illness even when the patient looks well."
+   },
+   {
+    "q": "Which social factor most affects whether a patient can stay at home?",
+    "options": [
+     "Whether anyone is there to notice if they get worse",
+     "The size of the house",
+     "What is on television",
+     "The colour of the front door"
+    ],
+    "answer": 0,
+    "why": "A safety net only works if someone can act on it."
+   },
+   {
+    "q": "What is shared decision-making?",
+    "options": [
+     "The crew deciding together without the patient",
+     "The family deciding",
+     "The hospital deciding",
+     "Working through the options and risks with the patient to reach a decision together"
+    ],
+    "answer": 3,
+    "why": "Patients make better decisions when they understand the options."
+   },
+   {
+    "q": "Why do alternative pathways such as a GP, 111 or a falls team matter?",
+    "options": [
+     "They save the crew time",
+     "They are always quicker",
+     "They get the patient the right care in the right place",
+     "They replace the assessment"
+    ],
+    "answer": 2,
+    "why": "The emergency department is not the best place for every patient."
+   },
+   {
+    "q": "A patient lacks capacity for a decision. How should you act?",
+    "options": [
+     "As the family tells you",
+     "In their best interests, using the least restrictive option",
+     "As you would want for yourself",
+     "By doing nothing"
+    ],
+    "answer": 1,
+    "why": "Best interests decisions consider the patient’s wishes and those close to them."
+   },
+   {
+    "q": "A total NEWS2 score of 5 or 6 signals the need for:",
+    "options": [
+     "An urgent clinical response",
+     "No action",
+     "Routine review next week",
+     "Discharge"
+    ],
+    "answer": 0,
+    "why": "A score of 5 or 6 is a threshold for urgent assessment."
+   },
+   {
+    "q": "An older patient is uninjured after a fall, but it is their third this week. What does that tell you?",
+    "options": [
+     "They are clumsy",
+     "Nothing",
+     "They should stay in bed",
+     "Something underlying is causing the falls and needs looking into"
+    ],
+    "answer": 3,
+    "why": "Repeated falls are a red flag in their own right."
+   },
+   {
+    "q": "You are unsure whether a patient should stay at home. What is the best step?",
+    "options": [
+     "Guess",
+     "Let the family decide",
+     "Seek senior clinical advice",
+     "Leave quickly"
+    ],
+    "answer": 2,
+    "why": "Asking for advice is part of safe practice, not a weakness."
+   },
+   {
+    "q": "A patient on blood-thinning medicine has had a head injury and feels fine. How does the medicine affect your decision?",
+    "options": [
+     "It makes no difference",
+     "It lowers your threshold for hospital assessment",
+     "It means they can stay at home",
+     "It rules out bleeding"
+    ],
+    "answer": 1,
+    "why": "The risk of delayed bleeding is higher, so more caution is needed."
+   },
+   {
+    "q": "A patient’s condition is time-critical. What does that mean for your time on scene?",
+    "options": [
+     "Keep it short and move towards definitive care",
+     "Take a full social history first",
+     "Wait for a second crew",
+     "Complete all paperwork before leaving"
+    ],
+    "answer": 0,
+    "why": "When time matters, a long scene time harms the patient."
+   },
+   {
+    "q": "Which safety-netting advice is best?",
+    "options": [
+     "“Call if you’re worried”",
+     "“You’ll be fine”",
+     "“See how it goes”",
+     "“If the pain spreads, you feel faint or you are sick again in the next 24 hours, call 999”"
+    ],
+    "answer": 3,
+    "why": "Specific symptoms, a timescale and a clear action make advice usable."
+   }
+  ]
+ },
+ "y3_groups": {
+  "title": "Children, pregnancy and mental health",
+  "path": "Year 3",
+  "stepId": "y3_groups_w5_check1",
+  "questions": [
+   {
+    "q": "How do a young child’s normal heart rate and breathing rate compare with an adult’s?",
+    "options": [
+     "They are the same",
+     "They are faster",
+     "They are slower",
+     "They cannot be measured"
+    ],
+    "answer": 1,
+    "why": "Normal ranges change with age, so a child’s observations are judged against their age group."
+   },
+   {
+    "q": "In a seriously unwell child, a low blood pressure is:",
+    "options": [
+     "A late sign",
+     "The first sign",
+     "Never seen",
+     "Reassuring"
+    ],
+    "answer": 0,
+    "why": "Children compensate well and then deteriorate suddenly."
+   },
+   {
+    "q": "Which of these is a worrying sign in an infant?",
+    "options": [
+     "Crying loudly",
+     "Feeding well",
+     "Sleeping after a feed",
+     "Grunting with each breath"
+    ],
+    "answer": 3,
+    "why": "Grunting is a sign of serious breathing difficulty."
+   },
+   {
+    "q": "A child has a fever and a rash that does not fade when pressed. This is:",
+    "options": [
+     "Probably a heat rash",
+     "A normal childhood rash",
+     "An emergency",
+     "An allergy to soap"
+    ],
+    "answer": 2,
+    "why": "A non-blanching rash with fever must be treated as serious infection until proven otherwise."
+   },
+   {
+    "q": "A parent says “I can’t explain it, but something is wrong with my child”. How should this be treated?",
+    "options": [
+     "As anxiety",
+     "As a red flag",
+     "As irrelevant",
+     "As exaggeration"
+    ],
+    "answer": 1,
+    "why": "Parents know their child’s normal. Their concern is clinical information."
+   },
+   {
+    "q": "Which findings suggest dehydration in a baby?",
+    "options": [
+     "A sunken soft spot and fewer wet nappies",
+     "A loud cry",
+     "Pink cheeks",
+     "A good appetite"
+    ],
+    "answer": 0,
+    "why": "Fewer wet nappies and a sunken fontanelle are important signs."
+   },
+   {
+    "q": "A child has an injury that does not fit the explanation given, and there was a delay in calling. What should you do?",
+    "options": [
+     "Nothing",
+     "Confront the parents",
+     "Leave it to the hospital to notice",
+     "Raise a safeguarding concern through the proper route"
+    ],
+    "answer": 3,
+    "why": "Everyone who sees a child has a duty to raise safeguarding concerns."
+   },
+   {
+    "q": "Why can lying flat on the back cause problems in late pregnancy?",
+    "options": [
+     "It causes heartburn only",
+     "It harms the spine",
+     "The womb can press on major blood vessels and lower the blood pressure",
+     "It stops labour"
+    ],
+    "answer": 2,
+    "why": "The weight of the womb can reduce blood returning to the heart."
+   },
+   {
+    "q": "In later pregnancy, which group of symptoms is a red flag?",
+    "options": [
+     "Mild backache",
+     "Severe headache, visual disturbance and pain under the ribs",
+     "Feeling the baby move",
+     "Tiredness"
+    ],
+    "answer": 1,
+    "why": "These are warning signs of a serious blood pressure disorder of pregnancy."
+   },
+   {
+    "q": "In early pregnancy, bleeding with abdominal pain or shoulder-tip pain suggests:",
+    "options": [
+     "An ectopic pregnancy",
+     "Indigestion",
+     "A urine infection",
+     "A pulled muscle"
+    ],
+    "answer": 0,
+    "why": "An ectopic pregnancy can bleed internally and is life-threatening."
+   },
+   {
+    "q": "Why can a pregnant patient lose a lot of blood before showing signs?",
+    "options": [
+     "They feel less pain",
+     "Their blood cannot clot",
+     "Their heart rate cannot change",
+     "Their blood volume is increased, so they compensate for longer"
+    ],
+    "answer": 3,
+    "why": "Normal-looking observations can be falsely reassuring in pregnancy."
+   },
+   {
+    "q": "A pregnant patient reports that the baby is moving much less than usual. This:",
+    "options": [
+     "Is normal near the end",
+     "Can wait until the next appointment",
+     "Needs maternity assessment",
+     "Means labour has started"
+    ],
+    "answer": 2,
+    "why": "Reduced movements are a recognised warning sign."
+   },
+   {
+    "q": "A patient is suddenly confused and behaving strangely. What must be considered before a mental health cause?",
+    "options": [
+     "Nothing",
+     "Physical causes such as low blood sugar, infection or head injury",
+     "Their politics",
+     "The weather"
+    ],
+    "answer": 1,
+    "why": "Physical illness often shows as a change in behaviour."
+   },
+   {
+    "q": "Does asking a patient directly about thoughts of harming themselves increase the risk?",
+    "options": [
+     "No, and it is an important part of the assessment",
+     "Yes, always",
+     "Only in young people",
+     "Only at night"
+    ],
+    "answer": 0,
+    "why": "Asking directly shows you are taking them seriously and gives you the information you need."
+   },
+   {
+    "q": "What helps most when a patient in crisis is agitated?",
+    "options": [
+     "Raising your voice",
+     "Standing close over them",
+     "Giving several instructions at once",
+     "Staying calm, giving space and listening"
+    ],
+    "answer": 3,
+    "why": "A calm manner and personal space lower the temperature."
+   }
+  ]
+ },
+ "y3_ecg": {
+  "title": "Time-critical ECGs",
+  "path": "Year 3",
+  "stepId": "y3_ecg_w5_check1",
+  "questions": [
+   {
+    "q": "ST elevation is significant when it appears in:",
+    "options": [
+     "A single lead",
+     "Two or more leads looking at the same area of the heart",
+     "Lead aVR only",
+     "Any lead with movement artefact"
+    ],
+    "answer": 1,
+    "why": "A pattern across neighbouring leads points to one territory of the heart."
+   },
+   {
+    "q": "Leads II, III and aVF look at which part of the heart?",
+    "options": [
+     "The inferior wall",
+     "The anterior wall",
+     "The lateral wall",
+     "The right atrium"
+    ],
+    "answer": 0,
+    "why": "II, III and aVF are the inferior leads."
+   },
+   {
+    "q": "Leads V1 to V4 look at which part of the heart?",
+    "options": [
+     "The inferior wall",
+     "The lateral wall",
+     "The posterior wall",
+     "The front of the heart"
+    ],
+    "answer": 3,
+    "why": "V1 to V4 are the septal and anterior leads."
+   },
+   {
+    "q": "Leads I, aVL, V5 and V6 look at which part of the heart?",
+    "options": [
+     "The inferior wall",
+     "The right ventricle",
+     "The lateral wall",
+     "The septum"
+    ],
+    "answer": 2,
+    "why": "I, aVL, V5 and V6 are the lateral leads."
+   },
+   {
+    "q": "What are reciprocal changes?",
+    "options": [
+     "A second ECG",
+     "ST depression in leads opposite the area of ST elevation",
+     "A change in heart rate",
+     "Movement artefact"
+    ],
+    "answer": 1,
+    "why": "Reciprocal ST depression makes a true STEMI pattern more likely."
+   },
+   {
+    "q": "Which ECG feature is the classic early sign of a high potassium?",
+    "options": [
+     "Tall, peaked T waves",
+     "A short PR interval",
+     "Deep Q waves",
+     "An irregular rhythm"
+    ],
+    "answer": 0,
+    "why": "Tall, tented T waves are the early clue."
+   },
+   {
+    "q": "Which description fits left bundle branch block?",
+    "options": [
+     "A narrow QRS with a delta wave",
+     "A flat line",
+     "A sawtooth baseline",
+     "A wide QRS with a broad, notched R wave in the lateral leads"
+    ],
+    "answer": 3,
+    "why": "The left ventricle is activated late, which widens the QRS."
+   },
+   {
+    "q": "Which description fits right bundle branch block?",
+    "options": [
+     "A narrow QRS",
+     "Peaked T waves",
+     "A wide QRS with an “M” or rabbit-ear shape in V1",
+     "No P waves"
+    ],
+    "answer": 2,
+    "why": "The RSR pattern in V1 is the recognisable feature."
+   },
+   {
+    "q": "A patient with chest pain has a left bundle branch block that is new. How should this be regarded?",
+    "options": [
+     "As normal",
+     "As a significant finding",
+     "As artefact",
+     "As a slow heart rate"
+    ],
+    "answer": 1,
+    "why": "A new left bundle branch block with symptoms needs to be taken seriously."
+   },
+   {
+    "q": "What is seen on the ECG in Wolff-Parkinson-White?",
+    "options": [
+     "A short PR interval and a delta wave",
+     "A long PR interval",
+     "A flat line",
+     "A sawtooth baseline"
+    ],
+    "answer": 0,
+    "why": "An extra pathway lets the signal reach the ventricles early."
+   },
+   {
+    "q": "Why does a long QT interval matter?",
+    "options": [
+     "It causes a slow pulse",
+     "It causes a fever",
+     "It shows a heart attack",
+     "It raises the risk of a dangerous ventricular rhythm"
+    ],
+    "answer": 3,
+    "why": "A long QT can lead to torsades de pointes."
+   },
+   {
+    "q": "What does torsades de pointes look like?",
+    "options": [
+     "A flat line",
+     "A slow regular rhythm",
+     "A wide, fast rhythm that twists around the baseline",
+     "A narrow irregular rhythm"
+    ],
+    "answer": 2,
+    "why": "It is a form of ventricular tachycardia with a changing shape."
+   },
+   {
+    "q": "What is pulseless electrical activity (PEA)?",
+    "options": [
+     "A chaotic rhythm",
+     "An organised rhythm on the monitor with no pulse",
+     "A flat line",
+     "A pacemaker rhythm"
+    ],
+    "answer": 1,
+    "why": "The monitor shows activity, but the heart is not producing an output."
+   },
+   {
+    "q": "Which two cardiac arrest rhythms are non-shockable?",
+    "options": [
+     "Asystole and pulseless electrical activity",
+     "Ventricular fibrillation and pulseless ventricular tachycardia",
+     "Atrial fibrillation and flutter",
+     "Sinus tachycardia and SVT"
+    ],
+    "answer": 0,
+    "why": "The arrest rhythms are grouped as shockable and non-shockable."
+   },
+   {
+    "q": "What does ventricular fibrillation look like?",
+    "options": [
+     "A regular narrow rhythm",
+     "A slow wide rhythm",
+     "A sawtooth baseline",
+     "A chaotic trace with no recognisable complexes"
+    ],
+    "answer": 3,
+    "why": "There is no organised activity, so there is no output."
+   }
+  ]
+ },
+ "y3_others": {
+  "title": "Working with others",
+  "path": "Year 3",
+  "stepId": "y3_others_w4_check1",
+  "questions": [
+   {
+    "q": "You are phoning a GP about a patient. What should come first?",
+    "options": [
+     "The patient’s full history",
+     "Who you are, who the patient is and why you are calling",
+     "Your recommendation",
+     "The patient’s address"
+    ],
+    "answer": 1,
+    "why": "The Situation sets the scene so the listener knows what to listen for."
+   },
+   {
+    "q": "In SBAR, what makes a good Recommendation?",
+    "options": [
+     "Saying clearly what you need and by when",
+     "Leaving it for the other person to work out",
+     "Repeating the history",
+     "Apologising for calling"
+    ],
+    "answer": 0,
+    "why": "A clear request gets a clear answer."
+   },
+   {
+    "q": "When breaking bad news, which wording is best?",
+    "options": [
+     "“They have passed on”",
+     "“We lost them”",
+     "“They are in a better place”",
+     "“I am very sorry, they have died”"
+    ],
+    "answer": 3,
+    "why": "Plain words avoid misunderstanding at a moment when people struggle to take things in."
+   },
+   {
+    "q": "After giving bad news, what is most helpful?",
+    "options": [
+     "Leaving at once",
+     "Filling the silence with facts",
+     "Allowing silence and staying with the person",
+     "Changing the subject"
+    ],
+    "answer": 2,
+    "why": "People need time, and silence is part of the conversation."
+   },
+   {
+    "q": "A relative is angry and shouting. What is the best first response?",
+    "options": [
+     "Shout back",
+     "Acknowledge how they feel and listen",
+     "Ignore them",
+     "Threaten to leave"
+    ],
+    "answer": 1,
+    "why": "Anger usually comes from fear, and being heard takes the heat out of it."
+   },
+   {
+    "q": "How can you check a patient has understood your explanation?",
+    "options": [
+     "Ask them to tell you in their own words what they will do",
+     "Ask “do you understand?”",
+     "Repeat it louder",
+     "Give them a leaflet"
+    ],
+    "answer": 0,
+    "why": "Hearing it back shows what was actually understood."
+   },
+   {
+    "q": "When is it acceptable to share a patient’s information without their consent?",
+    "options": [
+     "Whenever it is convenient",
+     "When a relative asks",
+     "Never",
+     "When there is a safeguarding concern or a risk of serious harm"
+    ],
+    "answer": 3,
+    "why": "Confidentiality is important but not absolute."
+   },
+   {
+    "q": "You have a safeguarding concern about an adult. What is your duty?",
+    "options": [
+     "To investigate it yourself",
+     "To keep it to yourself",
+     "To report it through the proper route",
+     "To tell the neighbours"
+    ],
+    "answer": 2,
+    "why": "Your role is to recognise and refer, not to investigate."
+   },
+   {
+    "q": "What is NHS 111 for?",
+    "options": [
+     "Life-threatening emergencies",
+     "Urgent problems that are not life-threatening",
+     "Booking operations",
+     "Dental check-ups only"
+    ],
+    "answer": 1,
+    "why": "111 directs people to the right service when it is urgent but not an emergency."
+   },
+   {
+    "q": "What is graded assertiveness?",
+    "options": [
+     "Raising a concern in steps, more firmly each time, until it is heard",
+     "Shouting",
+     "Staying quiet out of respect",
+     "Reporting a colleague after the job"
+    ],
+    "answer": 0,
+    "why": "It gives a structure for speaking up to someone senior."
+   },
+   {
+    "q": "A patient does not speak English. Who should interpret a clinical conversation?",
+    "options": [
+     "Their young child",
+     "A neighbour",
+     "Nobody",
+     "A professional interpreter where possible"
+    ],
+    "answer": 3,
+    "why": "Children and relatives may leave things out or be distressed by what they hear."
+   },
+   {
+    "q": "You arrive to hand over and the receiving clinician is busy with another task. What should you do?",
+    "options": [
+     "Start talking anyway",
+     "Hand over to the patient",
+     "Wait until you have their full attention, unless the patient is time-critical",
+     "Leave the paperwork and go"
+    ],
+    "answer": 2,
+    "why": "A handover nobody is listening to has not happened."
+   },
+   {
+    "q": "You take telephone advice from a GP. What should be recorded?",
+    "options": [
+     "Nothing",
+     "Who gave the advice, when, and what was said",
+     "Only the GP’s surname",
+     "Only the outcome"
+    ],
+    "answer": 1,
+    "why": "The record should show whose advice you acted on."
+   },
+   {
+    "q": "Why should jargon be avoided with patients?",
+    "options": [
+     "They may agree without understanding",
+     "It takes longer",
+     "It is against the rules",
+     "It sounds unfriendly"
+    ],
+    "answer": 0,
+    "why": "People often nod along to words they do not understand."
+   },
+   {
+    "q": "What helps most when working with another emergency service on scene?",
+    "options": [
+     "Working separately",
+     "Waiting to be told what to do",
+     "Avoiding their staff",
+     "Sharing what you know and agreeing a plan together"
+    ],
+    "answer": 3,
+    "why": "A shared understanding of the situation keeps everyone safer."
+   }
+  ]
+ },
+ "y3_human": {
+  "title": "Human factors",
+  "path": "Year 3",
+  "stepId": "y3_human_w4_check1",
+  "questions": [
+   {
+    "q": "What are human factors?",
+    "options": [
+     "Faults in equipment",
+     "The way people, tasks, equipment and environment affect performance",
+     "Staffing levels",
+     "Patient complaints"
+    ],
+    "answer": 1,
+    "why": "Understanding them helps design work so mistakes are less likely."
+   },
+   {
+    "q": "Which is a sign of cognitive overload?",
+    "options": [
+     "Tunnel vision and missing information",
+     "Feeling calm",
+     "Working methodically",
+     "Asking good questions"
+    ],
+    "answer": 0,
+    "why": "As load rises, attention narrows and things get missed."
+   },
+   {
+    "q": "What is a deliberate reset?",
+    "options": [
+     "Restarting the monitor",
+     "Changing crews",
+     "Leaving the scene",
+     "Stopping, stepping back and reassessing from the beginning"
+    ],
+    "answer": 3,
+    "why": "A short pause can break fixation and bring the whole picture back."
+   },
+   {
+    "q": "How does fatigue affect clinical work?",
+    "options": [
+     "It has no effect",
+     "It improves focus",
+     "It slows thinking and makes errors more likely",
+     "It only affects driving"
+    ],
+    "answer": 2,
+    "why": "A tired clinician makes slower and poorer decisions."
+   },
+   {
+    "q": "What is situational awareness?",
+    "options": [
+     "Knowing the address",
+     "Knowing what is happening around you and what is likely to happen next",
+     "Knowing the patient’s name",
+     "Knowing the time"
+    ],
+    "answer": 1,
+    "why": "It means noticing, understanding and thinking ahead."
+   },
+   {
+    "q": "Why are checklists useful under stress?",
+    "options": [
+     "They reduce reliance on memory",
+     "They slow things down",
+     "They replace training",
+     "They impress patients"
+    ],
+    "answer": 0,
+    "why": "Memory is the first thing to fail under pressure."
+   },
+   {
+    "q": "What does HALT remind you to check in yourself?",
+    "options": [
+     "Heart, airway, lungs, temperature",
+     "History, allergies, last meal, treatment",
+     "Hazards, access, location, time",
+     "Hungry, angry, late, tired"
+    ],
+    "answer": 3,
+    "why": "These are common states in which people make more mistakes."
+   },
+   {
+    "q": "What is a just culture?",
+    "options": [
+     "Nobody is ever accountable",
+     "Individuals are blamed for every error",
+     "People can report mistakes and learn from them, while reckless behaviour is still dealt with",
+     "Only managers report incidents"
+    ],
+    "answer": 2,
+    "why": "People report honestly when they trust the response will be fair."
+   },
+   {
+    "q": "What is the duty of candour?",
+    "options": [
+     "Keeping errors confidential",
+     "Being open and honest with patients when something goes wrong",
+     "Reporting colleagues",
+     "Completing records on time"
+    ],
+    "answer": 1,
+    "why": "Patients and families are entitled to know when care has gone wrong."
+   },
+   {
+    "q": "Why report a near miss?",
+    "options": [
+     "So others can learn before someone is harmed",
+     "To assign blame",
+     "Because it is optional paperwork",
+     "To protect yourself"
+    ],
+    "answer": 0,
+    "why": "Near misses are free lessons."
+   },
+   {
+    "q": "What is a coroner’s inquest for?",
+    "options": [
+     "To punish those involved",
+     "To award compensation",
+     "To review a clinician’s registration",
+     "To establish who died, and when, where and how"
+    ],
+    "answer": 3,
+    "why": "An inquest finds facts. It does not decide blame."
+   },
+   {
+    "q": "What is a Prevention of Future Deaths report?",
+    "options": [
+     "A report by the family",
+     "A hospital audit",
+     "A coroner’s report raising concerns so that similar deaths can be avoided",
+     "A police statement"
+    ],
+    "answer": 2,
+    "why": "Organisations named in the report must respond."
+   },
+   {
+    "q": "Why say your plan out loud to your crew?",
+    "options": [
+     "To sound confident",
+     "So everyone shares the same picture and can spot a problem",
+     "To fill silence",
+     "Because it is a rule"
+    ],
+    "answer": 1,
+    "why": "A plan kept in your head cannot be checked by anyone else."
+   },
+   {
+    "q": "What is an authority gradient?",
+    "options": [
+     "The gap in seniority that can stop a junior person speaking up",
+     "A slope at the scene",
+     "A promotion route",
+     "A type of rota"
+    ],
+    "answer": 0,
+    "why": "A steep gradient silences the people who may have seen the problem."
+   },
+   {
+    "q": "During a complex job the team leader becomes absorbed in one hands-on task. What is the risk?",
+    "options": [
+     "None",
+     "The task will be done too well",
+     "The patient will be reassured",
+     "Nobody is watching the whole picture"
+    ],
+    "answer": 3,
+    "why": "A leader who steps back can see what the team cannot."
+   }
+  ]
+ },
+ "y3_mi": {
+  "title": "Major incidents",
+  "path": "Year 3",
+  "stepId": "y3_mi_w3_check1",
+  "questions": [
+   {
+    "q": "What is the aim of triage at a major incident?",
+    "options": [
+     "To treat casualties in the order they are found",
+     "To do the most for the most",
+     "To record names",
+     "To clear the scene"
+    ],
+    "answer": 1,
+    "why": "Resources are limited, so casualties are sorted by priority."
+   },
+   {
+    "q": "What does TST stand for?",
+    "options": [
+     "Ten Second Triage",
+     "Trauma Scene Triage",
+     "Timed Sorting Tool",
+     "Triage Support Team"
+    ],
+    "answer": 0,
+    "why": "Ten Second Triage is designed for rapid primary triage."
+   },
+   {
+    "q": "Who is Ten Second Triage designed to be used by?",
+    "options": [
+     "Doctors only",
+     "Paramedics only",
+     "Hospital staff",
+     "Any emergency responder who is first on scene"
+    ],
+    "answer": 3,
+    "why": "It is simple enough for all emergency services to use."
+   },
+   {
+    "q": "In Ten Second Triage, a casualty who can walk is:",
+    "options": [
+     "Priority 1",
+     "Priority 2",
+     "Priority 3",
+     "Not triaged"
+    ],
+    "answer": 2,
+    "why": "Walking casualties are the lowest priority at first sort."
+   },
+   {
+    "q": "How are the triage priorities usually labelled?",
+    "options": [
+     "P1 delayed, P2 urgent, P3 immediate",
+     "P1 immediate, P2 urgent, P3 delayed",
+     "P1 urgent, P2 delayed, P3 immediate",
+     "P1 walking, P2 lying, P3 sitting"
+    ],
+    "answer": 1,
+    "why": "P1 casualties need help first."
+   },
+   {
+    "q": "In Ten Second Triage, a casualty with severe bleeding is:",
+    "options": [
+     "Priority 1, and the bleeding is controlled",
+     "Priority 3",
+     "Left until last",
+     "Not triaged"
+    ],
+    "answer": 0,
+    "why": "Severe bleeding is the one thing dealt with during the sort."
+   },
+   {
+    "q": "What does MITT stand for?",
+    "options": [
+     "Medical Incident Transport Team",
+     "Multiple Injury Treatment Tool",
+     "Mass Incident Training Test",
+     "Major Incident Triage Tool"
+    ],
+    "answer": 3,
+    "why": "MITT is the tool used for more detailed triage."
+   },
+   {
+    "q": "How does MITT differ from Ten Second Triage?",
+    "options": [
+     "It is quicker",
+     "It needs no assessment",
+     "It uses physiological measurements such as breathing rate and heart rate",
+     "It is only for children"
+    ],
+    "answer": 2,
+    "why": "MITT takes longer and uses more clinical information."
+   },
+   {
+    "q": "Why is triage repeated?",
+    "options": [
+     "To fill time",
+     "Because casualties change",
+     "Because the first sort is always wrong",
+     "To practise"
+    ],
+    "answer": 1,
+    "why": "A casualty’s priority can rise or fall, so triage is repeated."
+   },
+   {
+    "q": "What does METHANE stand for at its first letter?",
+    "options": [
+     "Major incident declared",
+     "Mechanism",
+     "Medical history",
+     "Mobility"
+    ],
+    "answer": 0,
+    "why": "The report opens by saying a major incident is declared or on standby."
+   },
+   {
+    "q": "In METHANE, what does the “H” stand for?",
+    "options": [
+     "Hospital",
+     "History",
+     "Help",
+     "Hazards"
+    ],
+    "answer": 3,
+    "why": "Hazards tells others what dangers are present or possible."
+   },
+   {
+    "q": "In METHANE, what does the “N” stand for?",
+    "options": [
+     "Name of caller",
+     "Nearest hospital",
+     "Number of casualties",
+     "Next of kin"
+    ],
+    "answer": 2,
+    "why": "N gives the number, type and severity of casualties."
+   },
+   {
+    "q": "What is the role of the first ambulance crew at a major incident?",
+    "options": [
+     "To treat the first casualty they find",
+     "To assess the scene and report, not to start treating",
+     "To leave with one patient",
+     "To wait outside"
+    ],
+    "answer": 1,
+    "why": "The first crew’s report shapes the whole response."
+   },
+   {
+    "q": "Why not stop to treat each casualty fully during primary triage?",
+    "options": [
+     "Others who could be saved would be left waiting",
+     "It is against the law",
+     "Equipment is locked away",
+     "It upsets bystanders"
+    ],
+    "answer": 0,
+    "why": "Time spent on one casualty is time taken from the rest."
+   },
+   {
+    "q": "What is JESIP about?",
+    "options": [
+     "Ambulance rotas",
+     "Hospital handover",
+     "Patient records",
+     "The emergency services working together at incidents"
+    ],
+    "answer": 3,
+    "why": "Its principles include co-locating, communicating and co-ordinating."
+   }
+  ]
+ },
+ "y3_signoff": {
+  "title": "End of course check",
+  "path": "Year 3",
+  "stepId": "y3_signoff_w5_check1",
+  "questions": [
+   {
+    "q": "Who regulates paramedics in the UK?",
+    "options": [
+     "The Care Quality Commission",
+     "The Health and Care Professions Council",
+     "The General Medical Council",
+     "NHS England"
+    ],
+    "answer": 1,
+    "why": "The HCPC keeps the register and sets the standards."
+   },
+   {
+    "q": "“Paramedic” is:",
+    "options": [
+     "A protected title",
+     "A job description only",
+     "A title anyone can use",
+     "An honorary title"
+    ],
+    "answer": 0,
+    "why": "Only someone on the HCPC register may use it."
+   },
+   {
+    "q": "What does the HCPC expect of registrants on CPD?",
+    "options": [
+     "Nothing after qualifying",
+     "One course every ten years",
+     "Only mandatory training",
+     "A continuous record of learning, which may be audited"
+    ],
+    "answer": 3,
+    "why": "A sample of registrants is audited at each renewal."
+   },
+   {
+    "q": "For consent to be valid it must be voluntary, informed and:",
+    "options": [
+     "Written",
+     "Witnessed",
+     "Given by someone with capacity",
+     "Given by a relative"
+    ],
+    "answer": 2,
+    "why": "All three are needed."
+   },
+   {
+    "q": "What is Gillick competence?",
+    "options": [
+     "A driving standard",
+     "A child under 16 with enough understanding consenting to their own treatment",
+     "A capacity test for adults",
+     "A hospital policy"
+    ],
+    "answer": 1,
+    "why": "It depends on the child’s understanding of the particular decision."
+   },
+   {
+    "q": "The Mental Capacity Act applies to people aged:",
+    "options": [
+     "16 and over",
+     "18 and over",
+     "21 and over",
+     "All ages"
+    ],
+    "answer": 0,
+    "why": "It covers people aged 16 and over in England and Wales."
+   },
+   {
+    "q": "What does STAR stand for in an interview answer?",
+    "options": [
+     "Skills, Training, Aims, Results",
+     "Start, Talk, Answer, Review",
+     "Scene, Triage, Assess, Report",
+     "Situation, Task, Action, Result"
+    ],
+    "answer": 3,
+    "why": "STAR gives an answer a clear beginning, middle and end."
+   },
+   {
+    "q": "What is preceptorship?",
+    "options": [
+     "A disciplinary process",
+     "A type of degree",
+     "A period of structured support for newly qualified staff",
+     "A pay grade"
+    ],
+    "answer": 2,
+    "why": "It helps a new registrant move from student to autonomous clinician."
+   },
+   {
+    "q": "Which describes a good clinical record?",
+    "options": [
+     "Written later from memory",
+     "Accurate, clear and made at the time or soon after",
+     "As brief as possible",
+     "Shared on social media"
+    ],
+    "answer": 1,
+    "why": "A record should allow someone else to understand what happened."
+   },
+   {
+    "q": "What is fixation error?",
+    "options": [
+     "Locking onto one explanation and missing evidence against it",
+     "A faulty monitor",
+     "A splinting mistake",
+     "A slow response time"
+    ],
+    "answer": 0,
+    "why": "It is one of the commonest thinking errors."
+   },
+   {
+    "q": "What does “satisfaction of search” describe?",
+    "options": [
+     "A thorough assessment",
+     "A good outcome",
+     "A patient’s feedback",
+     "Stopping looking once one problem is found"
+    ],
+    "answer": 3,
+    "why": "The first finding may not be the only one."
+   },
+   {
+    "q": "A patient with capacity refuses hospital. What should the record show?",
+    "options": [
+     "Only that they refused",
+     "Nothing",
+     "The capacity assessment, the advice and the safety net",
+     "The crew’s opinion of them"
+    ],
+    "answer": 2,
+    "why": "It should show an informed decision."
+   },
+   {
+    "q": "What makes safety-netting advice usable?",
+    "options": [
+     "Being short",
+     "Being specific about symptoms, timescale and action",
+     "Being reassuring",
+     "Being written in medical terms"
+    ],
+    "answer": 1,
+    "why": "Vague advice cannot be acted on."
+   },
+   {
+    "q": "In a sick child, a low blood pressure is:",
+    "options": [
+     "A late sign",
+     "An early sign",
+     "Reassuring",
+     "Normal"
+    ],
+    "answer": 0,
+    "why": "Children compensate until they suddenly cannot."
+   },
+   {
+    "q": "In later pregnancy, severe headache with visual disturbance is:",
+    "options": [
+     "Normal",
+     "A sign of labour",
+     "A sign of dehydration",
+     "A red flag"
+    ],
+    "answer": 3,
+    "why": "It may signal a serious blood pressure disorder of pregnancy."
+   },
+   {
+    "q": "Why avoid lying a heavily pregnant patient flat on her back?",
+    "options": [
+     "It causes cramp",
+     "It is uncomfortable only",
+     "The womb can press on major blood vessels",
+     "It delays labour"
+    ],
+    "answer": 2,
+    "why": "This can lower blood pressure and reduce blood flow."
+   },
+   {
+    "q": "Which leads look at the inferior wall of the heart?",
+    "options": [
+     "V1 to V4",
+     "II, III and aVF",
+     "I and aVL",
+     "V5 and V6"
+    ],
+    "answer": 1,
+    "why": "II, III and aVF are the inferior leads."
+   },
+   {
+    "q": "Tall, peaked T waves suggest:",
+    "options": [
+     "A high potassium",
+     "A low blood sugar",
+     "A slow heart rate",
+     "Normal variation"
+    ],
+    "answer": 0,
+    "why": "They are the classic early sign."
+   },
+   {
+    "q": "A short PR interval with a delta wave suggests:",
+    "options": [
+     "Complete heart block",
+     "Atrial flutter",
+     "Left bundle branch block",
+     "Wolff-Parkinson-White"
+    ],
+    "answer": 3,
+    "why": "An extra pathway carries the signal early."
+   },
+   {
+    "q": "Which arrest rhythm is a chaotic trace with no recognisable complexes?",
+    "options": [
+     "Asystole",
+     "Pulseless electrical activity",
+     "Ventricular fibrillation",
+     "Sinus bradycardia"
+    ],
+    "answer": 2,
+    "why": "Ventricular fibrillation has no organised activity."
+   },
+   {
+    "q": "In SBAR, what is the Recommendation?",
+    "options": [
+     "The history",
+     "What you need or think should happen next",
+     "The observations",
+     "The patient’s name"
+    ],
+    "answer": 1,
+    "why": "It turns the handover into a clear request."
+   },
+   {
+    "q": "What is graded assertiveness for?",
+    "options": [
+     "Raising a concern in steps until it is heard",
+     "Giving feedback after a job",
+     "Marking a student",
+     "Grading injuries"
+    ],
+    "answer": 0,
+    "why": "It helps a junior person speak up to a senior one."
+   },
+   {
+    "q": "Which wording is best when telling a family someone has died?",
+    "options": [
+     "“Passed away peacefully”",
+     "“Gone to a better place”",
+     "“We lost them”",
+     "“I am very sorry, they have died”"
+    ],
+    "answer": 3,
+    "why": "Plain words prevent misunderstanding."
+   },
+   {
+    "q": "What is a just culture?",
+    "options": [
+     "No accountability",
+     "Blame for every error",
+     "Honest reporting and learning, with reckless behaviour still addressed",
+     "Reporting by managers only"
+    ],
+    "answer": 2,
+    "why": "It makes people willing to report."
+   },
+   {
+    "q": "What is the duty of candour?",
+    "options": [
+     "Keeping quiet about errors",
+     "Being open with patients when something goes wrong",
+     "Reporting to the police",
+     "Finishing paperwork"
+    ],
+    "answer": 1,
+    "why": "Patients are entitled to honesty."
+   },
+   {
+    "q": "What is a deliberate reset?",
+    "options": [
+     "Stopping, stepping back and reassessing from the start",
+     "Rebooting equipment",
+     "Swapping roles",
+     "Ending the call"
+    ],
+    "answer": 0,
+    "why": "It breaks fixation and restores the whole picture."
+   },
+   {
+    "q": "At a major incident, which casualties are Priority 1?",
+    "options": [
+     "Those who can walk",
+     "Those with minor injuries",
+     "Those already at hospital",
+     "Those who need help immediately"
+    ],
+    "answer": 3,
+    "why": "P1 is immediate, P2 urgent and P3 delayed."
+   },
+   {
+    "q": "What is METHANE?",
+    "options": [
+     "A triage tool",
+     "A pain score",
+     "The format for a major incident report",
+     "A handover for one patient"
+    ],
+    "answer": 2,
+    "why": "It structures the first report from the scene."
+   },
+   {
+    "q": "A patient lacks capacity for a decision. On what basis do you act?",
+    "options": [
+     "The family’s instructions",
+     "Their best interests",
+     "Your own preference",
+     "The quickest option"
+    ],
+    "answer": 1,
+    "why": "A best interests decision uses the least restrictive option."
+   },
+   {
+    "q": "A patient’s presentation does not fit your working impression. What should you do?",
+    "options": [
+     "Go back to your list of possible causes",
+     "Ignore what does not fit",
+     "Record only what fits",
+     "Hand over quickly"
+    ],
+    "answer": 0,
+    "why": "A finding that does not fit is a reason to think again."
+   }
+  ]
  }
 };
 

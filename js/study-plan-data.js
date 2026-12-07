@@ -42,7 +42,7 @@ window.STUDY_PLAN = {
   "Scenarios": {
    "href": "scenarios.html",
    "where": "Practise › Scenarios",
-   "how": "Pick an incident from the Dispatcher Screen and choose Student level. Work through Dispatch, En Route, On Scene and Handover, submit your working impression, then read the feedback.",
+   "how": "Pick an incident from the Dispatcher Screen and choose the difficulty level named in the step (Student, if the step does not name one). Work through Dispatch, En Route, On Scene and Handover, submit your working impression, then read the feedback.",
    "done": "you have finished the number of incidents in the step and read the feedback for each."
   },
   "A&P Connections": {
@@ -147,6 +147,18 @@ window.STUDY_PLAN = {
    "where": "Learn › Understanding Drugs",
    "how": "Browse by body system and open the group named in this step. For each medicine, read what it does, why a patient would be taking it and what is important to know on scene. This tool is for recognising what a patient takes and what that tells you about them.",
    "done": "you could say why a patient might be taking each medicine in the group."
+  },
+  "Lessons from Inquests": {
+   "href": "lessons-from-inquests.html",
+   "where": "Reflect › Lessons from Inquests",
+   "how": "Open this month’s case, or one of the earlier cases. Each is a real case from a coroner’s report. Read it through, and at each pause point type what you would do before you read on, then tap Commit my answer. At the end, write a few sentences of reflection and save it.",
+   "done": "you have finished the case and saved your reflection to your CPD Portfolio."
+  },
+  "Interview Prep": {
+   "href": "interview.html",
+   "where": "Practise › Interview Prep",
+   "how": "Choose the interview type and the category named in this step. Answer each question as you would in the room. You get feedback on every answer and a model answer to compare. Hot Seat Mode adds a two-minute timer.",
+   "done": "you have answered the number of questions in the step and read the feedback on each."
   }
  },
  "paths": [
@@ -2220,7 +2232,955 @@ window.STUDY_PLAN = {
    "badge": "3",
    "name": "Year 3",
    "tag": "Decisions, pressure and NQP readiness",
-   "blocks": []
+   "blocks": [
+    {
+     "id": "y3_missing",
+     "title": "What am I missing?",
+     "when": "Suggested: weeks 1 to 4",
+     "weeks": [
+      {
+       "title": "Week 1 · Stepping up",
+       "steps": [
+        {
+         "id": "y3_missing_w1_place1",
+         "tool": "On Placement",
+         "text": "Becoming the decision-maker",
+         "mins": 10,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "y3_missing_w1_ready1",
+         "tool": "Readiness Score",
+         "text": "Take your baseline for the year at Student Paramedic level",
+         "mins": 10
+        },
+        {
+         "id": "y3_missing_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Things That Catch Paramedics Out deck: two sessions",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · What am I missing?",
+       "steps": [
+        {
+         "id": "y3_missing_w2_place2",
+         "tool": "On Placement",
+         "text": "What am I missing?",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "y3_missing_w2_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve 3 hard cases",
+         "mins": 45,
+         "target": true
+        },
+        {
+         "id": "y3_missing_w2_diff1",
+         "tool": "Differentials",
+         "text": "Advanced level: chest pain with three different sets of vital signs",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Fixation",
+       "steps": [
+        {
+         "id": "y3_missing_w3_place3",
+         "tool": "On Placement",
+         "text": "Fixation error",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "y3_missing_w3_clue2",
+         "tool": "Clue Hunt",
+         "text": "Solve 3 more hard cases",
+         "mins": 45,
+         "target": true
+        },
+        {
+         "id": "y3_missing_w3_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 incidents at NQP level",
+         "mins": 75,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Prove it",
+       "steps": [
+        {
+         "id": "y3_missing_w4_clue3",
+         "tool": "Clue Hunt",
+         "text": "Solve hard cases until you have done all 10",
+         "mins": 60,
+         "target": true
+        },
+        {
+         "id": "y3_missing_w4_fc2",
+         "tool": "Flash Cards",
+         "text": "Things That Catch Paramedics Out deck: finish a session with 80% or more",
+         "mins": 20,
+         "target": true
+        },
+        {
+         "id": "y3_missing_w4_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call where you nearly missed something",
+         "mins": 20
+        },
+        {
+         "id": "y3_missing_w4_check1",
+         "quiz": "y3_missing",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on thinking traps and presentations that mislead",
+         "mins": 15
+        },
+        {
+         "id": "y3_missing_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "y3_staygo",
+     "title": "Stay or go",
+     "when": "Suggested: weeks 5 to 9",
+     "weeks": [
+      {
+       "title": "Week 1 · Owning the decision",
+       "steps": [
+        {
+         "id": "y3_staygo_w1_place1",
+         "tool": "On Placement",
+         "text": "Stay or go",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "y3_staygo_w1_place2",
+         "tool": "On Placement",
+         "text": "The treatment ladder",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "y3_staygo_w1_place3",
+         "tool": "On Placement",
+         "text": "JRCALC as a tool, not a script",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "y3_staygo_w1_chat1",
+         "tool": "Chat",
+         "text": "Ask about a decision you found hard on placement",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Practise",
+       "steps": [
+        {
+         "id": "y3_staygo_w2_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 4 incidents at NQP level from four categories, deciding stay or go before you read the feedback",
+         "mins": 100,
+         "target": true
+        },
+        {
+         "id": "y3_staygo_w2_diff1",
+         "tool": "Differentials",
+         "text": "Advanced level: abdominal pain with three different sets of vital signs",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Red flags again",
+       "steps": [
+        {
+         "id": "y3_staygo_w3_place4",
+         "tool": "On Placement",
+         "text": "Red flags and safety netting: read it again",
+         "mins": 10,
+         "where": "Learn › On Placement › Second year",
+         "href": "placement-year-2.html"
+        },
+        {
+         "id": "y3_staygo_w3_ht1",
+         "tool": "History Taking",
+         "text": "Generally unwell older adult: red flags and pitfalls again",
+         "mins": 20
+        },
+        {
+         "id": "y3_staygo_w3_ht2",
+         "tool": "History Taking",
+         "text": "Fall or collapse: red flags and pitfalls again",
+         "mins": 15
+        },
+        {
+         "id": "y3_staygo_w3_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 cases at Advanced level, from any clinical category",
+         "mins": 50,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Practise harder",
+       "steps": [
+        {
+         "id": "y3_staygo_w4_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 4 more incidents at NQP level",
+         "mins": 100,
+         "target": true
+        },
+        {
+         "id": "y3_staygo_w4_epcr1",
+         "tool": "ePCR Practice",
+         "text": "Role-play a call where the patient stays at home, and check the record explains why",
+         "mins": 30
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · Prove it",
+       "steps": [
+        {
+         "id": "y3_staygo_w5_sa2",
+         "tool": "Short Answer Practice",
+         "text": "Complete 2 more cases at Advanced level",
+         "mins": 35,
+         "target": true
+        },
+        {
+         "id": "y3_staygo_w5_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call that ended with the patient staying at home",
+         "mins": 20
+        },
+        {
+         "id": "y3_staygo_w5_check1",
+         "quiz": "y3_staygo",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on stay-or-go decisions and safety netting",
+         "mins": 15
+        },
+        {
+         "id": "y3_staygo_w5_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "y3_groups",
+     "title": "Children, pregnancy and mental health",
+     "when": "Suggested: weeks 10 to 14",
+     "weeks": [
+      {
+       "title": "Week 1 · Children",
+       "steps": [
+        {
+         "id": "y3_groups_w1_ht1",
+         "tool": "History Taking",
+         "text": "Unwell child",
+         "mins": 25
+        },
+        {
+         "id": "y3_groups_w1_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 paediatric incidents",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "y3_groups_w1_chat1",
+         "tool": "Chat",
+         "text": "Ask how normal vital signs change with a child’s age",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Pregnancy",
+       "steps": [
+        {
+         "id": "y3_groups_w2_ht2",
+         "tool": "History Taking",
+         "text": "Pregnancy problems",
+         "mins": 25
+        },
+        {
+         "id": "y3_groups_w2_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 3 obstetric incidents",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "y3_groups_w2_chat2",
+         "tool": "Chat",
+         "text": "Ask how pregnancy changes normal vital signs",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Mental health",
+       "steps": [
+        {
+         "id": "y3_groups_w3_ht3",
+         "tool": "History Taking",
+         "text": "Mental health crisis: red flags and pitfalls again",
+         "mins": 20
+        },
+        {
+         "id": "y3_groups_w3_scen3",
+         "tool": "Scenarios",
+         "text": "Complete 3 mental health incidents",
+         "mins": 75,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Practise harder",
+       "steps": [
+        {
+         "id": "y3_groups_w4_scen4",
+         "tool": "Scenarios",
+         "text": "Complete 2 more paediatric and 2 more obstetric incidents",
+         "mins": 100,
+         "target": true
+        },
+        {
+         "id": "y3_groups_w4_arrest1",
+         "tool": "Cardiac Arrest Simulator",
+         "text": "Paediatric ALS: one scenario",
+         "mins": 25
+        },
+        {
+         "id": "y3_groups_w4_arrest2",
+         "tool": "Cardiac Arrest Simulator",
+         "text": "Newborn Life Support: one scenario",
+         "mins": 25
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · Prove it",
+       "steps": [
+        {
+         "id": "y3_groups_w5_scen5",
+         "tool": "Scenarios",
+         "text": "Complete 2 more mental health incidents",
+         "mins": 50,
+         "target": true
+        },
+        {
+         "id": "y3_groups_w5_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call with a child, a pregnant patient or a patient in crisis",
+         "mins": 20
+        },
+        {
+         "id": "y3_groups_w5_check1",
+         "quiz": "y3_groups",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on children, pregnancy and mental health",
+         "mins": 15
+        },
+        {
+         "id": "y3_groups_w5_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "y3_ecg",
+     "title": "Time-critical ECGs",
+     "when": "Suggested: weeks 15 to 19",
+     "weeks": [
+      {
+       "title": "Week 1 · Patterns that cannot wait",
+       "steps": [
+        {
+         "id": "y3_ecg_w1_ecg1",
+         "tool": "ECG Tool",
+         "text": "ST-Elevation (STEMI Pattern): the 12-lead and the real-world examples",
+         "mins": 30
+        },
+        {
+         "id": "y3_ecg_w1_ecg2",
+         "tool": "ECG Tool",
+         "text": "Hyperkalaemia Pattern",
+         "mins": 20
+        },
+        {
+         "id": "y3_ecg_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "ECG Features deck: one session",
+         "mins": 15
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Conduction problems",
+       "steps": [
+        {
+         "id": "y3_ecg_w2_ecg3",
+         "tool": "ECG Tool",
+         "text": "Left and Right Bundle Branch Block",
+         "mins": 30
+        },
+        {
+         "id": "y3_ecg_w2_ecg4",
+         "tool": "ECG Tool",
+         "text": "Wolff-Parkinson-White (WPW)",
+         "mins": 20
+        },
+        {
+         "id": "y3_ecg_w2_ecg5",
+         "tool": "ECG Tool",
+         "text": "Long QT Syndrome",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Arrest rhythms",
+       "steps": [
+        {
+         "id": "y3_ecg_w3_ecg6",
+         "tool": "ECG Tool",
+         "text": "Ventricular Tachycardia (VT) and Torsades de Pointes",
+         "mins": 25
+        },
+        {
+         "id": "y3_ecg_w3_ecg7",
+         "tool": "ECG Tool",
+         "text": "Ventricular Fibrillation (VF), Asystole and PEA",
+         "mins": 25
+        },
+        {
+         "id": "y3_ecg_w3_arrest1",
+         "tool": "Cardiac Arrest Simulator",
+         "text": "Adult ALS: complete 2 scenarios",
+         "mins": 50,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Practise",
+       "steps": [
+        {
+         "id": "y3_ecg_w4_ecg8",
+         "tool": "ECG Tool",
+         "text": "Assess the STEMI pattern, the hyperkalaemia pattern and both bundle branch blocks",
+         "mins": 45,
+         "target": true
+        },
+        {
+         "id": "y3_ecg_w4_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 cardiovascular cases, Advanced level",
+         "mins": 50,
+         "target": true
+        },
+        {
+         "id": "y3_ecg_w4_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 3 cardiac incidents at NQP level",
+         "mins": 75,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · Prove it",
+       "steps": [
+        {
+         "id": "y3_ecg_w5_arrest2",
+         "tool": "Cardiac Arrest Simulator",
+         "text": "Traumatic Cardiac Arrest: one scenario",
+         "mins": 25
+        },
+        {
+         "id": "y3_ecg_w5_clue1",
+         "tool": "Clue Hunt",
+         "text": "Solve the hard case “Indigestion and feeling unwell” again, without missing a clue",
+         "mins": 15
+        },
+        {
+         "id": "y3_ecg_w5_check1",
+         "quiz": "y3_ecg",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on time-critical ECGs and arrest rhythms",
+         "mins": 15
+        },
+        {
+         "id": "y3_ecg_w5_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "y3_others",
+     "title": "Working with others",
+     "when": "Suggested: weeks 20 to 23",
+     "weeks": [
+      {
+       "title": "Week 1 · Other services",
+       "steps": [
+        {
+         "id": "y3_others_w1_place1",
+         "tool": "On Placement",
+         "text": "Talking to your GP, 111 and other agencies",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "y3_others_w1_atmist1",
+         "tool": "ATMIST/SBAR",
+         "text": "Build 3 SBAR handovers from scenarios you have done, as if speaking to a GP",
+         "mins": 40,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Difficult conversations",
+       "steps": [
+        {
+         "id": "y3_others_w2_place2",
+         "tool": "On Placement",
+         "text": "Difficult conversations",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "y3_others_w2_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 2 incidents, concentrating on how you explain things to the patient and family",
+         "mins": 50,
+         "target": true
+        },
+        {
+         "id": "y3_others_w2_chat1",
+         "tool": "Chat",
+         "text": "Ask for ways to explain a decision to a worried relative",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Records and handover",
+       "steps": [
+        {
+         "id": "y3_others_w3_epcr1",
+         "tool": "ePCR Practice",
+         "text": "Role-play a call that ends in a referral, and check a GP could follow the record",
+         "mins": 30
+        },
+        {
+         "id": "y3_others_w3_epcr2",
+         "tool": "ePCR Practice",
+         "text": "A second role-play, using the tips from the first",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "y3_others_w3_atmist2",
+         "tool": "ATMIST/SBAR",
+         "text": "Build 3 ATMIST pre-alerts, saying each one out loud",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Prove it",
+       "steps": [
+        {
+         "id": "y3_others_w4_scen2",
+         "tool": "Scenarios",
+         "text": "Complete 3 incidents at NQP level through to Handover",
+         "mins": 75,
+         "target": true
+        },
+        {
+         "id": "y3_others_w4_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call where you worked with another service",
+         "mins": 20
+        },
+        {
+         "id": "y3_others_w4_check1",
+         "quiz": "y3_others",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on communication and working with others",
+         "mins": 15
+        },
+        {
+         "id": "y3_others_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "y3_human",
+     "title": "Human factors",
+     "when": "Suggested: weeks 24 to 27",
+     "weeks": [
+      {
+       "title": "Week 1 · How we go wrong",
+       "steps": [
+        {
+         "id": "y3_human_w1_place1",
+         "tool": "On Placement",
+         "text": "Cognitive overload",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "y3_human_w1_place2",
+         "tool": "On Placement",
+         "text": "The deliberate reset",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "y3_human_w1_place3",
+         "tool": "On Placement",
+         "text": "Human factors on the road",
+         "mins": 15,
+         "where": "Learn › On Placement › Third year",
+         "href": "placement-year-3.html"
+        },
+        {
+         "id": "y3_human_w1_chat1",
+         "tool": "Chat",
+         "text": "Ask about one human factor you have seen affect a job",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Learning from others",
+       "steps": [
+        {
+         "id": "y3_human_w2_inquest1",
+         "tool": "Lessons from Inquests",
+         "text": "Work through this month’s case and save your reflection",
+         "mins": 30
+        },
+        {
+         "id": "y3_human_w2_fc1",
+         "tool": "Flash Cards",
+         "text": "Professional Practice deck: two sessions",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "y3_human_w2_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief one call where you felt overloaded",
+         "mins": 20
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Practise the reset",
+       "steps": [
+        {
+         "id": "y3_human_w3_scen1",
+         "tool": "Scenarios",
+         "text": "Complete 4 incidents at NQP level, pausing once in each for a deliberate reset",
+         "mins": 100,
+         "target": true
+        },
+        {
+         "id": "y3_human_w3_mi1",
+         "tool": "Major Incident Training",
+         "text": "MITT in Guided mode: one incident",
+         "mins": 25
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Prove it",
+       "steps": [
+        {
+         "id": "y3_human_w4_inquest2",
+         "tool": "Lessons from Inquests",
+         "text": "Work through another case: an earlier one, or next month’s when it is released",
+         "mins": 30
+        },
+        {
+         "id": "y3_human_w4_check1",
+         "quiz": "y3_human",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on human factors and learning from incidents",
+         "mins": 15
+        },
+        {
+         "id": "y3_human_w4_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "y3_mi",
+     "title": "Major incidents",
+     "when": "Suggested: weeks 28 to 30",
+     "weeks": [
+      {
+       "title": "Week 1 · Ten Second Triage",
+       "steps": [
+        {
+         "id": "y3_mi_w1_mi1",
+         "tool": "Major Incident Training",
+         "text": "Ten Second Triage in Guided mode: complete 2 incidents",
+         "mins": 30
+        },
+        {
+         "id": "y3_mi_w1_mi2",
+         "tool": "Major Incident Training",
+         "text": "Ten Second Triage in Hard Mode: complete 3 incidents",
+         "mins": 45,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · MITT",
+       "steps": [
+        {
+         "id": "y3_mi_w2_mi3",
+         "tool": "Major Incident Training",
+         "text": "MITT in Guided mode: complete 2 incidents",
+         "mins": 40
+        },
+        {
+         "id": "y3_mi_w2_mi4",
+         "tool": "Major Incident Training",
+         "text": "MITT in Hard Mode: complete 2 incidents",
+         "mins": 40,
+         "target": true
+        },
+        {
+         "id": "y3_mi_w2_chat1",
+         "tool": "Chat",
+         "text": "Ask what a METHANE report is and when it is used",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Prove it",
+       "steps": [
+        {
+         "id": "y3_mi_w3_mi5",
+         "tool": "Major Incident Training",
+         "text": "One Ten Second Triage and one MITT incident in Hard Mode, reading each Incident Debrief",
+         "mins": 40,
+         "target": true
+        },
+        {
+         "id": "y3_mi_w3_atmist1",
+         "tool": "ATMIST/SBAR",
+         "text": "Build a pre-alert for one casualty from an incident",
+         "mins": 15
+        },
+        {
+         "id": "y3_mi_w3_check1",
+         "quiz": "y3_mi",
+         "tool": "Checkpoint quiz",
+         "text": "15 questions on triage and major incidents",
+         "mins": 15
+        },
+        {
+         "id": "y3_mi_w3_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Check this block’s sessions show in your Activity Log",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "y3_signoff",
+     "title": "Sign-off and your first job",
+     "when": "Suggested: weeks 31 to 35",
+     "weeks": [
+      {
+       "title": "Week 1 · Law and ethics",
+       "steps": [
+        {
+         "id": "y3_signoff_w1_sa1",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 law, ethics and professional practice cases, Introduction level",
+         "mins": 45,
+         "target": true
+        },
+        {
+         "id": "y3_signoff_w1_fc1",
+         "tool": "Flash Cards",
+         "text": "Professional Practice deck: finish a session with 80% or more",
+         "mins": 20,
+         "target": true
+        },
+        {
+         "id": "y3_signoff_w1_chat1",
+         "tool": "Chat",
+         "text": "Ask about one professional or ethical question from placement",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 2 · Advanced cases",
+       "steps": [
+        {
+         "id": "y3_signoff_w2_sa2",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 law, ethics and professional practice cases, Advanced level",
+         "mins": 50,
+         "target": true
+        },
+        {
+         "id": "y3_signoff_w2_sa3",
+         "tool": "Short Answer Practice",
+         "text": "Complete 3 Advanced cases from the clinical category you find hardest",
+         "mins": 50,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 3 · Interviews",
+       "steps": [
+        {
+         "id": "y3_signoff_w3_interview1",
+         "tool": "Interview Prep",
+         "text": "Take the tour, then NHS Trust Interview, Values-Based: answer 5 questions",
+         "mins": 30
+        },
+        {
+         "id": "y3_signoff_w3_interview2",
+         "tool": "Interview Prep",
+         "text": "NHS Trust Interview, Competency: answer 5 questions",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "y3_signoff_w3_interview3",
+         "tool": "Interview Prep",
+         "text": "NHS Trust Interview, Clinical: answer 5 questions",
+         "mins": 30,
+         "target": true
+        }
+       ]
+      },
+      {
+       "title": "Week 4 · Under pressure",
+       "steps": [
+        {
+         "id": "y3_signoff_w4_interview4",
+         "tool": "Interview Prep",
+         "text": "NHS Trust Interview, Random Mix in Hot Seat Mode: answer 5 questions",
+         "mins": 30,
+         "target": true
+        },
+        {
+         "id": "y3_signoff_w4_osce1",
+         "tool": "OSCE Practice",
+         "text": "One system of your choice in Examiner Mode, marking yourself",
+         "mins": 40
+        },
+        {
+         "id": "y3_signoff_w4_ready1",
+         "tool": "Readiness Score",
+         "text": "Retake and compare with your baseline for the year",
+         "mins": 10
+        }
+       ]
+      },
+      {
+       "title": "Week 5 · End of course check",
+       "steps": [
+        {
+         "id": "y3_signoff_w5_check1",
+         "quiz": "y3_signoff",
+         "tool": "Checkpoint quiz",
+         "text": "End of course: 30 questions across all eight blocks",
+         "mins": 25
+        },
+        {
+         "id": "y3_signoff_w5_debrief1",
+         "tool": "Debrief Your Calls",
+         "text": "Debrief the call that has shaped you most as a clinician",
+         "mins": 20
+        },
+        {
+         "id": "y3_signoff_w5_cpd1",
+         "tool": "CPD Portfolio",
+         "text": "Export your CPD report for your portfolio",
+         "mins": 10
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "app",
