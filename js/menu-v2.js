@@ -63,6 +63,7 @@
             { id: 'differentials', href: 'differentials.html', icon: 'bi-clipboard2-pulse', label: 'Differentials' },
             { id: 'interview', href: 'interview.html', icon: 'bi-mic', label: 'Interview Prep', isPro: true },
             { id: 'cluehunt', href: 'cluehunt.html', icon: 'bi-search', label: 'Clue Hunt Game', isPro: true },
+            { id: 'dispatcher', href: 'dispatcher.html', icon: 'bi-broadcast', label: 'Dispatch Sim' },
             { id: 'shortanswer', href: 'short-answer.html', icon: 'bi-pencil-square', label: 'Short Answer Practice', isPro: true },
             { id: 'quizmonth', href: 'quiz-month.html', icon: 'bi-trophy', label: 'Quiz of the Month' }
         ],
@@ -100,6 +101,7 @@
         if (path.includes('short-answer')) return 'shortanswer';
         if (path.includes('history-taking')) return 'historytaking';
         if (path.includes('cluehunt')) return 'cluehunt';
+        if (path.includes('dispatcher')) return 'dispatcher';
         if (path.includes('practice-epcrs')) return 'epcr';
         if (path.includes('connections') || path.includes('connections')) return 'connections';
         if (path.includes('drugs')) return 'drugs';
