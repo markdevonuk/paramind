@@ -19,7 +19,7 @@ const SETTINGS = { stability: 0.5, similarity_boost: 0.75, style: 0.3, use_speak
 const UNITS = [
   { id: "a1", say: "Alpha One",   type: "ambulance", voice: "Christopher" },
   { id: "a2", say: "Alpha Two",   type: "ambulance", voice: "Amelia" },
-  { id: "a3", say: "Alpha Three", type: "ambulance", voice: "Archer" },
+  { id: "a3", say: "Alpha Three", type: "ambulance", voice: "Archer", full: "Archer - Conversational" },
   { id: "a4", say: "Alpha Four",  type: "ambulance", voice: "Samara X" },
   { id: "r1", say: "Romeo One",   type: "car",       voice: "Alexander Kensington" },
   { id: "r2", say: "Romeo Two",   type: "car",       voice: "Lucy" },
@@ -86,14 +86,14 @@ async function main() {
     if (!hits.length) hits = list.filter((v) => (v.name || "").toLowerCase().includes(want));
     return hits;
   };
-  // Saved (bookmarked) library voices are not always in the first list, so search for those by name too.
-  async function searchByName(name) {
+  // Saved (bookmarked) library voices are not always in the first list, so look in three more places by name.
+  const problems = [];
+  async function getList(url, label) {
     const found = [];
     let token = null;
     for (let page = 0; page < 5; page++) {
-      const url = "https://api.elevenlabs.io/v2/voices?page_size=100&search=" + encodeURIComponent(name) + (token ? "&next_page_token=" + encodeURIComponent(token) : "");
-      const r = await fetch(url, { headers: { "xi-api-key": key } });
-      if (!r.ok) break;
+      const r = await fetch(url + (token ? "&next_page_token=" + encodeURIComponent(token) : ""), { headers: { "xi-api-key": key } });
+      if (!r.ok) { problems.push(`${label} search returned error ${r.status}`); break; }
       const d = await r.json();
       (d.voices || []).forEach((v) => found.push(v));
       if (!d.has_more || !d.next_page_token) break;
@@ -101,23 +101,37 @@ async function main() {
     }
     return found;
   }
+  async function lookFurther(u) {
+    const q = encodeURIComponent(u.voice);
+    const wants = [(u.full || u.voice).toLowerCase(), u.voice.toLowerCase()];
+    const routes = [
+      ["saved", "https://api.elevenlabs.io/v2/voices?page_size=100&voice_type=saved&search=" + q],
+      ["account", "https://api.elevenlabs.io/v2/voices?page_size=100&search=" + q],
+    ];
+    for (const [label, url] of routes) {
+      const list = await getList(url, label);
+      for (const w of wants) { const hits = matchIn(list, w); if (hits.length) return { hits, label }; }
+    }
+    // Last place: the public Voice Library. Only an exact name match counts here, because many voices share a first name.
+    const lib = await getList("https://api.elevenlabs.io/v1/shared-voices?page_size=100&search=" + q, "library");
+    const exact = lib.filter((v) => (v.name || "").toLowerCase() === wants[0]);
+    return { hits: exact, label: "library" };
+  }
   for (const u of UNITS) {
-    const want = u.voice.toLowerCase();
-    let hits = matchIn(mine, want);
+    let hits = matchIn(mine, (u.full || u.voice).toLowerCase());
+    if (!hits.length) hits = matchIn(mine, u.voice.toLowerCase());
+    let where = "your voices";
     if (!hits.length) {
-      try {
-        const extra = await searchByName(u.voice);
-        extra.forEach((v) => { if (!mine.some((m) => m.voice_id === v.voice_id)) mine.push(v); });
-        hits = matchIn(extra, want);
-      } catch (e) {}
+      try { const r = await lookFurther(u); hits = r.hits; where = r.label + " search"; } catch (e) { problems.push("search failed: " + e.message); }
     }
     const ids = [...new Set(hits.map((v) => v.voice_id))];
-    if (!ids.length) missing.push(u.voice);
-    else if (ids.length > 1) unclear.push(`${u.voice}: ${hits.map((v) => `"${v.name}"`).join(", ")}`);
-    else { u.voiceId = hits[0].voice_id; u.voiceName = hits[0].name; }
+    if (!ids.length) missing.push(u.full || u.voice);
+    else if (ids.length > 1) unclear.push(`${u.voice}: ${hits.map((v) => `"${v.name}" (${v.voice_id})`).join(", ")}`);
+    else { u.voiceId = hits[0].voice_id; u.voiceName = hits[0].name + (where === "your voices" ? "" : `  (found by ${where})`); }
   }
   if (missing.length || unclear.length) {
-    if (missing.length) note("STOPPED: these voices are not in your ElevenLabs My Voices list yet: " + missing.join(", ") + ". In ElevenLabs, find each one in the Voice Library, add it to My Voices, then run this again.");
+    if (missing.length) note("STOPPED: I could not find these voices in your account or the Voice Library: " + missing.join(", ") + ". In ElevenLabs, open the voice, copy its voice ID, and send the ID to Claude.");
+    if (problems.length) note("Extra detail for Claude: " + problems.join("; "));
     if (unclear.length) note("STOPPED: more than one of your voices matches these names. Copy this to Claude: " + unclear.join(" ; "));
     if (missing.length) note("Voices I can see in your account: " + mine.map((v) => v.name).sort().join(" | "));
     note("Nothing was generated and no characters were used.");
