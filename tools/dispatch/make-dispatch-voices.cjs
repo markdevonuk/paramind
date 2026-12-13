@@ -80,13 +80,40 @@ async function main() {
   }
   const mine = (await vr.json()).voices || [];
   const missing = [], unclear = [];
+  const matchIn = (list, want) => {
+    let hits = list.filter((v) => (v.name || "").toLowerCase() === want);
+    if (!hits.length) hits = list.filter((v) => (v.name || "").toLowerCase().startsWith(want));
+    if (!hits.length) hits = list.filter((v) => (v.name || "").toLowerCase().includes(want));
+    return hits;
+  };
+  // Saved (bookmarked) library voices are not always in the first list, so search for those by name too.
+  async function searchByName(name) {
+    const found = [];
+    let token = null;
+    for (let page = 0; page < 5; page++) {
+      const url = "https://api.elevenlabs.io/v2/voices?page_size=100&search=" + encodeURIComponent(name) + (token ? "&next_page_token=" + encodeURIComponent(token) : "");
+      const r = await fetch(url, { headers: { "xi-api-key": key } });
+      if (!r.ok) break;
+      const d = await r.json();
+      (d.voices || []).forEach((v) => found.push(v));
+      if (!d.has_more || !d.next_page_token) break;
+      token = d.next_page_token;
+    }
+    return found;
+  }
   for (const u of UNITS) {
     const want = u.voice.toLowerCase();
-    let hits = mine.filter((v) => v.name.toLowerCase() === want);
-    if (!hits.length) hits = mine.filter((v) => v.name.toLowerCase().startsWith(want));
-    if (!hits.length) hits = mine.filter((v) => v.name.toLowerCase().includes(want));
-    if (!hits.length) missing.push(u.voice);
-    else if (hits.length > 1) unclear.push(`${u.voice}: ${hits.map((v) => `"${v.name}"`).join(", ")}`);
+    let hits = matchIn(mine, want);
+    if (!hits.length) {
+      try {
+        const extra = await searchByName(u.voice);
+        extra.forEach((v) => { if (!mine.some((m) => m.voice_id === v.voice_id)) mine.push(v); });
+        hits = matchIn(extra, want);
+      } catch (e) {}
+    }
+    const ids = [...new Set(hits.map((v) => v.voice_id))];
+    if (!ids.length) missing.push(u.voice);
+    else if (ids.length > 1) unclear.push(`${u.voice}: ${hits.map((v) => `"${v.name}"`).join(", ")}`);
     else { u.voiceId = hits[0].voice_id; u.voiceName = hits[0].name; }
   }
   if (missing.length || unclear.length) {
