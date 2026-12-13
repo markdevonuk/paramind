@@ -151,7 +151,13 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}
 th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600;font-size:12px}
 td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.intro{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px 24px;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#1F6F80 0%,#12343D 55%,#0C2229 100%);overflow:hidden}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:4;background:#0C2229}
+.bgv[hidden]{display:none}
+.intro{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;padding:20px 16px;color:#fff;background:linear-gradient(180deg,rgba(8,26,32,.2) 0%,rgba(8,26,32,.35) 55%,rgba(8,26,32,.6) 100%);overflow:hidden}
+.intro .panel{display:flex;flex-direction:column;gap:16px;background:rgba(8,26,32,.62);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px 18px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.intro .panel .boot{margin:0}
+.intro .panel .go{text-shadow:none}
+.intro .panel svg{width:100%}
 .intro[hidden]{display:none}
 .intro::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);pointer-events:none}
 .intro>*{position:relative;max-width:440px;width:100%;margin:0 auto}
@@ -170,7 +176,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
 #gateOv{z-index:6}
 #gateOv .go{animation-delay:.3s}
 .intro .best{font-size:22px;font-weight:800;margin:0 auto;animation:rise .5s .1s ease-out both}
-.intro>.sndtog{position:absolute;top:14px;right:16px;width:auto;margin:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600}
+.intro>.sndtog{position:absolute;top:14px;right:16px;width:auto;margin:0;background:rgba(8,26,32,.7);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600}
 @keyframes draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
@@ -223,13 +229,17 @@ h1,h2,h3,p,ol,ul{font-family:inherit}
 
 
 
+<video class="bgv" id="bgVideo" muted loop playsinline autoplay preload="auto" poster="videos/dispatch-intro.jpg" aria-hidden="true" tabindex="-1"><source src="videos/dispatch-intro.mp4" type="video/mp4"></video>
 <div class="intro" id="gateOv">
+  <div class="panel">
   <span class="tag">Paramind · Control room</span>
   <p class="best">Best played with sound on.</p>
   <button class="go" id="gateBtn" type="button">Begin</button>
+  </div>
 </div>
 <div class="intro" id="introOv" hidden>
   <button class="sndtog" id="sndTog" type="button" aria-pressed="false">Sound on</button>
+  <div class="panel">
   <span class="tag">Paramind · Control room</span>
   <svg viewBox="0 0 440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36 H150 L166 36 L176 20 L188 36 H206 L216 52 L228 4 L242 60 L252 36 H276 L288 26 L300 36 H440"/></svg>
   <h1>DISPATCH<span>Six vehicles. One town. Every call is yours.</span></h1>
@@ -241,6 +251,7 @@ h1,h2,h3,p,ol,ul{font-family:inherit}
   </ul>
   <button class="go" id="introBtn" type="button">Take the desk</button>
   <p class="sim">This is a simulation, designed to show you the stresses that dispatchers are under every day.</p>
+  </div>
 </div>
 <div class="ov" id="startOv" hidden>
   <div class="card">
@@ -734,12 +745,20 @@ if(D){
     $("grid").appendChild(b);tiles[r.id]=b;
   });
   render();
-  $("introBtn").addEventListener("click",function(){audioOn();musicLevel(0.4,1);$("introOv").hidden=true;$("startOv").hidden=false;});
+  $("introBtn").addEventListener("click",function(){audioOn();musicLevel(0.4,1);stopBgVideo();$("introOv").hidden=true;$("startOv").hidden=false;});
   $("startBtn").addEventListener("click",function(){audioOn();stopMusic(1.5);start();});
   $("againBtn").addEventListener("click",function(){audioOn();start();});
   $("muteBtn").addEventListener("click",function(){setMuted(!muted);if(!muted)setTimeout(function(){snd("radio");},60);});
   $("sndTog").addEventListener("click",function(){setMuted(!muted);});
-  $("gateBtn").addEventListener("click",function(){audioOn();$("gateOv").hidden=true;$("introOv").hidden=false;setTimeout(startMusic,50);});
+  // Background film on the opening screens. Always silent: the music track is the only intro sound.
+  var bgv=$("bgVideo");
+  function stopBgVideo(){try{bgv.pause();}catch(e){}bgv.hidden=true;}
+  try{
+    bgv.muted=true;bgv.defaultMuted=true;bgv.volume=0;
+    if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){bgv.removeAttribute("autoplay");bgv.pause();}
+    else{var pl=bgv.play();if(pl&&pl.catch)pl.catch(function(){});}
+  }catch(e){}
+  $("gateBtn").addEventListener("click",function(){try{if(!bgv.hidden){var p2=bgv.play();if(p2&&p2.catch)p2.catch(function(){});}}catch(e){}audioOn();$("gateOv").hidden=true;$("introOv").hidden=false;setTimeout(startMusic,50);});
   el.pause.addEventListener("click",function(){
     if(!running)return;paused=!paused;el.pause.textContent=paused?"Resume":"Pause";
     if(paused)radioStop();
