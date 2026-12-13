@@ -92,6 +92,7 @@ async function main() {
   if (missing.length || unclear.length) {
     if (missing.length) note("STOPPED: these voices are not in your ElevenLabs My Voices list yet: " + missing.join(", ") + ". In ElevenLabs, find each one in the Voice Library, add it to My Voices, then run this again.");
     if (unclear.length) note("STOPPED: more than one of your voices matches these names. Copy this to Claude: " + unclear.join(" ; "));
+    if (missing.length) note("Voices I can see in your account: " + mine.map((v) => v.name).sort().join(" | "));
     note("Nothing was generated and no characters were used.");
     process.exit(1);
   }
