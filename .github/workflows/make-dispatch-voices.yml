@@ -1,0 +1,74 @@
+# ============================================================
+# Makes the crew radio voice clips for the dispatcher game with
+# ElevenLabs, by running tools/dispatch/make-dispatch-voices.cjs,
+# then saves the clips to the site in assets/audio/dispatch/.
+#
+# It only runs by hand:
+#   GitHub > Actions > "Make dispatcher voices" > Run workflow
+#     test = 6 clips, one per voice, to listen to first
+#     all  = all 174 clips (any already made are skipped)
+#
+# It needs a repository secret called ELEVENLABS_API_KEY.
+# Nothing on the live site uses these clips until the game is added.
+# ============================================================
+name: Make dispatcher voices
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'test = 6 clips to listen to first. all = every clip.'
+        type: choice
+        options:
+          - test
+          - all
+        default: test
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-dispatch-voices
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the site files
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Make the clips
+        id: make
+        continue-on-error: true
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          MODE: ${{ inputs.mode }}
+        run: node tools/dispatch/make-dispatch-voices.cjs "$MODE"
+
+      - name: Save any new clips to the site
+        run: |
+          if [ ! -d assets/audio/dispatch ]; then
+            echo "No clips were made."
+            exit 0
+          fi
+          git config user.name "Paramind voice maker"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/dispatch
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "Add dispatcher game voice clips"
+            git push || (git pull --rebase origin main && git push)
+          fi
+
+      - name: Report a problem if the clips step failed
+        if: steps.make.outcome == 'failure'
+        run: |
+          echo "The clips step did not finish cleanly. Open the summary at the top of this run for the reason."
+          exit 1

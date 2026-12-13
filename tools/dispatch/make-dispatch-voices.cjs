@@ -1,0 +1,150 @@
+// Paramind dispatcher game: makes the crew radio clips with ElevenLabs.
+//
+// Normally run from GitHub: Actions > "Make dispatcher voices" > Run workflow.
+//   test -> 6 clips, one per voice, so you can listen first
+//   all  -> all 174 clips (any already made are skipped)
+//
+// Clips are saved in assets/audio/dispatch/<vehicle>/<line>.mp3
+// The ElevenLabs key comes from the GitHub secret ELEVENLABS_API_KEY.
+// It can also be run on a computer:  node tools/dispatch/make-dispatch-voices.cjs test
+
+const fs = require("fs");
+const path = require("path");
+const readline = require("readline");
+
+const MODEL = "eleven_turbo_v2_5"; // same model the Paramind site already uses
+const SETTINGS = { stability: 0.5, similarity_boost: 0.75, style: 0.3, use_speaker_boost: true };
+
+// Which voice plays which vehicle. Names must match your ElevenLabs "My Voices" list.
+const UNITS = [
+  { id: "a1", say: "Alpha One",   type: "ambulance", voice: "Christopher" },
+  { id: "a2", say: "Alpha Two",   type: "ambulance", voice: "Amelia" },
+  { id: "a3", say: "Alpha Three", type: "ambulance", voice: "Archer" },
+  { id: "a4", say: "Alpha Four",  type: "ambulance", voice: "Samara X" },
+  { id: "r1", say: "Romeo One",   type: "car",       voice: "Alexander Kensington" },
+  { id: "r2", say: "Romeo Two",   type: "car",       voice: "Lucy" },
+];
+
+const PLACES = [
+  ["harbour", "Harbour"], ["old-town", "Old Town"], ["northfield", "Northfield"],
+  ["riverside", "Riverside"], ["hilltop", "Hilltop"], ["marsh-end", "Marsh End"],
+];
+
+function linesFor(u) {
+  const out = [];
+  for (const [slug, name] of PLACES) {
+    out.push([`mobile-${slug}`, `${u.say}. Roger, mobile to ${name}.`]);
+    out.push([`divert-${slug}`, `${u.say}. Roger, diverting to ${name}.`]);
+    out.push([`scene-${slug}`, `${u.say}, on scene, ${name}.`]);
+    out.push([`clear-${slug}`, `${u.say}, clear at ${name}, available.`]);
+    if (u.type === "car") out.push([`request-${slug}`, `${u.say}, on scene ${name}, requesting an ambulance to convey.`]);
+  }
+  out.push(["stood-down", `${u.say}, stood down, available.`]);
+  if (u.type === "ambulance") {
+    out.push(["leaving", `${u.say}, leaving scene, conveying to hospital.`]);
+    out.push(["hospital", `${u.say}, at hospital, handing over.`]);
+    out.push(["hospital-queue", `${u.say}, at hospital, queueing to hand over.`]);
+  }
+  return out;
+}
+
+function ask(q) {
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  return new Promise((res) => rl.question(q, (a) => { rl.close(); res(a.trim()); }));
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Plain-English result shown on the GitHub run page.
+function note(line) {
+  console.log(line);
+  if (process.env.GITHUB_STEP_SUMMARY) { try { fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, line + "\n\n"); } catch (e) {} }
+}
+
+async function main() {
+  if (typeof fetch !== "function") {
+    note("Node is too old for this script. Tell Claude: \"Node is too old\".");
+    process.exit(1);
+  }
+  const test = process.argv[2] === "test";
+  let key = (process.env.ELEVENLABS_API_KEY || "").trim();
+  if (!key && process.stdin.isTTY) key = await ask("\nPaste your ElevenLabs API key and press Enter: ");
+  if (!key) {
+    note("STOPPED: the ElevenLabs key is not saved in GitHub yet. Add a repository secret called ELEVENLABS_API_KEY, then run this again. No characters were used.");
+    process.exit(1);
+  }
+
+  // 1. Find each voice in your ElevenLabs account by name.
+  const vr = await fetch("https://api.elevenlabs.io/v1/voices", { headers: { "xi-api-key": key } });
+  if (!vr.ok) {
+    note(`STOPPED: ElevenLabs refused the key (error ${vr.status}). Check the whole key was copied into the ELEVENLABS_API_KEY secret, and that the key is allowed to read voices and use text to speech. No characters were used.`);
+    process.exit(1);
+  }
+  const mine = (await vr.json()).voices || [];
+  const missing = [], unclear = [];
+  for (const u of UNITS) {
+    const want = u.voice.toLowerCase();
+    let hits = mine.filter((v) => v.name.toLowerCase() === want);
+    if (!hits.length) hits = mine.filter((v) => v.name.toLowerCase().startsWith(want));
+    if (!hits.length) hits = mine.filter((v) => v.name.toLowerCase().includes(want));
+    if (!hits.length) missing.push(u.voice);
+    else if (hits.length > 1) unclear.push(`${u.voice}: ${hits.map((v) => `"${v.name}"`).join(", ")}`);
+    else { u.voiceId = hits[0].voice_id; u.voiceName = hits[0].name; }
+  }
+  if (missing.length || unclear.length) {
+    if (missing.length) note("STOPPED: these voices are not in your ElevenLabs My Voices list yet: " + missing.join(", ") + ". In ElevenLabs, find each one in the Voice Library, add it to My Voices, then run this again.");
+    if (unclear.length) note("STOPPED: more than one of your voices matches these names. Copy this to Claude: " + unclear.join(" ; "));
+    note("Nothing was generated and no characters were used.");
+    process.exit(1);
+  }
+  console.log("\nVoices found:");
+  UNITS.forEach((u) => console.log(`  ${u.id.toUpperCase()}  ->  ${u.voiceName}`));
+
+  // 2. Build the job list.
+  const root = path.join(__dirname, "..", "..");
+  const outDir = path.join(root, "assets", "audio", "dispatch");
+  let jobs = [];
+  for (const u of UNITS) {
+    const all = linesFor(u);
+    const pick = test ? [all[0]] : all;
+    for (const [name, text] of pick) jobs.push({ u, text, file: path.join(outDir, u.id, name + ".mp3") });
+  }
+  const todo = jobs.filter((j) => !fs.existsSync(j.file));
+  const chars = todo.reduce((n, j) => n + j.text.length, 0);
+  console.log(`\n${test ? "TEST RUN. " : ""}${todo.length} clips to make (${jobs.length - todo.length} already done), about ${chars} characters.\n`);
+
+  // 3. Make the clips, one at a time.
+  let done = 0, failed = 0;
+  for (const j of todo) {
+    fs.mkdirSync(path.dirname(j.file), { recursive: true });
+    let ok = false;
+    for (let attempt = 1; attempt <= 4 && !ok; attempt++) {
+      try {
+        const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${j.u.voiceId}`, {
+          method: "POST",
+          headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: "audio/mpeg" },
+          body: JSON.stringify({ text: j.text, model_id: MODEL, voice_settings: SETTINGS }),
+        });
+        if (r.ok) {
+          fs.writeFileSync(j.file, Buffer.from(await r.arrayBuffer()));
+          ok = true;
+        } else if (r.status === 429 || r.status >= 500) {
+          await sleep(3000 * attempt); // busy: wait and try again
+        } else {
+          console.log(`  PROBLEM (${r.status}) on "${j.text}": ${(await r.text()).slice(0, 200)}`);
+          break;
+        }
+      } catch (e) {
+        await sleep(3000 * attempt);
+      }
+    }
+    if (ok) { done++; console.log(`  ${done}/${todo.length}  ${path.relative(root, j.file)}`); }
+    else { failed++; console.log(`  FAILED: ${path.relative(root, j.file)}`); }
+    await sleep(400);
+  }
+
+  note(`${test ? "TEST RUN. " : ""}Finished: ${done} clips made, ${failed} failed, ${jobs.length - todo.length} were already there. About ${chars} characters used.`);
+  if (failed) note("Run it again to retry the failed ones. Clips already made are skipped.");
+  if (test) note("Listen to the 6 test clips. If you are happy, run it again and choose \"all\".");
+  if (failed) process.exit(2);
+}
+
+main().catch((e) => { note("Something went wrong: " + e.message + " (copy this message to Claude)"); process.exit(1); });
