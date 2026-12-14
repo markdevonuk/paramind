@@ -6935,7 +6935,8 @@ exports.studyPlanEmailsDaily = onSchedule(
  * nothing); POST turns the emails off.
  */
 exports.studyPlanUnsubscribe = onRequest(
-  { memory: "128MiB", maxInstances: 3 },
+  // No memory setting: the default (256MiB) is what this file needs to start up.
+  { maxInstances: 3 },
   async (req, res) => {
     const page = (title, inner) => `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex">
