@@ -6792,11 +6792,23 @@ function studyEmailBlocked(userData, state) {
  * Welcome first, then any celebration that is due. Used by both the
  * on-progress trigger and the daily job. Returns the template key sent, or "".
  */
+/**
+ * The welcome email is sent once for each path a member starts, so changing
+ * to a different path brings a new welcome. At most one per path, ever.
+ */
+function studyWelcomeDue(mail, path) {
+  if (!path || !/^[A-Za-z0-9_-]+$/.test(String(path))) return false;
+  const paths = (mail && mail.welcomedPaths) || {};
+  return paths[path] !== true;
+}
+
 async function sendStudyWelcomeOrCelebration(uid, userData, state, facts, today, templateCache) {
   const ref = studyStateRef(uid);
   const mail = state.mail || {};
-  if (!mail.welcome) {
-    const key = await claimStudyEmail(ref, today, true, (m) => !m.welcome, { "mail.welcome": true });
+  if (studyWelcomeDue(mail, state.path)) {
+    const updates = { "mail.welcome": true };
+    updates["mail.welcomedPaths." + state.path] = true;
+    const key = await claimStudyEmail(ref, today, true, (m) => studyWelcomeDue(m, state.path), updates);
     if (!key) return "";
     return (await sendStudyEmail(uid, userData, "studyWelcome", facts, {}, key, templateCache)) ? "studyWelcome" : "";
   }
@@ -6886,7 +6898,7 @@ exports.studyPlanEmailsDaily = onSchedule(
 
           // 1. Welcome or celebration
           if (await sendStudyWelcomeOrCelebration(uid, userData, state, facts, today, templateCache)) { sent++; continue; }
-          if (!mail.welcome) continue;          // welcome could not be sent yet; nothing else until it has
+          if (studyWelcomeDue(mail, state.path)) continue; // welcome could not be sent yet; nothing else until it has
           if (mail.lastSentDate === today) continue;
 
           if (facts.done >= facts.total) continue; // path finished: no nudges or weekly notes
