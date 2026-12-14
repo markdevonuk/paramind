@@ -38,7 +38,8 @@
         // Home (top of the menu)
         homeNav: [
             { id: 'home',     href: 'landing.html',  icon: 'bi-house',      label: 'Home' },
-            { id: 'news',     href: 'news.html',     icon: 'bi-newspaper',  label: 'Paramedic news' }
+            { id: 'news',     href: 'news.html',     icon: 'bi-newspaper',  label: 'Paramedic news' },
+            { id: 'studyplan', href: 'study-plan.html', icon: 'bi-signpost-split', label: 'Study Plan' }
         ],
         // Learn section
         learnNav: [
@@ -91,6 +92,7 @@
         if (path.includes('reflect.html'))  return '';
 
         if (path.includes('landing')) return 'home';
+        if (path.includes('study-plan') || path.includes('study-checkpoint')) return 'studyplan';
         if (path.includes('quiz-month')) return 'quizmonth';
         if (path.includes('chat')) return 'chat';
         if (path.includes('arrest-scenarios')) return 'arrest';

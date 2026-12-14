@@ -132,6 +132,17 @@
         .panel-learn    { background: linear-gradient(135deg, #0F4252 0%, #2B8A9C 60%, #1F6B7C 100%); }
         .panel-practise { background: linear-gradient(135deg, #0B5564 0%, #35B0C8 70%, #1d7e94 100%); }
         .panel-reflect  { background: linear-gradient(135deg, #2C5A1A 0%, #5BC166 65%, #3B8C2D 100%); }
+        .panel-study    { background: linear-gradient(135deg, #0B2530 0%, #17495A 55%, #1F7383 100%); }
+        .panel-study .panel-label { color: #8FE0A0; }
+
+        /* Larger screens: the four cards sit two by two */
+        @media (min-width: 992px) {
+            .triptych { display: grid; grid-template-columns: 1fr 1fr; }
+            .triptych-panel { height: 240px; }
+            .panel-content { padding: 1.5rem 1.6rem; max-width: 84%; }
+            .panel-tools { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+            .panel-arrow { right: 1.1rem; }
+        }
 
         @keyframes ecgScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
@@ -515,6 +526,31 @@
 
         <!-- ==================== TRIPTYCH ==================== -->
         <div class="triptych">
+
+            <!-- STUDY PLAN -->
+            <a href="study-plan.html" class="triptych-panel panel-study" aria-label="Study Plan">
+                <svg class="panel-bg" viewBox="0 0 920 220" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M40,180 C180,180 200,110 340,110 S520,60 640,60 S800,40 900,30" stroke="rgba(143,224,160,0.45)" stroke-width="2" stroke-dasharray="6 8" fill="none"/>
+                    <g fill="#8FE0A0">
+                        <circle cx="40" cy="180" r="7"><animate attributeName="opacity" values=".25;1;1;.25" keyTimes="0;0.1;0.9;1" dur="5s" repeatCount="indefinite"/></circle>
+                        <circle cx="340" cy="110" r="7" opacity=".25"><animate attributeName="opacity" values=".25;.25;1;1;.25" keyTimes="0;0.25;0.35;0.9;1" dur="5s" repeatCount="indefinite"/></circle>
+                        <circle cx="640" cy="60" r="7" opacity=".25"><animate attributeName="opacity" values=".25;.25;1;1;.25" keyTimes="0;0.5;0.6;0.9;1" dur="5s" repeatCount="indefinite"/></circle>
+                        <circle cx="900" cy="30" r="7" opacity=".25"><animate attributeName="opacity" values=".25;.25;1;1;.25" keyTimes="0;0.72;0.82;0.9;1" dur="5s" repeatCount="indefinite"/></circle>
+                    </g>
+                    <circle r="5" fill="#FFFFFF" opacity="0">
+                        <animateMotion dur="5s" repeatCount="indefinite" path="M40,180 C180,180 200,110 340,110 S520,60 640,60 S800,40 900,30"/>
+                        <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.06;0.84;0.9" dur="5s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+                <div class="panel-veil"></div>
+                <div class="panel-content">
+                    <div class="panel-label">Start here</div>
+                    <h2 class="panel-title">Study Plan</h2>
+                    <div class="panel-tagline">Know what to study, every week</div>
+                    <div class="panel-tools">Year 1 &middot; Year 2 &middot; Year 3 &middot; Apprenticeship &middot; NQP &middot; Registered paramedic</div>
+                </div>
+                <div class="panel-arrow"><i class="bi bi-arrow-right"></i></div>
+            </a>
 
             <!-- LEARN -->
             <a href="learn.html" class="triptych-panel panel-learn" aria-label="Learn section">
