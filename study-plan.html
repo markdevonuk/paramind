@@ -715,16 +715,17 @@
 
 
     // ==================== FIRST-VISIT INTRO ====================
-    // A short animated explainer shown once, the first time a member opens
-    // the Study Plan. INTRO_LIVE switches it on for everyone. While it is
-    // false, it only shows when the address ends with ?intro=1 (for review).
-    var INTRO_LIVE = false;
+    // A short animated explainer shown once to a member who has not started
+    // a plan yet. Anyone who already has a plan never sees it. INTRO_LIVE is
+    // the on/off switch; ?intro=1 on the address always plays it (for review).
+    var INTRO_LIVE = true;
     var INTRO_KEY = 'pm_studyplan_intro_seen';
     function introSeenHere() { try { return window.localStorage.getItem(INTRO_KEY) === '1'; } catch (e) { return false; } }
     function maybeIntro() {
         var forced = /[?&]intro=1(&|$)/.test(window.location.search);
         if (document.getElementById('spIntro')) return;
         if (!forced && (!INTRO_LIVE || P.introSeen || introSeenHere())) return;
+        if (!forced && isReady(pathById(P.path))) return;   // already started a plan
         showIntro(forced);
     }
     function showIntro(forced) {
@@ -773,7 +774,7 @@
             document.removeEventListener('keydown', onKey);
             document.body.style.overflow = prevOverflow;
             if (el.parentNode) el.parentNode.removeChild(el);
-            if (forced && !INTRO_LIVE) return;           // review mode: nothing is remembered
+            if (forced) return;                          // review link: nothing is remembered
             P.introSeen = true;
             try { window.localStorage.setItem(INTRO_KEY, '1'); } catch (e) { /* private browsing: fine */ }
             if (!PREVIEW) save({ introSeen: true });
