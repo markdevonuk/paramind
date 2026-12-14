@@ -149,6 +149,54 @@
         .sp-bfoot { padding: 0.25rem 0.875rem 0.875rem; }
 
         @media (prefers-reduced-motion: reduce) { .sp-container * { transition: none !important; } }
+
+        /* ---------- First-visit intro (short animated explainer) ---------- */
+        .spi { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+               padding: 4.5rem 1.25rem 2rem; color: #fff; text-align: center; overflow: hidden;
+               background: linear-gradient(170deg, #17586A 0%, #12303A 45%, #0B2028 100%); animation: spiIn .35s ease both; }
+        .spi-skip { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: 1rem; min-height: 44px; padding: 0 1rem; background: transparent;
+                    color: #D7EEF2; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; font-weight: 700; }
+        .spi-stage { position: relative; width: 100%; max-width: 30rem; height: 27rem; }
+        .spi-s { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; opacity: 0; visibility: hidden; transition: opacity .35s ease; }
+        .spi-s.on { opacity: 1; visibility: visible; }
+        .spi-vis { position: relative; width: 19rem; height: 12.5rem; flex: none; }
+        .spi-s h2 { font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; margin: 1.25rem 0 .625rem; color: #fff; }
+        .spi-s h2 em { font-style: normal; color: #8FE0A0; }
+        .spi-s p { font-size: 1.0625rem; line-height: 1.45; color: #D7EEF2; margin: 0; max-width: 26rem; }
+        .spi-chip { position: absolute; background: #fff; color: #12303A; font-weight: 700; font-size: .9375rem; padding: .4rem .9rem; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+        .spi-s.on .spi-chip { animation: spiWob 1.6s ease-in-out infinite alternate; }
+        .spi-list { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: .5rem; padding-left: 2.5rem; text-align: left; }
+        .spi-wk { font-size: .8125rem; font-weight: 800; letter-spacing: .16em; color: #8FE0A0; }
+        .spi-row { display: flex; align-items: center; gap: .625rem; }
+        .spi-row b { width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #5CB85C; color: #0B2028; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex: none; }
+        .spi-row span { background: #fff; color: #12303A; font-weight: 700; font-size: .9375rem; padding: .35rem .9rem; border-radius: 999px; }
+        .spi-s.on .spi-row { animation: spiSlide .45s ease both; }
+        .spi-s.on .spi-row b { animation: spiPop .35s ease both; }
+        .spi-paths { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .5rem; }
+        .spi-paths span { border: 2px solid #9FD6DF; border-radius: 999px; padding: .4rem .95rem; font-weight: 700; font-size: 1rem; }
+        .spi-s.on .spi-paths span { animation: spiPop .4s ease both; }
+        .spi-ringbox { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 1.25rem; }
+        .spi-ring { position: relative; width: 9rem; height: 9rem; }
+        .spi-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .spi-ring .arc { stroke-dasharray: 289; stroke-dashoffset: 0; }
+        .spi-s.on .spi-ring .arc { animation: spiArc 1.6s .3s ease both; }
+        .spi-ring i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; color: #8FE0A0; }
+        .spi-s.on .spi-ring i { animation: spiPop .4s 1.7s ease both; }
+        .spi-cpd { background: #5CB85C; color: #0B2028; font-weight: 800; border-radius: 14px; padding: .6rem .9rem; line-height: 1.15; font-size: .9375rem; }
+        .spi-s.on .spi-cpd { animation: spiPop .4s 2.1s ease both; }
+        .spi-foot { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+        .spi-dots { display: flex; gap: .5rem; }
+        .spi-dots i { width: .55rem; height: .55rem; border-radius: 50%; background: rgba(255,255,255,.3); }
+        .spi-dots i.on { background: #8FE0A0; }
+        .spi-next { min-height: 48px; padding: 0 1.75rem; border: 0; border-radius: 999px; background: #fff; color: #1F7383; font-weight: 800; font-size: 1.0625rem; }
+        @keyframes spiIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes spiWob { from { margin-top: -5px; margin-left: -4px; } to { margin-top: 6px; margin-left: 5px; } }
+        @keyframes spiSlide { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+        @keyframes spiPop { from { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+        @keyframes spiArc { from { stroke-dashoffset: 289; } to { stroke-dashoffset: 0; } }
+        @media (prefers-reduced-motion: reduce) { .spi, .spi * { animation: none !important; transition: none !important; } }
+        @media (max-height: 640px) { .spi-stage { height: 23rem; } .spi-vis { height: 9.5rem; } .spi-s h2 { font-size: 1.5rem; margin-top: .75rem; } }
+
     </style>
 </head>
 <body class="sp-page">
@@ -209,7 +257,7 @@
     var CHECKPOINT_PAGE = 'study-checkpoint.html';
 
     // P = what is saved to the account.  UI = what is only on screen.
-    var P  = { path: null, now: {}, ticks: {}, introHidden: false, emails: undefined, startedAt: null, summary: null, welcomed: {} };
+    var P  = { path: null, now: {}, ticks: {}, introHidden: false, emails: undefined, startedAt: null, summary: null, welcomed: {}, introSeen: false };
     var UI = { view: 'loading', open: null, help: null, saveError: '', emailChoice: true };
     var docRef = null, userRef = null;
 
@@ -615,6 +663,7 @@
         PREVIEW = true;
         UI.view = 'choose';
         render();
+        maybeIntro();
     }
     function checkMember(user) {
         firebase.firestore().collection('users').doc(user.uid).get().then(function (doc) {
@@ -645,6 +694,7 @@
                 P.startedAt   = d.startedAt || null;
                 P.summary     = d.summary || null;
                 P.welcomed    = d.welcomed || {};
+                P.introSeen   = !!d.introSeen;
             }
         }).catch(function (err) {
             console.warn('Study Plan: could not load saved progress', err);
@@ -659,7 +709,85 @@
                 save(withSummary({}));
             }
             render();
+            maybeIntro();
         });
+    }
+
+
+    // ==================== FIRST-VISIT INTRO ====================
+    // A short animated explainer shown once, the first time a member opens
+    // the Study Plan. INTRO_LIVE switches it on for everyone. While it is
+    // false, it only shows when the address ends with ?intro=1 (for review).
+    var INTRO_LIVE = false;
+    var INTRO_KEY = 'pm_studyplan_intro_seen';
+    function introSeenHere() { try { return window.localStorage.getItem(INTRO_KEY) === '1'; } catch (e) { return false; } }
+    function maybeIntro() {
+        var forced = /[?&]intro=1(&|$)/.test(window.location.search);
+        if (document.getElementById('spIntro')) return;
+        if (!forced && (!INTRO_LIVE || P.introSeen || introSeenHere())) return;
+        showIntro(forced);
+    }
+    function showIntro(forced) {
+        var chips = [['Flash Cards', 4, 6, -8], ['ECG', 190, 0, 7], ['Scenarios', 96, 52, -4], ['OSCE Practice', 170, 98, 9], ['Clue Hunt', 8, 104, 6], ['Differentials', 70, 152, -7]];
+        var paths = ['Year 1', 'Year 2', 'Year 3', 'Apprenticeship', 'NQP', 'Registered paramedic'];
+        var rows = ['Flash Cards', 'ECG', 'Scenarios'];
+        var h = '<button type="button" class="spi-skip" data-spi="skip">Skip</button><div class="spi-stage">';
+        h += '<div class="spi-s"><div class="spi-vis">';
+        chips.forEach(function (c, i) { h += '<span class="spi-chip" style="left:' + c[1] + 'px;top:' + c[2] + 'px;transform:rotate(' + c[3] + 'deg);animation-delay:' + (i * -0.37) + 's">' + c[0] + '</span>'; });
+        h += '</div><h2>So many tools.<br><em>Where do you start?</em></h2><p>Flash Cards, ECGs, scenarios, quizzes. Paramind has a lot in it, and it is hard to know what to do next.</p></div>';
+        h += '<div class="spi-s"><div class="spi-vis"><div class="spi-list"><div class="spi-wk">WEEK 1</div>';
+        rows.forEach(function (r, i) { h += '<div class="spi-row" style="animation-delay:' + (0.15 + i * 0.3) + 's"><b style="animation-delay:' + (0.5 + i * 0.3) + 's"><i class="bi bi-check-lg" aria-hidden="true"></i></b><span>' + r + '</span></div>'; });
+        h += '</div></div><h2>Study Plan puts them <em>in order.</em></h2><p>A week-by-week plan through Paramind. Every step tells you which tool to open and exactly what to do.</p></div>';
+        h += '<div class="spi-s"><div class="spi-vis"><div class="spi-paths">';
+        paths.forEach(function (n, i) { h += '<span style="animation-delay:' + (0.1 + i * 0.16) + 's">' + n + '</span>'; });
+        h += '</div></div><h2>Built for <em>where you are.</em></h2><p>Six paths, from Year 1 to registered paramedic. Nothing is locked, so it fits around your course and your shifts.</p></div>';
+        h += '<div class="spi-s"><div class="spi-vis"><div class="spi-ringbox"><div class="spi-ring"><svg viewBox="0 0 104 104" aria-hidden="true">' +
+             '<circle cx="52" cy="52" r="46" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/>' +
+             '<circle class="arc" cx="52" cy="52" r="46" fill="none" stroke="#5CB85C" stroke-width="10" stroke-linecap="round"/></svg>' +
+             '<i class="bi bi-check-lg" aria-hidden="true"></i></div><div class="spi-cpd">Saved to your<br>CPD Portfolio</div></div></div>' +
+             '<h2>See yourself <em>getting there.</em></h2><p>Tick off steps as you go. Each block ends with a short quiz, and every pass is saved to your CPD Portfolio.</p></div>';
+        h += '</div><div class="spi-foot"><div class="spi-dots"><i></i><i></i><i></i><i></i></div>' +
+             '<button type="button" class="spi-next" data-spi="next">Next</button></div>';
+
+        var el = document.createElement('div');
+        el.className = 'spi'; el.id = 'spIntro';
+        el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'What the Study Plan is');
+        el.innerHTML = h;
+        document.body.appendChild(el);
+        var prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        var slides = el.querySelectorAll('.spi-s'), dots = el.querySelectorAll('.spi-dots i'), nextBtn = el.querySelector('.spi-next');
+        var at = -1, timer = null;
+        var lastLabel = PREVIEW ? 'Have a look around' : (isReady(pathById(P.path)) ? 'Open my plan' : 'Choose my path');
+        function go(n) {
+            clearTimeout(timer);
+            at = n;
+            for (var i = 0; i < slides.length; i++) { slides[i].classList.toggle('on', i === n); dots[i].classList.toggle('on', i === n); }
+            var last = (n === slides.length - 1);
+            nextBtn.textContent = last ? lastLabel : 'Next';
+            if (!last) timer = setTimeout(function () { go(at + 1); }, 4800);
+        }
+        function close() {
+            clearTimeout(timer);
+            document.removeEventListener('keydown', onKey);
+            document.body.style.overflow = prevOverflow;
+            if (el.parentNode) el.parentNode.removeChild(el);
+            if (forced && !INTRO_LIVE) return;           // review mode: nothing is remembered
+            P.introSeen = true;
+            try { window.localStorage.setItem(INTRO_KEY, '1'); } catch (e) { /* private browsing: fine */ }
+            if (!PREVIEW) save({ introSeen: true });
+        }
+        function onKey(e) { if (e.key === 'Escape') close(); }
+        el.addEventListener('click', function (e) {
+            var t = e.target.closest('[data-spi]');
+            if (!t) return;
+            if (t.getAttribute('data-spi') === 'skip' || at >= slides.length - 1) { close(); return; }
+            go(at + 1);
+        });
+        document.addEventListener('keydown', onKey);
+        go(0);
+        try { nextBtn.focus(); } catch (e) { /* ignore */ }
     }
 
     // Coming back from the quiz with the browser's Back button can show an
