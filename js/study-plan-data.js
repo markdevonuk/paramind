@@ -1,6 +1,6 @@
 /* ============================================================
    Paramind — Study Plan content (data only, no logic)
-   Used by study-plan-new.html.
+   Used by study-plan.html.
 
    IMPORTANT: every step "id" is permanent. Members' ticks are
    saved against these ids. Never change or reuse an id once the

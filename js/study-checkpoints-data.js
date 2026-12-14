@@ -1,6 +1,6 @@
 /* ============================================================
    Paramind — Study Plan checkpoint quizzes (data only, no logic)
-   Used by study-checkpoint-new.html.
+   Used by study-checkpoint.html.
 
    Only quizzes Mark has approved are listed here. Each quiz is
    keyed by its block id from js/study-plan-data.js, and "stepId"

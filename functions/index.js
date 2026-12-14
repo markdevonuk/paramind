@@ -6527,7 +6527,7 @@ exports.generateConsultationTips = onRequest(
 
 const { onDocumentWritten } = require("firebase-functions/v2/firestore");
 
-const STUDY_PLAN_URL = "https://paramind.co.uk/study-plan-new.html";
+const STUDY_PLAN_URL = "https://paramind.co.uk/study-plan.html";
 const STUDY_UNSUBSCRIBE_URL = "https://europe-west2-paramind-64b8e.cloudfunctions.net/studyPlanUnsubscribe";
 const STUDY_EMAIL_FROM = "Mark at Paramind <hello@paramind.co.uk>";
 const STUDY_STATE_PATH = "users/{userId}/studyPlan/state";
