@@ -96,6 +96,10 @@
         .sp-check span span { display: block; font-size: 0.875rem; color: #4A6670; }
         .sp-mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 0.625rem; }
         .sp-mailfoot { text-align: center; }
+        .sp-link.sp-quiet { color: #5B6B73; font-weight: 600; }
+        .sp-leave { background: #fff; border: 2px solid #B3261E; border-radius: var(--radius-xl); padding: 1rem 1.125rem; }
+        .sp-leave p { margin: 0.375rem 0 0.75rem; }
+        .sp-pill.danger { background: #B3261E; color: #fff; border-color: #B3261E; }
         .sp-mailfoot .sp-link { padding: 0; min-height: 44px; }
 
         /* Next step */
@@ -258,7 +262,7 @@
 
     // P = what is saved to the account.  UI = what is only on screen.
     var P  = { path: null, now: {}, ticks: {}, introHidden: false, emails: undefined, startedAt: null, summary: null, welcomed: {}, introSeen: false };
-    var UI = { view: 'loading', open: null, help: null, saveError: '', emailChoice: true };
+    var UI = { view: 'loading', open: null, help: null, saveError: '', emailChoice: true, leaving: false };
     var docRef = null, userRef = null;
 
     // ==================== HELPERS ====================
@@ -366,6 +370,24 @@
                        : firebase.firestore.FieldValue.delete();
         save(withSummary({ ticks: t }));
     }
+    // Leave the Study Plan: removes the chosen path and all progress on every
+    // path, and stops the Study Plan emails. The record of which emails have
+    // already been sent is kept, so rejoining does not repeat them. CPD
+    // Portfolio entries are separate and are not touched.
+    function leavePlan() {
+        var del = firebase.firestore.FieldValue.delete();
+        P.path = null; P.now = {}; P.ticks = {}; P.welcomed = {}; P.introHidden = false;
+        P.emails = undefined; P.startedAt = null; P.summary = null;
+        UI.leaving = false; UI.open = null; UI.help = null; UI.emailChoice = true; UI.view = 'choose';
+        save({ path: del, now: del, ticks: del, welcomed: del, introHidden: del, emails: del,
+               startedAt: del, summary: del, lastCheckpoint: del });
+        if (userRef) {
+            userRef.update({ studyPlanEmails: false }).catch(function (err) {
+                console.warn('Study Plan: could not switch emails off', err);
+            });
+        }
+    }
+
     // Turn the Study Plan emails on or off. The choice is kept in two places:
     // with the member's progress, and as studyPlanEmails on their user
     // document so the daily email job can find who has opted in.
@@ -574,6 +596,16 @@
                  '<button type="button" class="sp-link" data-act="mail" data-id="' + (P.emails ? 'off' : 'on') + '">' +
                  (P.emails ? 'Turn them off' : 'Turn them on') + '</button></p>';
         }
+        if (!PREVIEW) {
+            if (UI.leaving) {
+                h += '<div class="sp-leave" id="spLeave"><strong>Leave the Study Plan?</strong>' +
+                     '<p>This removes your plan and every step you have ticked, on all paths, and stops the Study Plan emails. It cannot be undone. You can start a new plan whenever you like.</p>' +
+                     '<div class="sp-mailrow"><button type="button" class="sp-pill danger" data-act="leave-yes">Yes, leave and delete my progress</button>' +
+                     '<button type="button" class="sp-link" data-act="leave-no">No, keep my plan</button></div></div>';
+            } else {
+                h += '<p class="sp-note sp-mailfoot"><button type="button" class="sp-link sp-quiet" data-act="leave">Leave the Study Plan</button></p>';
+            }
+        }
         return h;
     }
 
@@ -616,6 +648,14 @@
         }
         if (act === 'choose') { UI.emailChoice = (P.emails !== false); UI.view = 'choose'; render(); window.scrollTo(0, 0); return; }
         if (act === 'mail')   { setEmails(id === 'on'); render(); return; }
+        if (act === 'leave' && !PREVIEW) {
+            UI.leaving = true; render();
+            var box = document.getElementById('spLeave');
+            if (box) box.scrollIntoView({ block: 'center' });
+            return;
+        }
+        if (act === 'leave-no')  { UI.leaving = false; render(); return; }
+        if (act === 'leave-yes' && !PREVIEW) { leavePlan(); render(); window.scrollTo(0, 0); return; }
         if (act === 'welcome' && p) { UI.view = 'welcome'; render(); window.scrollTo(0, 0); return; }
         if (act === 'begin' && p) {
             if (!P.welcomed[p.id] || !P.introHidden) {
