@@ -1,4 +1,20 @@
 rules_version = '2';
+
+// ============================================
+// PARAMIND FIRESTORE RULES
+// Version 1.0  -  15 December 2026
+// ============================================
+// This file and the rules published in the Firebase Console should always
+// be the same text. Check the version number in both places matches.
+// Every time the rules change: put the version number up by one (1.0 -> 1.1),
+// add a line to the change log below, publish in the Console, and save the
+// same text to firestore.rules in GitHub.
+//
+// Change log
+//   1.0  15 Dec 2026  Version numbers started. Coroner's Court rules removed.
+//                     News: only admin can write (was any logged-in user).
+// ============================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
     
@@ -20,13 +36,21 @@ service cloud.firestore {
       allow write: if false;
     }
     
-    // Users collection - users can only read/write their own document
-    // Admins can read ALL user documents and delete any document
+    // Users collection - users can only read/write their own document.
+    // Users can NOT change isPro or the trial fields (server/admin only).
+    // Admins can read, update and delete any document.
     match /users/{userId} {
-      allow read: if request.auth != null && 
+      allow read: if request.auth != null &&
                     (request.auth.uid == userId || isAdmin());
-      allow write: if request.auth != null && request.auth.uid == userId;
-      allow delete: if isAdmin();
+      allow create: if request.auth != null && request.auth.uid == userId &&
+                    !request.resource.data.keys().hasAny(
+                      ['isPro', 'trialEndsAt', 'trialUsed', 'trialStartedAt']);
+      allow update: if isAdmin() ||
+                    (request.auth != null && request.auth.uid == userId &&
+                     !request.resource.data.diff(resource.data).affectedKeys().hasAny(
+                       ['isPro', 'trialEndsAt', 'trialUsed', 'trialStartedAt']));
+      allow delete: if isAdmin() ||
+                    (request.auth != null && request.auth.uid == userId);
     }
     
     // Conversations subcollection - users can only access their own
@@ -38,22 +62,61 @@ service cloud.firestore {
     match /users/{userId}/cpdRecords/{recordId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
-
     // Activity Log subcollection - users can only access their own
     match /users/{userId}/activityLog/{sessionId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
     
-    // News articles - logged-in users can read, admin can write
-    match /news/{articleId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null;
+    // OSCE Sessions subcollection - users can only access their own
+    // Stores Examiner Mode session state: ticks, grades, comments, reflections,
+    // critical fails, and final debrief data. Schema documented in osce-practice.html.
+    match /users/{userId}/osceSessions/{sessionId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Flash Card Sessions - users can only access their own
+    match /users/{userId}/flashcardSessions/{sessionId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Study Plan progress - users can only access their own
+    match /users/{userId}/studyPlan/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
     }
 
+    // Study Plan progress - admins can read every member's progress.
+    // Read only, for the admin page admin-study-plan.html. The {path=**}
+    // form is what lets that page ask for all members' progress in one go.
+    match /{path=**}/studyPlan/{docId} {
+      allow read: if isAdmin();
+    }
+    
+    // News articles - logged-in users can read, only admin can write
+    match /news/{articleId} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+    
+    // Email templates - only admins can read/write
+match /emailTemplates/{templateId} {
+  allow read, write: if isAdmin();
+}
+// Email send audit log — only admins can read; only Cloud Functions write
+match /emailSendLog/{logId} {
+  allow read:  if isAdmin();
+  allow write: if false;
+}
+    
     // What's New articles - logged-in users can read, only admin can write
-    // Drives whatsnew.html (a feed of articles) and admin.html articles manager
     match /articles/{articleId} {
       allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
+    // Paramind news articles - anyone can read (public Paramedic news page),
+    // only admin can write. Managed from admin.html, shown on news.html.
+    match /paramindNews/{itemId} {
+      allow read: if true;
       allow write: if isAdmin();
     }
 
@@ -62,19 +125,77 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow write: if isAdmin();
     }
-
     // Analytics collection - authenticated users can write (increment counters),
     // only admins can read (keeps platform data private)
     match /analytics/{docId} {
       allow read: if isAdmin();
       allow write: if request.auth != null;
     }
-
     // A&P Connections cache - any logged-in user can read pre-generated responses
     // Only Cloud Functions (server-side) can write
     match /connectionsCache/{docId} {
       allow read: if request.auth != null;
       allow write: if false;
     }
+    
+    // ============================================
+    // QUIZ OF THE MONTH
+    // ============================================
+
+    // Questions are readable only once published — drafts (and next month's
+    // answers) stay invisible to players. Admin can always read to edit.
+    match /quizzes/{monthId} {
+      allow read: if isAdmin() ||
+                     (request.auth != null && resource.data.status == 'published');
+      allow write: if isAdmin();
+    }
+
+    // One attempt claim per person per month. Create-once: a second claim is an
+    // update, which is denied — refreshing out of a bad run buys nothing.
+    // startedAt must be the server's own clock, so it cannot be backdated.
+    // Admin can read, for the Real time check on the admin page.
+    match /quizAttempts/{monthId}/entries/{userId} {
+      allow read: if request.auth != null &&
+                     (request.auth.uid == userId || isAdmin());
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.keys().hasOnly(['uid','startedAt'])
+                    && request.resource.data.uid == userId
+                    && request.resource.data.startedAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // Scores. Anyone signed in can read — that is the leaderboard. You can only
+    // ever create your own, once, and the numbers have to be self-consistent.
+    // Also refused unless START was pressed (an attempt exists), and unless
+    // enough real time has passed since START to cover the answering time
+    // claimed. Both times are server timestamps. The 5s margin sits safely
+    // under the ~6s of countdown and answer flashes every real run includes.
+    match /quizScores/{monthId}/entries/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.keys().hasOnly(
+                         ['firstName','role','trust','correct','totalMs','showName','completedAt'])
+                    && request.resource.data.correct is int
+                    && request.resource.data.correct >= 0
+                    && request.resource.data.correct <= 10
+                    && request.resource.data.totalMs is int
+                    && request.resource.data.totalMs >= 0
+                    && request.resource.data.totalMs <= 200000
+                    && request.resource.data.showName is bool
+                    && request.resource.data.totalMs >=
+                         10000 * (10 - request.resource.data.correct)
+                    && request.resource.data.completedAt == request.time
+                    && exists(/databases/$(database)/documents/quizAttempts/$(monthId)/entries/$(userId))
+                    && request.time >=
+                         get(/databases/$(database)/documents/quizAttempts/$(monthId)/entries/$(userId)).data.startedAt
+                         + duration.value(request.resource.data.totalMs
+                                          - 10000 * (10 - request.resource.data.correct)
+                                          + 5000, 'ms');
+      allow update, delete: if false;
+    }
+    
+    
   }
 }
