@@ -117,7 +117,12 @@
  *   1. a CPD record is added to  users/{uid}/cpdRecords  using the same
  *      record shape History Taking uses, so cpd.html shows it as normal;
  *   2. the checkpoint step is ticked in  users/{uid}/studyPlan/state.
- * A failed attempt saves nothing. Retakes are unlimited.
+ * Every finished attempt, pass or fail, is also counted in
+ *     users/{uid}/studyPlan/state  ->  checkpoints.{blockId}
+ *     { passes, fails, lastScore, total, lastAt, passedAt }
+ * so the admin Study Plan page (admin-study-plan.html) can show pass rates.
+ * A failed attempt saves nothing else, and the member sees no difference.
+ * Retakes are unlimited.
  * Access (sign-in + Pro) is handled entirely by js/pro-guard.js.
  * ================================================================== */
 (function () {
@@ -263,9 +268,16 @@
             assessmentsPerformed: 0,
             completedAt:          new Date()
         });
+        // checkpoints.{blockId} counts this pass for the admin Study Plan page.
+        var counted = {};
+        counted[blockId] = { passes: firebase.firestore.FieldValue.increment(1),
+                             lastScore: sc, total: n,
+                             lastAt:   firebase.firestore.FieldValue.serverTimestamp(),
+                             passedAt: firebase.firestore.FieldValue.serverTimestamp() };
         // lastCheckpoint lets the Study Plan emails congratulate the member.
         var ticked = userDoc.collection('studyPlan').doc('state').set({
             ticks: tick,
+            checkpoints: counted,
             lastCheckpoint: { block: blockId, name: quiz.title, score: sc, total: n,
                               at: firebase.firestore.FieldValue.serverTimestamp() },
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -277,6 +289,25 @@
             console.error('Study Plan checkpoint: save failed', err);
             S.save = 'failed'; render();
         });
+    }
+
+    // ==================== COUNTING A FAILED ATTEMPT ====================
+    // Silent: nothing on screen changes, and a failed save is only logged.
+    // Used by the admin Study Plan page to work out pass rates.
+    function saveFail() {
+        if (!user || !quiz) return;
+        try {
+            var counted = {};
+            counted[blockId] = { fails: firebase.firestore.FieldValue.increment(1),
+                                 lastScore: score(), total: quiz.questions.length,
+                                 lastAt: firebase.firestore.FieldValue.serverTimestamp() };
+            firebase.firestore().collection('users').doc(user.uid)
+                .collection('studyPlan').doc('state')
+                .set({ checkpoints: counted }, { merge: true })
+                .catch(function (err) { console.warn('Study Plan checkpoint: could not count the attempt', err); });
+        } catch (err) {
+            console.warn('Study Plan checkpoint: could not count the attempt', err);
+        }
     }
 
     // ==================== EVENTS ====================
@@ -304,7 +335,7 @@
                 S.i += 1; S.picked = -1; render(); window.scrollTo(0, 0);
             } else {
                 S.view = 'result'; render(); window.scrollTo(0, 0);
-                if (score() >= passMarkCount()) savePass();
+                if (score() >= passMarkCount()) savePass(); else saveFail();
             }
             return;
         }

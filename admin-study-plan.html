@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Study Plan Progress | Paramind Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background: #f5f7f8; color: #12303A; }
+        .admin-header { background: linear-gradient(135deg, #1a237e 0%, #283593 100%); color: white; padding: 2rem 0; margin-bottom: 2rem; }
+        .wrap { max-width: 1280px; margin: 0 auto; padding: 1.25rem 1rem 4rem; }
+        .panel { background: #fff; border: 1px solid #D5E3E7; border-radius: 14px; padding: 1.25rem; margin-bottom: 1.25rem; }
+        .panel h2 { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.25rem; }
+        .when { color: #4A6670; font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .stat { background: #fff; border: 1px solid #D5E3E7; border-left: 4px solid #2B8A9C; border-radius: 12px; padding: 1rem; height: 100%; }
+        .stat .n { font-size: 2rem; font-weight: 800; line-height: 1.1; }
+        .stat .l { font-size: 0.8rem; color: #4A6670; margin-top: 0.25rem; }
+        .stat.good { border-left-color: #5BC166; }
+        .stat.warn { border-left-color: #D98A1F; }
+        .stat.grey { border-left-color: #8FA3AA; }
+        .stat.small .n { font-size: 1.4rem; }
+        table.sp { font-size: 0.875rem; margin: 0; }
+        table.sp th { background: #F1F6F7; white-space: nowrap; border-bottom: 2px solid #D5E3E7; }
+        table.sp th[data-sort] { cursor: pointer; user-select: none; }
+        table.sp th .arrow { color: #8FA3AA; font-size: 0.75rem; }
+        table.sp th.sorted .arrow { color: #12303A; }
+        table.sp td { vertical-align: middle; }
+        #blockRows td:first-child { min-width: 190px; }
+        #blockRows .sub { white-space: nowrap; }
+        .sub { color: #4A6670; font-size: 0.78rem; }
+        .bar { background: #E3ECEE; border-radius: 99px; height: 8px; width: 110px; overflow: hidden; }
+        .bar i { display: block; height: 100%; background: #2B8A9C; border-radius: 99px; }
+        .pill { display: inline-block; border-radius: 99px; padding: 0.1rem 0.6rem; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+        .pill.active   { background: #E3F5E5; color: #1E5E27; }
+        .pill.quiet    { background: #FFF3DC; color: #7A4B00; }
+        .pill.stalled  { background: #FDE5E5; color: #8A1F1F; }
+        .pill.none     { background: #ECEFF1; color: #4A6670; }
+        .pill.finished { background: #E0F2F6; color: #12596A; }
+        .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.75rem; }
+        .filters .form-control, .filters .form-select { max-width: 230px; }
+        #loadingScreen, #accessDenied { text-align: center; padding: 4rem 1rem; }
+    </style>
+</head>
+<body>
+
+<div id="loadingScreen"><div class="spinner-border text-secondary" role="status"></div><p class="mt-3">Checking you are signed in as an admin&hellip;</p></div>
+<div id="accessDenied" style="display:none;"><h1 class="h4">Admin access only</h1><p>This page is for Paramind admins.</p></div>
+
+<div id="adminContent" style="display:none;">
+    <!-- Header (same as the other admin pages) -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <h1><i class="bi bi-bar-chart-line me-2"></i>Study Plan Progress</h1>
+                    <p class="mb-0 opacity-75">Who is using the Study Plan, and how far they have got</p>
+                </div>
+                <div>
+                    <span id="adminEmail" class="me-3"></span>
+                    <a href="admin.html" class="btn btn-outline-light btn-sm me-2">
+                        <i class="bi bi-arrow-left me-1"></i>Admin Dashboard
+                    </a>
+                    <a href="admin-study-emails.html" class="btn btn-outline-light btn-sm me-2">
+                        <i class="bi bi-calendar-check me-1"></i>Study Plan Emails
+                    </a>
+                    <a href="chat.html" class="btn btn-outline-light btn-sm me-2">
+                        <i class="bi bi-chat-dots me-1"></i>Back to Chat
+                    </a>
+                    <button id="logoutBtn" class="btn btn-light btn-sm">
+                        <i class="bi bi-box-arrow-right me-1"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="wrap">
+
+        <div id="loadMsg" class="panel"><span class="spinner-border spinner-border-sm me-2"></span>Loading Study Plan members&hellip;</div>
+        <div id="errorMsg" class="panel" style="display:none;border-color:#E3A0A0;" role="alert"></div>
+
+        <div id="report" style="display:none;">
+
+            <!-- Headline numbers -->
+            <div class="row g-3 mb-3">
+                <div class="col-6 col-md-4 col-xl-2"><div class="stat"><div class="n" id="nMembers">-</div><div class="l">Members on a plan</div></div></div>
+                <div class="col-6 col-md-4 col-xl-2"><div class="stat good"><div class="n" id="nActive">-</div><div class="l">Active (studied in the last 7 days)</div></div></div>
+                <div class="col-6 col-md-4 col-xl-2"><div class="stat warn"><div class="n" id="nStalled">-</div><div class="l">Stalled (nothing for 14 days or more)</div></div></div>
+                <div class="col-6 col-md-4 col-xl-2"><div class="stat grey"><div class="n" id="nNone">-</div><div class="l">Chose a plan, no steps ticked yet</div></div></div>
+                <div class="col-6 col-md-4 col-xl-2"><div class="stat"><div class="n" id="nAvg">-</div><div class="l">Average progress</div></div></div>
+                <div class="col-6 col-md-4 col-xl-2"><div class="stat"><div class="n" id="nEmails">-</div><div class="l">Have Study Plan emails on</div></div></div>
+            </div>
+
+            <!-- Split by plan -->
+            <div class="panel">
+                <h2>Members by plan</h2>
+                <p class="when" id="extraNote"></p>
+                <div class="row g-3" id="byPlan"></div>
+            </div>
+
+            <!-- Members -->
+            <div class="panel">
+                <h2>Members</h2>
+                <p class="when">One row for each member on a plan. Tap a column heading to sort. &ldquo;Last studied&rdquo; is the last time they ticked a step or finished a checkpoint quiz.</p>
+                <div class="filters">
+                    <input type="search" class="form-control form-control-sm" id="fSearch" placeholder="Search name or email">
+                    <select class="form-select form-select-sm" id="fPlan"><option value="">All plans</option></select>
+                    <select class="form-select form-select-sm" id="fStatus">
+                        <option value="">Any status</option>
+                        <option value="active">Active</option>
+                        <option value="quiet">Quiet</option>
+                        <option value="stalled">Stalled</option>
+                        <option value="none">No steps yet</option>
+                        <option value="finished">Finished</option>
+                    </select>
+                    <span class="sub" id="fCount"></span>
+                    <span class="ms-auto d-flex gap-2">
+                        <button class="btn btn-outline-secondary btn-sm" id="refreshBtn"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                        <button class="btn btn-primary btn-sm" id="csvBtn"><i class="bi bi-download me-1"></i>Export CSV</button>
+                    </span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover sp">
+                        <thead>
+                            <tr>
+                                <th data-sort="name">Member <span class="arrow">&#8645;</span></th>
+                                <th data-sort="plan">Plan <span class="arrow">&#8645;</span></th>
+                                <th data-sort="started">Started <span class="arrow">&#8645;</span></th>
+                                <th data-sort="pct">Progress <span class="arrow">&#8645;</span></th>
+                                <th data-sort="block">Current block <span class="arrow">&#8645;</span></th>
+                                <th data-sort="blocksDone">Blocks finished <span class="arrow">&#8645;</span></th>
+                                <th data-sort="quizzes">Quizzes passed <span class="arrow">&#8645;</span></th>
+                                <th data-sort="lastStudy">Last studied <span class="arrow">&#8645;</span></th>
+                                <th data-sort="lastLogin">Last login <span class="arrow">&#8645;</span></th>
+                                <th data-sort="emails">Emails <span class="arrow">&#8645;</span></th>
+                                <th data-sort="status">Status <span class="arrow">&#8645;</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+                <p class="sub mb-0 mt-2">Status: <b>Active</b> = studied in the last 7 days. <b>Quiet</b> = 8 to 13 days. <b>Stalled</b> = 14 days or more. <b>No steps yet</b> = chose a plan but has not ticked anything. <b>Finished</b> = every step ticked.</p>
+            </div>
+
+            <!-- Blocks and checkpoint quizzes -->
+            <div class="panel">
+                <h2>Finished blocks and checkpoint quizzes</h2>
+                <p class="when">Block by block for one plan: how many members have started it, finished it and passed its quiz. A block where many start and few finish is where people are getting stuck.</p>
+                <div class="filters">
+                    <select class="form-select form-select-sm" id="bPlan"></select>
+                </div>
+                <div class="table-responsive">
+                    <table class="table sp">
+                        <thead>
+                            <tr>
+                                <th>Block</th>
+                                <th>Members started</th>
+                                <th>Members finished</th>
+                                <th>Passed the quiz</th>
+                                <th>Quiz attempts</th>
+                                <th>Pass rate</th>
+                                <th>Average score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="blockRows"></tbody>
+                    </table>
+                </div>
+                <p class="sub mb-0 mt-2">&ldquo;Passed the quiz&rdquo; counts every member who has ever passed. Quiz attempts, pass rate and average score are counted from 15 December 2026, when Paramind began recording every attempt (before then a failed attempt was not saved). Pass rate = passed attempts &divide; all attempts. Average score is each member&rsquo;s most recent attempt.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- The Study Plan content (plans, blocks, steps). Read only, never changed here. -->
+<script src="js/study-plan-data.js?v=13"></script>
+
+<script type="module">
+    // ============================================================
+    // PARAMIND — Study Plan progress admin page
+    // READ ONLY. This page never writes to Firestore.
+    // Reads:
+    //   - every users/{uid}/studyPlan/state document (one per member who
+    //     has opened the Study Plan), using a collection group query.
+    //     Needs this Firestore rule:
+    //         match /{path=**}/studyPlan/{docId} { allow read: if isAdmin(); }
+    //   - the users/{uid} document of each of those members (name, email,
+    //     last login).
+    // Plan content comes from js/study-plan-data.js (window.STUDY_PLAN).
+    // Checkpoint attempts are counted by study-checkpoint.html in
+    //     state.checkpoints.{blockId} { passes, fails, lastScore, total, lastAt }
+    // ============================================================
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+    import { getFirestore, collectionGroup, getDocs, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+    import { firebaseConfig } from './js/firebase-config.js';
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // ADMIN EMAIL WHITELIST (must match admin.html)
+    const ADMIN_EMAILS = ['markdevon@gmail.com'];
+
+    const DAY = 24 * 60 * 60 * 1000;
+    const ACTIVE_DAYS = 7, STALLED_DAYS = 14;
+
+    // ---- Plan content, indexed --------------------------------
+    // Same counting rule as study-plan.html: a step that is "coming soon"
+    // cannot be ticked, so it is left out of the totals.
+    const PLAN  = window.STUDY_PLAN || { paths: [], tools: {} };
+    const TOOLS = PLAN.tools || {};
+    const isSoon = (s) => !s.quiz && !!(TOOLS[s.tool] && TOOLS[s.tool].comingSoon);
+    const PATHS = (PLAN.paths || []).filter((p) => p.blocks && p.blocks.length).map((p) => {
+        const blocks = p.blocks.map((b) => {
+            const steps = [];
+            let quizStep = '';
+            (b.weeks || []).forEach((w) => (w.steps || []).forEach((s) => {
+                if (isSoon(s)) return;
+                steps.push(s.id);
+                if (s.quiz) quizStep = s.id;
+            }));
+            return { id: b.id, title: b.title, steps: steps, quizStep: quizStep };
+        });
+        return { id: p.id, name: p.name, blocks: blocks, total: blocks.reduce((n, b) => n + b.steps.length, 0) };
+    });
+    const pathById = (id) => PATHS.find((p) => p.id === id) || null;
+
+    // ---- Small helpers ----------------------------------------
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    // Any saved time (Firestore timestamp, Date, ISO text or number) as milliseconds. 0 = none.
+    function ms(t) {
+        if (!t) return 0;
+        if (typeof t.toMillis === 'function') return t.toMillis();
+        if (t instanceof Date) return t.getTime();
+        if (typeof t === 'number') return t;
+        if (typeof t === 'string') { const n = Date.parse(t); return isNaN(n) ? 0 : n; }
+        if (typeof t.seconds === 'number') return t.seconds * 1000;
+        return 0;
+    }
+    function fmtDate(m) {
+        return m ? new Date(m).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    }
+    function daysAgo(m, now) {
+        if (!m) return '';
+        const d = Math.floor((now - m) / DAY);
+        return d <= 0 ? 'today' : (d === 1 ? 'yesterday' : d + ' days ago');
+    }
+    const STATUS_LABEL = { active: 'Active', quiet: 'Quiet', stalled: 'Stalled', none: 'No steps yet', finished: 'Finished' };
+
+    // ---- Turning one saved record into one table row ----------
+    function buildMember(uid, state, user, now) {
+        const path = pathById(state.path);
+        if (!path) return null;
+        const ticks = state.ticks || {};
+        const cps   = state.checkpoints || {};
+
+        let firstTick = 0, lastTick = 0;
+        Object.keys(ticks).forEach((id) => {
+            const m = ms(ticks[id]);
+            if (!m) return;
+            if (!firstTick || m < firstTick) firstTick = m;
+            if (m > lastTick) lastTick = m;
+        });
+        let lastAttempt = 0;
+        Object.keys(cps).forEach((id) => { const m = ms(cps[id] && cps[id].lastAt); if (m > lastAttempt) lastAttempt = m; });
+        const lastStudy = Math.max(lastTick, lastAttempt);
+
+        let done = 0, blocksDone = 0, quizzes = 0, quizTotal = 0, firstOpen = '';
+        const nowBlock = (state.now || {})[path.id];
+        const ordered = path.blocks.slice().sort((a, b) => (a.id === nowBlock ? -1 : 0) - (b.id === nowBlock ? -1 : 0));
+        path.blocks.forEach((b) => {
+            const d = b.steps.filter((id) => ticks[id]).length;
+            done += d;
+            if (b.steps.length && d === b.steps.length) blocksDone++;
+            if (b.quizStep) { quizTotal++; if (ticks[b.quizStep]) quizzes++; }
+        });
+        ordered.forEach((b) => { if (!firstOpen && b.steps.some((id) => !ticks[id])) firstOpen = b.title; });
+
+        const total = path.total;
+        const pct = total ? Math.floor(done / total * 100) : 0;
+        let status;
+        if (total && done >= total) status = 'finished';
+        else if (!done && !lastStudy) status = 'none';
+        else {
+            const age = now - lastStudy;
+            status = age < ACTIVE_DAYS * DAY ? 'active' : (age < STALLED_DAYS * DAY ? 'quiet' : 'stalled');
+        }
+
+        const u = user || {};
+        const name = (String(u.firstName || '').trim() + ' ' + String(u.surname || '').trim()).trim();
+        return {
+            uid: uid,
+            name: name || '(no name)',
+            email: u.email || '',
+            trust: u.trust || '',
+            isPro: u.subscriptionStatus === 'active' || u.subscriptionStatus === 'pro' || u.isPro === true,
+            pathId: path.id, plan: path.name,
+            started: ms(state.startedAt) || firstTick || 0,
+            done: done, total: total, pct: pct,
+            block: status === 'finished' ? 'Plan finished' : firstOpen,
+            blocksDone: blocksDone, blocksTotal: path.blocks.length,
+            quizzes: quizzes, quizTotal: quizTotal,
+            lastStudy: lastStudy,
+            lastLogin: ms(u.lastLogin),
+            emails: state.emails === true,
+            status: status,
+            ticks: ticks, checkpoints: cps
+        };
+    }
+
+    // ---- Block and checkpoint figures for one plan ------------
+    function blockStats(path, members) {
+        return path.blocks.map((b) => {
+            const r = { title: b.title, hasQuiz: !!b.quizStep, started: 0, finished: 0, passed: 0, attempts: 0, passes: 0, scoreSum: 0, scoreN: 0 };
+            members.forEach((m) => {
+                const d = b.steps.filter((id) => m.ticks[id]).length;
+                if (d > 0) r.started++;
+                if (b.steps.length && d === b.steps.length) r.finished++;
+                if (b.quizStep && m.ticks[b.quizStep]) r.passed++;
+                const c = m.checkpoints[b.id];
+                if (c) {
+                    const p = Number(c.passes) || 0, f = Number(c.fails) || 0;
+                    r.attempts += p + f;
+                    r.passes += p;
+                    const tot = Number(c.total) || 0;
+                    if ((p + f) > 0 && tot > 0 && typeof c.lastScore === 'number') { r.scoreSum += c.lastScore / tot * 100; r.scoreN++; }
+                }
+            });
+            return r;
+        });
+    }
+
+    // ---- Page state --------------------------------------------
+    let MEMBERS = [];
+    let SORT = { key: 'lastStudy', dir: -1 };
+    let NOW = Date.now();
+
+    function sortValue(m, key) {
+        switch (key) {
+            case 'name':   return m.name.toLowerCase();
+            case 'plan':   return PATHS.findIndex((p) => p.id === m.pathId);
+            case 'block':  return m.block.toLowerCase();
+            case 'emails': return m.emails ? 1 : 0;
+            case 'status': return ['active', 'quiet', 'stalled', 'none', 'finished'].indexOf(m.status);
+            default:       return m[key] || 0;
+        }
+    }
+    function visibleMembers() {
+        const q = document.getElementById('fSearch').value.trim().toLowerCase();
+        const plan = document.getElementById('fPlan').value;
+        const status = document.getElementById('fStatus').value;
+        const list = MEMBERS.filter((m) =>
+            (!plan || m.pathId === plan) &&
+            (!status || m.status === status) &&
+            (!q || m.name.toLowerCase().indexOf(q) !== -1 || m.email.toLowerCase().indexOf(q) !== -1));
+        list.sort((a, b) => {
+            const x = sortValue(a, SORT.key), y = sortValue(b, SORT.key);
+            if (x < y) return -1 * SORT.dir;
+            if (x > y) return 1 * SORT.dir;
+            return a.name.localeCompare(b.name);
+        });
+        return list;
+    }
+
+    // ---- Drawing ------------------------------------------------
+    function renderHeadline(extra) {
+        const n = MEMBERS.length;
+        const count = (s) => MEMBERS.filter((m) => m.status === s).length;
+        document.getElementById('nMembers').textContent = n;
+        document.getElementById('nActive').textContent  = count('active');
+        document.getElementById('nStalled').textContent = count('stalled');
+        document.getElementById('nNone').textContent    = count('none');
+        document.getElementById('nAvg').textContent     = n ? Math.round(MEMBERS.reduce((t, m) => t + m.pct, 0) / n) + '%' : '-';
+        document.getElementById('nEmails').textContent  = MEMBERS.filter((m) => m.emails).length;
+
+        let h = '';
+        PATHS.forEach((p) => {
+            const on = MEMBERS.filter((m) => m.pathId === p.id);
+            const avg = on.length ? Math.round(on.reduce((t, m) => t + m.pct, 0) / on.length) + '% average progress' : 'No members yet';
+            h += '<div class="col-6 col-md-4 col-xl-2"><div class="stat small"><div class="n">' + on.length + '</div>' +
+                 '<div class="l"><b>' + esc(p.name) + '</b><br>' + avg + '</div></div></div>';
+        });
+        document.getElementById('byPlan').innerHTML = h;
+
+        const notes = [];
+        if (extra.noPlan)  notes.push(extra.noPlan + (extra.noPlan === 1 ? ' member has' : ' members have') + ' opened the Study Plan but not chosen a plan yet');
+        if (extra.deleted) notes.push(extra.deleted + (extra.deleted === 1 ? ' record belongs' : ' records belong') + ' to a deleted account and ' + (extra.deleted === 1 ? 'is' : 'are') + ' left out');
+        document.getElementById('extraNote').textContent =
+            (notes.length ? notes.join('. ') + '. ' : '') + 'Free members who only look around are not counted, because nothing is saved for them.';
+    }
+
+    function renderRows() {
+        const list = visibleMembers();
+        document.getElementById('fCount').textContent = list.length + ' of ' + MEMBERS.length + ' shown';
+        document.querySelectorAll('table.sp th[data-sort]').forEach((th) => {
+            const on = th.getAttribute('data-sort') === SORT.key;
+            th.classList.toggle('sorted', on);
+            th.querySelector('.arrow').innerHTML = on ? (SORT.dir === 1 ? '&#9650;' : '&#9660;') : '&#8645;';
+        });
+        if (!list.length) {
+            document.getElementById('rows').innerHTML = '<tr><td colspan="11" class="text-center sub py-4">' +
+                (MEMBERS.length ? 'No members match these filters.' : 'No member has chosen a plan yet.') + '</td></tr>';
+            return;
+        }
+        let h = '';
+        list.forEach((m) => {
+            h += '<tr>' +
+                '<td><b>' + esc(m.name) + '</b>' + (m.isPro ? '' : ' <span class="pill none">Not Pro now</span>') +
+                    '<div class="sub">' + esc(m.email) + '</div></td>' +
+                '<td>' + esc(m.plan) + '</td>' +
+                '<td>' + (m.started ? fmtDate(m.started) : '<span class="sub">Not yet</span>') + '</td>' +
+                '<td><div class="d-flex align-items-center gap-2"><span class="bar"><i style="width:' + m.pct + '%"></i></span><b>' + m.pct + '%</b></div>' +
+                    '<div class="sub">' + m.done + ' of ' + m.total + ' steps</div></td>' +
+                '<td>' + esc(m.block) + '</td>' +
+                '<td>' + m.blocksDone + ' of ' + m.blocksTotal + '</td>' +
+                '<td>' + m.quizzes + ' of ' + m.quizTotal + '</td>' +
+                '<td>' + (m.lastStudy ? fmtDate(m.lastStudy) + '<div class="sub">' + daysAgo(m.lastStudy, NOW) + '</div>' : '<span class="sub">Never</span>') + '</td>' +
+                '<td>' + (m.lastLogin ? fmtDate(m.lastLogin) + '<div class="sub">' + daysAgo(m.lastLogin, NOW) + '</div>' : '<span class="sub">Not recorded</span>') + '</td>' +
+                '<td>' + (m.emails ? 'On' : 'Off') + '</td>' +
+                '<td><span class="pill ' + m.status + '">' + STATUS_LABEL[m.status] + '</span></td>' +
+                '</tr>';
+        });
+        document.getElementById('rows').innerHTML = h;
+    }
+
+    function renderBlocks() {
+        const path = pathById(document.getElementById('bPlan').value);
+        if (!path) { document.getElementById('blockRows').innerHTML = ''; return; }
+        let h = '';
+        blockStats(path, MEMBERS).forEach((r) => {
+            h += '<tr><td><b>' + esc(r.title) + '</b></td>' +
+                 '<td>' + r.started + '</td>' +
+                 '<td>' + r.finished + '</td>' +
+                 '<td>' + (r.hasQuiz ? r.passed : '<span class="sub">No quiz</span>') + '</td>' +
+                 '<td>' + (r.hasQuiz ? r.attempts : '') + '</td>' +
+                 '<td>' + (r.hasQuiz ? (r.attempts ? Math.round(r.passes / r.attempts * 100) + '%' : '<span class="sub">No attempts yet</span>') : '') + '</td>' +
+                 '<td>' + (r.hasQuiz ? (r.scoreN ? Math.round(r.scoreSum / r.scoreN) + '%' : '<span class="sub">-</span>') : '') + '</td></tr>';
+        });
+        document.getElementById('blockRows').innerHTML = h;
+    }
+
+    function fillPlanMenus() {
+        const fPlan = document.getElementById('fPlan'), bPlan = document.getElementById('bPlan');
+        const keepF = fPlan.value, keepB = bPlan.value;
+        let opts = '';
+        PATHS.forEach((p) => { opts += '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; });
+        fPlan.innerHTML = '<option value="">All plans</option>' + opts;
+        bPlan.innerHTML = opts;
+        fPlan.value = keepF;
+        if (keepB) { bPlan.value = keepB; return; }
+        // First time: open on the plan with the most members.
+        let best = PATHS[0] ? PATHS[0].id : '', bestN = -1;
+        PATHS.forEach((p) => { const n = MEMBERS.filter((m) => m.pathId === p.id).length; if (n > bestN) { bestN = n; best = p.id; } });
+        bPlan.value = best;
+    }
+
+    // ---- CSV export (what is showing in the table) --------------
+    function exportCsv() {
+        const iso = (m) => m ? new Date(m).toISOString() : '';
+        const headers = ['Name', 'Email', 'Trust', 'Pro now', 'Plan', 'Started', 'Progress %', 'Steps done', 'Steps total',
+                         'Current block', 'Blocks finished', 'Blocks total', 'Quizzes passed', 'Quizzes total',
+                         'Last studied', 'Last login', 'Emails', 'Status'];
+        const rows = visibleMembers().map((m) => [
+            m.name, m.email, m.trust, m.isPro ? 'Yes' : 'No', m.plan, iso(m.started), m.pct, m.done, m.total,
+            m.block, m.blocksDone, m.blocksTotal, m.quizzes, m.quizTotal,
+            iso(m.lastStudy), iso(m.lastLogin), m.emails ? 'On' : 'Off', STATUS_LABEL[m.status]
+        ].map((f) => '"' + String(f == null ? '' : f).replace(/"/g, '""') + '"').join(','));
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'paramind-study-plan-' + new Date().toISOString().split('T')[0] + '.csv';
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    // ---- Loading -------------------------------------------------
+    async function load() {
+        const loadMsg = document.getElementById('loadMsg'), errorMsg = document.getElementById('errorMsg');
+        const report = document.getElementById('report'), btn = document.getElementById('refreshBtn');
+        loadMsg.style.display = 'block'; errorMsg.style.display = 'none'; btn.disabled = true;
+        try {
+            const snap = await getDocs(collectionGroup(db, 'studyPlan'));
+            const states = [];
+            snap.forEach((d) => {
+                const userRef = d.ref.parent.parent;
+                if (d.id === 'state' && userRef) states.push({ uid: userRef.id, state: d.data() || {} });
+            });
+
+            // The member's own user document, 20 at a time.
+            const users = {};
+            for (let i = 0; i < states.length; i += 20) {
+                await Promise.all(states.slice(i, i + 20).map(async (s) => {
+                    const u = await getDoc(doc(db, 'users', s.uid));
+                    users[s.uid] = u.exists() ? (u.data() || {}) : null;
+                }));
+            }
+
+            NOW = Date.now();
+            const extra = { noPlan: 0, deleted: 0 };
+            MEMBERS = [];
+            states.forEach((s) => {
+                if (!users[s.uid]) { extra.deleted++; return; }
+                const m = buildMember(s.uid, s.state, users[s.uid], NOW);
+                if (m) MEMBERS.push(m); else extra.noPlan++;
+            });
+
+            fillPlanMenus();
+            renderHeadline(extra);
+            renderRows();
+            renderBlocks();
+            loadMsg.style.display = 'none';
+            report.style.display = 'block';
+        } catch (err) {
+            console.error('Study Plan progress: could not load', err);
+            loadMsg.style.display = 'none';
+            report.style.display = 'none';
+            errorMsg.style.display = 'block';
+            errorMsg.innerHTML = (err && err.code === 'permission-denied')
+                ? '<b>This page is not allowed to read Study Plan progress yet.</b><br>The new Firestore rule has not been published. Publish the updated rules in the Firebase Console, wait a minute, then refresh this page.'
+                : '<b>The Study Plan members could not be loaded.</b><br>Please check your connection and refresh the page.';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    // ---- Events ---------------------------------------------------
+    document.getElementById('fSearch').addEventListener('input', renderRows);
+    document.getElementById('fPlan').addEventListener('change', renderRows);
+    document.getElementById('fStatus').addEventListener('change', renderRows);
+    document.getElementById('bPlan').addEventListener('change', renderBlocks);
+    document.getElementById('refreshBtn').addEventListener('click', load);
+    document.getElementById('csvBtn').addEventListener('click', exportCsv);
+    document.querySelectorAll('table.sp th[data-sort]').forEach((th) => {
+        th.addEventListener('click', () => {
+            const key = th.getAttribute('data-sort');
+            if (SORT.key === key) SORT.dir = -SORT.dir;
+            else SORT = { key: key, dir: (key === 'name' || key === 'plan' || key === 'block' || key === 'status') ? 1 : -1 };
+            renderRows();
+        });
+    });
+
+    // ---- Sign-in gate (same rule as the other admin pages) --------
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) { window.location.href = 'login.html'; return; }
+        document.getElementById('loadingScreen').style.display = 'none';
+        if (!ADMIN_EMAILS.includes((user.email || '').toLowerCase())) {
+            document.getElementById('accessDenied').style.display = 'block';
+            return;
+        }
+        document.getElementById('adminEmail').textContent = user.email;
+        document.getElementById('adminContent').style.display = 'block';
+        await load();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await signOut(auth);
+        window.location.href = 'login.html';
+    });
+</script>
+</body>
+</html>
