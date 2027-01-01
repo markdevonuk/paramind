@@ -24,7 +24,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // TikTok shows photo posts in a 3:4 window. Margins measured from a real screenshot (Oct 2026):
 // search/tabs bar covers the top ~108px; like/comment rail covers x>930 below y~850;
 // "friends liked" bubbles sit at x<165, y 1013-1306.
-const f = { w: 1080, h: 1440, pad: '150px 160px 110px 130px', gap: 28, h2: 60, body: 31, why: 29, whyPad: '30px 40px', h1: 80, lead: 32, cta: 36 };
+const f = { w: 1080, h: 1440, pad: '150px 160px 110px 130px', gap: 28, h2: 60, body: 36, why: 33, whyPad: '30px 40px', h1: 80, lead: 32, cta: 36 };
 const PJ = "font-family:'Plus Jakarta Sans',sans-serif";
 const px = n => `calc(var(--s) * ${n}px)`;
 const WORDS = { 3: 'Three', 4: 'Four', 5: 'Five' };
